@@ -2,6 +2,10 @@
 
 [中文说明](README.zh-CN.md) · [Reproduce the measurements](docs/reproduce.md) · [How scheduling works](docs/scheduling.md) · [Data](data/README.md) · [Release verification](docs/release.md)
 
+**A worked example in Chinese** · [10-page PDF](docs/mini-cake.zh-CN.pdf) · [Speaker notes](docs/talk.zh-CN.md) · [Download the interactive walkthrough](https://raw.githubusercontent.com/newmancai/mini-cake/main/docs/mini-cake.zh-CN.html)
+
+Save the HTML file and open it locally to break a synchronization rule, change the number of partitions, or compare predictions with recorded H200 timings for 1,280 shapes. No GPU or network connection is required.
+
 Mini Cake is an independent research compiler for **BF16 nearest-centroid assignment on the NVIDIA H200**. It separates a hardware schedule from the input shape, checks it, lowers it to CUDA and PTX, and chooses a launch plan using measured cost models. The warmed dispatcher does no online benchmarking.
 
 The project follows the public [CAKE paper](https://arxiv.org/abs/2608.12629) and studies the schedules and deployment interface in [FlashLib PR #18](https://github.com/FlashML-org/flashlib/pull/18). The implementation, fitted models and H200 experiments here are independent. This repository has no affiliation with the CAKE authors and does not contain their private compiler, agent or training data.

@@ -2,6 +2,10 @@
 
 [English](README.md) · [调度设计](docs/scheduling.md) · [完整复现步骤](docs/reproduce.md) · [公开数据字典](data/README.md) · [发布复核](docs/release.md)
 
+**从一个形状看懂 Mini Cake**　[10 页 PDF](docs/mini-cake.zh-CN.pdf) · [三分钟速讲和逐页讲稿](docs/talk.zh-CN.md) · [下载离线交互演示](https://raw.githubusercontent.com/newmancai/mini-cake/main/docs/mini-cake.zh-CN.html)
+
+将 HTML 保存到本地，用浏览器打开即可。可以删除一条同步操作、修改质心分片数，或从 1,280 个形状中挑一个，比较普通调用和 CUDA Graph 的预测与实测。演示使用公开数据，无需 GPU。
+
 Mini Cake 是围绕 **H200 上的 BF16 K-Means 最近质心分配**构建的独立实验编译器。一份调度可以绑定不同形状，经过资源、同步和流水线检查后生成 CUDA 与 PTX。运行时用离线校准的成本表选调度，热调用不做在线试跑。
 
 设计参考 [CAKE 论文](https://arxiv.org/html/2608.12629v1)图 3、附录 B 及 [FlashLib PR #18](https://github.com/FlashML-org/flashlib/pull/18) 的公开导出。这里的 H200 调度族、定价方法、分桶阈值和实测均由本项目独立完成。仓库不含 CAKE 团队未公开的编译器、智能体或训练数据，也不运行大模型。

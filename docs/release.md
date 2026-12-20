@@ -50,7 +50,7 @@ On each run the dynamic plan won all 124 public wall comparisons and 118 public 
 
 ## Build verification
 
-The two Linux builds used Python 3.12.3, pip 24.0, setuptools 81.0.0 and `SOURCE_DATE_EPOCH=1797724800`. Both produced the same wheel from the shipped package sources and metadata.
+The two Linux builds used Python 3.12.3, pip 24.0, setuptools 81.0.0 and `SOURCE_DATE_EPOCH=1797724800`. Both produced the same wheel from the [original release tree](https://github.com/newmancai/mini-cake/tree/d4ad894539b78446b6e5a4373ae13b5936eb020a). Use that revision for the hash below. Later changes to the README also change the wheel metadata.
 
 ```text
 2b69ea64f6fb658010181a8208f6921243e5378e023e74a8f8fa6c8b0f05b789  minicake_h200-2026.12.20.4-py3-none-any.whl
