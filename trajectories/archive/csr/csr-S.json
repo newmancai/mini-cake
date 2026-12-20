@@ -1,0 +1,429 @@
+{
+  "id": "csr-S",
+  "study": "csr",
+  "track": "S",
+  "version": "v0.2",
+  "strategy": "v0.2",
+  "kind": "model",
+  "runner": "csr_s",
+  "model": "gpt-6.3-astra",
+  "effort": "persistent",
+  "attribution": "run_usage_record",
+  "project": "newmancai/mini-cake",
+  "schema": 1,
+  "hardware": "NVIDIA H200",
+  "rounds": [
+    {
+      "round": 1,
+      "wall_s": 29.792,
+      "elapsed_s": 29.792,
+      "input_tokens": 33660,
+      "cached_input_tokens": 31942,
+      "output_tokens": 918,
+      "total_tokens": 34578,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 67.156001925,
+      "ratio": 0.863243779,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "256 8\nint lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif (r>=M) return;\nint p=ptr[r], end=ptr[r+1];\nfloat4 a[4]={};\nfor(; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*16:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  int i=0;\n  #pragma unroll 1\n  for(;i+3<n;i+=4) {\n    uint2 z[4];\n    float s[4];\n    #pragma unroll\n    for(int b=0;b<4;b++){\n      int v=__shfl_sync(0xffffffff,j,i+b);\n      s[b]=__shfl_sync(0xffffffff,h,i+b);\n      z[b]=reinterpret_cast<const uint2*>(x)[2*v+lane];\n    }\n    #pragma unroll\n    for(int b=0;b<4;b++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[b].x));\n      auto v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[b].y));\n      a[b].x+=s[b]*u.x; a[b].y+=s[b]*u.y;\n      a[b].z+=s[b]*v.x; a[b].w+=s[b]*v.y;\n    }\n  }\n  for(;i<n;i++){\n    int v=__shfl_sync(0xffffffff,j,i);\n    float s=__shfl_sync(0xffffffff,h,i);\n    uint2 z=reinterpret_cast<const uint2*>(x)[2*v+lane];\n    auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z.x));\n    auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z.y));\n    a[0].x+=s*u.x; a[0].y+=s*u.y; a[0].z+=s*t.x; a[0].w+=s*t.y;\n  }\n}\n#pragma unroll\nfor(int t=1;t<4;t++){\n  a[0].x+=a[t].x; a[0].y+=a[t].y; a[0].z+=a[t].z; a[0].w+=a[t].w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a[0];\n",
+      "feedback": {
+        "round": 1,
+        "state": "ok",
+        "reg": 48,
+        "spill": false,
+        "ops": {
+          "LDG": 21,
+          "STG": 1,
+          "SHFL": 44,
+          "FFMA": 56
+        },
+        "build_s": 1.935,
+        "us": 67.156,
+        "target_us": 57.972,
+        "relative": 0.86324,
+        "dynamic_target_us": 94.328,
+        "eligible_dynamic": true,
+        "max_error": 1.02601610763e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.935249513,
+        "eval_s": 1.434898099,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.001455247
+      },
+      "retest": {
+        "ratio_A": 0.865265165,
+        "ratio_B": 0.863731951,
+        "confirmed": 0.863243779
+      }
+    },
+    {
+      "round": 2,
+      "wall_s": 16.581,
+      "elapsed_s": 46.373,
+      "input_tokens": 18486,
+      "cached_input_tokens": 17412,
+      "output_tokens": 481,
+      "total_tokens": 18967,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 95.972001553,
+      "ratio": 0.604217878,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 4\nint lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif (r>=M) return;\nint p=ptr[r], end=ptr[r+1];\nfloat4 a={};\nfor(; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll\n  for(int i=0;i<32;i++) {\n    if(i<n){\n      int v=__shfl_sync(0xffffffff,j,i);\n      float s=__shfl_sync(0xffffffff,h,i);\n      uint2 z=reinterpret_cast<const uint2*>(x)[v+lane];\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z.x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z.y));\n      b.x+=s*u.x; b.y+=s*u.y; b.z+=s*t.x; b.w+=s*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n",
+      "feedback": {
+        "round": 2,
+        "state": "ok",
+        "reg": 31,
+        "spill": false,
+        "ops": {
+          "LDG": 36,
+          "STG": 1,
+          "SHFL": 128,
+          "FFMA": 128
+        },
+        "build_s": 1.965,
+        "us": 95.972,
+        "target_us": 57.988,
+        "relative": 0.60422,
+        "dynamic_target_us": 94.232,
+        "eligible_dynamic": true,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.964687638,
+        "eval_s": 1.429388418,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000685518
+      },
+      "retest": {
+        "ratio_A": 0.604775407,
+        "ratio_B": 0.603050098,
+        "confirmed": 0.603050098
+      }
+    },
+    {
+      "round": 3,
+      "wall_s": 18.743,
+      "elapsed_s": 65.116,
+      "input_tokens": 19156,
+      "cached_input_tokens": 18451,
+      "output_tokens": 601,
+      "total_tokens": 19757,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 51.179999486,
+      "ratio": 1.134896453,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 4\nconst int lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif(r>=M) return;\nconst int end=ptr[r+1];\nfloat4 a={};\nfor(int p=ptr[r]; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=8){\n    uint2 z[8];\n    float s[8];\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      int v=__shfl_sync(0xffffffff,j,i+l);\n      z[l]=reinterpret_cast<const uint2*>(x)[v+lane];\n      s[l]=__shfl_sync(0xffffffff,h,i+l);\n    }\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].y));\n      b.x+=s[l]*u.x; b.y+=s[l]*u.y; b.z+=s[l]*t.x; b.w+=s[l]*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n",
+      "feedback": {
+        "round": 3,
+        "state": "ok",
+        "reg": 48,
+        "spill": false,
+        "ops": {
+          "LDG": 20,
+          "STG": 1,
+          "SHFL": 32,
+          "FFMA": 32
+        },
+        "build_s": 1.914,
+        "us": 51.18,
+        "target_us": 58.084,
+        "relative": 1.1349,
+        "dynamic_target_us": 94.376,
+        "eligible_dynamic": true,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.913943133,
+        "eval_s": 1.474915477,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000629168
+      },
+      "retest": {
+        "ratio_A": 1.137277094,
+        "ratio_B": 1.13468541,
+        "confirmed": 1.13468541
+      }
+    },
+    {
+      "round": 4,
+      "wall_s": 11.94,
+      "elapsed_s": 77.056,
+      "input_tokens": 19948,
+      "cached_input_tokens": 19121,
+      "output_tokens": 221,
+      "total_tokens": 20169,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 57.132000104,
+      "ratio": 1.012952478,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "64 2\nconst int lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif(r>=M) return;\nconst int end=ptr[r+1];\nfloat4 a={};\nfor(int p=ptr[r]; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=4){\n    uint2 z[4];\n    float s[4];\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      int v=__shfl_sync(0xffffffff,j,i+l);\n      z[l]=reinterpret_cast<const uint2*>(x)[v+lane];\n      s[l]=__shfl_sync(0xffffffff,h,i+l);\n    }\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].y));\n      b.x+=s[l]*u.x; b.y+=s[l]*u.y; b.z+=s[l]*t.x; b.w+=s[l]*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n",
+      "feedback": {
+        "round": 4,
+        "state": "ok",
+        "reg": 38,
+        "spill": false,
+        "ops": {
+          "LDG": 12,
+          "STG": 1,
+          "SHFL": 16,
+          "FFMA": 16
+        },
+        "build_s": 1.924,
+        "us": 57.132,
+        "target_us": 57.872,
+        "relative": 1.01295,
+        "dynamic_target_us": 94.336,
+        "eligible_dynamic": true,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.924081308,
+        "eval_s": 1.480925708,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000595845
+      },
+      "retest": {
+        "ratio_A": 1.015931749,
+        "ratio_B": 1.014085234,
+        "confirmed": 1.012952478
+      }
+    },
+    {
+      "round": 5,
+      "wall_s": 17.942,
+      "elapsed_s": 94.998,
+      "input_tokens": 20360,
+      "cached_input_tokens": 19913,
+      "output_tokens": 536,
+      "total_tokens": 20896,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 41.063999757,
+      "ratio": 1.41301385,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 4\nconst int lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif(r>=M) return;\nint4 desc=reinterpret_cast<const int4*>(buf)[r];\nr=desc.x;\nconst int end=desc.z;\nfloat4 a={};\nfor(int p=desc.y; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=8){\n    uint2 z[8];\n    float s[8];\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      int v=__shfl_sync(0xffffffff,j,i+l);\n      z[l]=reinterpret_cast<const uint2*>(x)[v+lane];\n      s[l]=__shfl_sync(0xffffffff,h,i+l);\n    }\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].y));\n      b.x+=s[l]*u.x; b.y+=s[l]*u.y; b.z+=s[l]*t.x; b.w+=s[l]*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n%%PREP\n512 256\nif(blockIdx.x!=0) return;\n__shared__ int offsets[129];\nint tid=threadIdx.x;\nif(tid<129) offsets[tid]=0;\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int d=ptr[r+1]-ptr[r];\n  atomicAdd(&offsets[(d+7)/8],1);\n}\n__syncthreads();\nif(tid==0){\n  int prefix=0;\n  #pragma unroll 1\n  for(int i=128;i>=0;i--){\n    int count=offsets[i];\n    offsets[i]=prefix;\n    prefix+=count;\n  }\n}\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int p=ptr[r],end=ptr[r+1];\n  int pos=atomicAdd(&offsets[(end-p+7)/8],1);\n  reinterpret_cast<int4*>(buf)[pos]=make_int4(r,p,end,0);\n}\n",
+      "feedback": {
+        "round": 5,
+        "state": "ok",
+        "reg": 48,
+        "spill": false,
+        "ops": {
+          "LDG": 39,
+          "STG": 6,
+          "SHFL": 32,
+          "FFMA": 32,
+          "LDS": 1,
+          "STS": 2,
+          "BAR": 3
+        },
+        "build_s": 1.976,
+        "us": 41.064,
+        "target_us": 58.024,
+        "relative": 1.41301,
+        "dynamic_target_us": 94.292,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.976267676,
+        "eval_s": 1.410794156,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000800635
+      },
+      "retest": {
+        "ratio_A": 1.415286035,
+        "ratio_B": 1.413121686,
+        "confirmed": 1.41301385
+      }
+    },
+    {
+      "round": 6,
+      "wall_s": 21.979,
+      "elapsed_s": 116.977,
+      "input_tokens": 21100,
+      "cached_input_tokens": 20325,
+      "output_tokens": 731,
+      "total_tokens": 21831,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 48.023998737,
+      "ratio": 1.206313554,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 8\nconst int lane=threadIdx.x&15;\nint row=row0+(threadIdx.x>>4);\nif(row>=M) return;\nconst unsigned mask=(threadIdx.x&16)?0xffff0000u:0xffffu;\nint4 desc=reinterpret_cast<const int4*>(buf)[row];\nint r=desc.x;\nint end=desc.z;\nfloat a[8]={};\nfor(int p=desc.y; p<end;p+=16) {\n  int k=p+lane;\n  int j=k<end?idx[k]*16:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(16,end-p);\n  float b[8]={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=4){\n    uint4 z[4];\n    float s[4];\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      int v=__shfl_sync(mask,j,i+l,16);\n      z[l]=reinterpret_cast<const uint4*>(x)[v+lane];\n      s[l]=__shfl_sync(mask,h,i+l,16);\n    }\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      #pragma unroll\n      for(int c=0;c<4;c++){\n        auto u=__bfloat1622float2(reinterpret_cast<__nv_bfloat162*>(&z[l])[c]);\n        b[2*c]+=s[l]*u.x;\n        b[2*c+1]+=s[l]*u.y;\n      }\n    }\n  }\n  #pragma unroll\n  for(int t=0;t<8;t++) a[t]+=b[t];\n}\nreinterpret_cast<float4*>(y)[32*r+2*lane]=make_float4(a[0],a[1],a[2],a[3]);\nreinterpret_cast<float4*>(y)[32*r+2*lane+1]=make_float4(a[4],a[5],a[6],a[7]);\n%%PREP\n512 256\nif(blockIdx.x!=0) return;\n__shared__ int offsets[257];\nint tid=threadIdx.x;\nif(tid<257) offsets[tid]=0;\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int d=ptr[r+1]-ptr[r];\n  atomicAdd(&offsets[(d+3)/4],1);\n}\n__syncthreads();\nif(tid==0){\n  int prefix=0;\n  #pragma unroll 1\n  for(int i=256;i>=0;i--){\n    int count=offsets[i];\n    offsets[i]=prefix;\n    prefix+=count;\n  }\n}\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int p=ptr[r],end=ptr[r+1];\n  int pos=atomicAdd(&offsets[(end-p+3)/4],1);\n  reinterpret_cast<int4*>(buf)[pos]=make_int4(r,p,end,0);\n}\n",
+      "feedback": {
+        "round": 6,
+        "state": "ok",
+        "reg": 54,
+        "spill": false,
+        "ops": {
+          "LDG": 31,
+          "STG": 7,
+          "SHFL": 16,
+          "FFMA": 32,
+          "LDS": 1,
+          "STS": 2,
+          "BAR": 3
+        },
+        "build_s": 1.998,
+        "us": 48.024,
+        "target_us": 57.932,
+        "relative": 1.20631,
+        "dynamic_target_us": 94.32,
+        "eligible_dynamic": false,
+        "max_error": 1.20009858051e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.997726135,
+        "eval_s": 1.427997976,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.00089863
+      },
+      "retest": {
+        "ratio_A": 1.212019808,
+        "ratio_B": 1.2084392,
+        "confirmed": 1.206313554
+      }
+    },
+    {
+      "round": 7,
+      "wall_s": 19.847,
+      "elapsed_s": 136.824,
+      "input_tokens": 22036,
+      "cached_input_tokens": 21065,
+      "output_tokens": 455,
+      "total_tokens": 22491,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 41.772000492,
+      "ratio": 1.39002198,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "256 8\nconst int lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif(r>=M) return;\nint4 desc=reinterpret_cast<const int4*>(buf)[r];\nr=desc.x;\nconst int end=desc.z;\nfloat4 a={};\nfor(int p=desc.y; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=4){\n    uint2 z[4];\n    float s[4];\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      int v=__shfl_sync(0xffffffff,j,i+l);\n      z[l]=reinterpret_cast<const uint2*>(x)[v+lane];\n      s[l]=__shfl_sync(0xffffffff,h,i+l);\n    }\n    #pragma unroll\n    for(int l=0;l<4;l++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].y));\n      b.x+=s[l]*u.x; b.y+=s[l]*u.y; b.z+=s[l]*t.x; b.w+=s[l]*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n%%PREP\n512 256\nif(blockIdx.x!=0) return;\n__shared__ int offsets[257];\nint tid=threadIdx.x;\nif(tid<257) offsets[tid]=0;\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int d=ptr[r+1]-ptr[r];\n  atomicAdd(&offsets[(d+3)/4],1);\n}\n__syncthreads();\nif(tid==0){\n  int prefix=0;\n  #pragma unroll 1\n  for(int i=256;i>=0;i--){\n    int count=offsets[i];\n    offsets[i]=prefix;\n    prefix+=count;\n  }\n}\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int p=ptr[r],end=ptr[r+1];\n  int pos=atomicAdd(&offsets[(end-p+3)/4],1);\n  reinterpret_cast<int4*>(buf)[pos]=make_int4(r,p,end,0);\n}\n",
+      "feedback": {
+        "round": 7,
+        "state": "ok",
+        "reg": 37,
+        "spill": false,
+        "ops": {
+          "LDG": 31,
+          "STG": 6,
+          "SHFL": 16,
+          "FFMA": 16,
+          "LDS": 1,
+          "STS": 2,
+          "BAR": 3
+        },
+        "build_s": 1.941,
+        "us": 41.772,
+        "target_us": 58.064,
+        "relative": 1.39002,
+        "dynamic_target_us": 94.304,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.941017583,
+        "eval_s": 1.424908208,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000845389
+      },
+      "retest": {
+        "ratio_A": 1.398239633,
+        "ratio_B": 1.395659539,
+        "confirmed": 1.39002198
+      }
+    },
+    {
+      "round": 8,
+      "wall_s": 16.225,
+      "elapsed_s": 153.049,
+      "input_tokens": 22698,
+      "cached_input_tokens": 22001,
+      "output_tokens": 483,
+      "total_tokens": 23181,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 41.800001636,
+      "ratio": 1.385741586,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "256 8\nconst int lane=threadIdx.x&31;\nint r=row0+(threadIdx.x>>5);\nif(r>=M) return;\nint2 desc=reinterpret_cast<const int2*>(buf)[r];\nr=desc.x&65535;\nconst int end=desc.y+(desc.x>>16);\nfloat4 a={};\nfor(int p=desc.y; p<end;p+=32) {\n  int k=p+lane;\n  int j=k<end?idx[k]*32:0;\n  float h=k<end?__bfloat162float(w[k]):0.f;\n  int n=min(32,end-p);\n  float4 b={};\n  #pragma unroll 1\n  for(int i=0;i<n;i+=8){\n    uint2 z[8];\n    float s[8];\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      int v=__shfl_sync(0xffffffff,j,i+l);\n      z[l]=reinterpret_cast<const uint2*>(x)[v+lane];\n      s[l]=__shfl_sync(0xffffffff,h,i+l);\n    }\n    #pragma unroll\n    for(int l=0;l<8;l++){\n      auto u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].x));\n      auto t=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&z[l].y));\n      b.x+=s[l]*u.x; b.y+=s[l]*u.y; b.z+=s[l]*t.x; b.w+=s[l]*t.y;\n    }\n  }\n  a.x+=b.x; a.y+=b.y; a.z+=b.z; a.w+=b.w;\n}\nreinterpret_cast<float4*>(y)[32*r+lane]=a;\n%%PREP\n512 256\nif(blockIdx.x!=0) return;\n__shared__ int offsets[1025];\nint tid=threadIdx.x;\nfor(int j=tid;j<=1024;j+=THREADS) offsets[j]=0;\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int d=ptr[r+1]-ptr[r];\n  atomicAdd(&offsets[d],1);\n}\n__syncthreads();\nif(tid==0){\n  int prefix=0;\n  #pragma unroll 1\n  for(int i=1024;i>=0;i--){\n    int count=offsets[i];\n    offsets[i]=prefix;\n    prefix+=count;\n  }\n}\n__syncthreads();\nfor(int r=tid;r<M;r+=THREADS){\n  int p=ptr[r],end=ptr[r+1];\n  int pos=atomicAdd(&offsets[end-p],1);\n  reinterpret_cast<int2*>(buf)[pos]=make_int2(r+((end-p)<<16),p);\n}\n",
+      "feedback": {
+        "round": 8,
+        "state": "ok",
+        "reg": 48,
+        "spill": false,
+        "ops": {
+          "LDG": 39,
+          "STG": 6,
+          "SHFL": 32,
+          "FFMA": 32,
+          "LDS": 1,
+          "STS": 30,
+          "BAR": 3
+        },
+        "build_s": 1.957,
+        "us": 41.8,
+        "target_us": 57.924,
+        "relative": 1.38574,
+        "dynamic_target_us": 94.216,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.956637388,
+        "eval_s": 1.412392044,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000811679
+      },
+      "retest": {
+        "ratio_A": 1.393720174,
+        "ratio_B": 1.39114703,
+        "confirmed": 1.385741586
+      }
+    }
+  ]
+}

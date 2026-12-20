@@ -8,3 +8,13 @@ Mini Cake is an independent implementation. Its public source, documentation and
 - [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE), [Triton](https://github.com/triton-lang/triton/blob/main/LICENSE), the [NVIDIA CUDA Toolkit](https://docs.nvidia.com/cuda/eula/index.html), [CUPTI](https://docs.nvidia.com/cupti/), [CCCL/CUB](https://github.com/NVIDIA/cccl) and host compilers are external dependencies. Their code, headers, libraries, binaries and documentation are not bundled. Install them under their own terms.
 
 The package contains no upstream generated kernel archive, CUDA binaries, model weights, paper figures or upstream benchmark source. The scripts use public interfaces, PTX instruction names and independent generated inputs. The optional external comparator is loaded only after checking its pinned bytes. Use a trusted checkout and toolchain. No contributor or external project is represented as endorsing this work.
+
+## Historical search trajectories
+
+The [trajectories](trajectories/README.md) include Mini Cake's candidate submissions, generated code and measurements under the project license. The model and worker fields identify the recorded proposal generator. Historical source strings can contain invalid or incomplete CUDA. The audit reads them as data. No external benchmark implementations, private conversations, raw traces of individual requests or profiler binaries are distributed.
+
+The ArgMax study selected contiguous windows of public length columns, constructed synthetic scores and computed aggregate statistics. The first two sources supplied the search inputs. Held-out windows included all three sources. The following original datasets retain their own terms.
+
+- Pratyush Patel et al., [Splitwise](https://www.microsoft.com/en-us/research/publication/splitwise-efficient-generative-llm-inference-using-phase-splitting/), ISCA 2024. Microsoft [Azure LLM inference trace 2023](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md), [source license](https://github.com/Azure/AzurePublicDataset/blob/master/LICENSE). Conversation input lengths form P.
+- Yuxin Wang et al., HPMLL, [BurstGPT](https://github.com/HPMLL/BurstGPT), KDD 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Response lengths form Q.
+- Ruoyu Qin et al., Moonshot AI and Tsinghua University, [Mooncake](https://www.usenix.org/conference/fast25/presentation/qin), FAST 2025. Held-out input lengths came from the [public release](https://github.com/kvcache-ai/Mooncake/blob/main/FAST25-release/README.md).

@@ -1,0 +1,427 @@
+{
+  "id": "csr-P",
+  "study": "csr",
+  "track": "P",
+  "version": "v0.2",
+  "strategy": "v0.2",
+  "kind": "model",
+  "runner": "csr_p",
+  "model": "gpt-6.3-astra",
+  "effort": "persistent",
+  "attribution": "run_usage_record",
+  "project": "newmancai/mini-cake",
+  "schema": 1,
+  "hardware": "NVIDIA H200",
+  "rounds": [
+    {
+      "round": 1,
+      "wall_s": 20.873,
+      "elapsed_s": 20.873,
+      "input_tokens": 33664,
+      "cached_input_tokens": 26979,
+      "output_tokens": 499,
+      "total_tokens": 34163,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 67.656002939,
+      "ratio": 0.85857864,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 4\nint lane=threadIdx.x&31;\nint row=row0+(threadIdx.x>>5);\nif(row>=M)return;\nint start=ptr[row],end=ptr[row+1];\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+7<end;t+=8){\n    #pragma unroll\n    for(int j=0;j<8;j++)add(t+j);\n}\n#pragma unroll 1\nfor(;t<end;t++)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n",
+      "feedback": {
+        "round": 1,
+        "state": "ok",
+        "reg": 32,
+        "spill": false,
+        "ops": {
+          "LDG": 29,
+          "STG": 1,
+          "FFMA": 36
+        },
+        "build_s": 1.893,
+        "us": 67.656,
+        "target_us": 58.088,
+        "relative": 0.85858,
+        "dynamic_target_us": 94.42,
+        "eligible_dynamic": true,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.893326095,
+        "eval_s": 1.42639092,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.001317457
+      },
+      "retest": {
+        "ratio_A": 0.861888395,
+        "ratio_B": 0.86003231,
+        "confirmed": 0.85857864
+      }
+    },
+    {
+      "round": 2,
+      "wall_s": 15.109,
+      "elapsed_s": 35.982,
+      "input_tokens": 18062,
+      "cached_input_tokens": 17416,
+      "output_tokens": 369,
+      "total_tokens": 18431,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 172,
+      "time_us": 65.391998738,
+      "ratio": 0.885612929,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "64 2\nint lane=threadIdx.x&31;\nint row=row0+(threadIdx.x>>5);\nif(row>=M)return;\nint start=ptr[row],end=ptr[row+1];\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+7<end;t+=8){\n    #pragma unroll\n    for(int j=0;j<8;j++)add(t+j);\n}\nif(t+3<end){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n    t+=4;\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n",
+      "feedback": {
+        "round": 2,
+        "state": "ok",
+        "reg": 32,
+        "spill": false,
+        "ops": {
+          "LDG": 47,
+          "STG": 1,
+          "FFMA": 60
+        },
+        "build_s": 1.89,
+        "us": 65.392,
+        "target_us": 57.912,
+        "relative": 0.88561,
+        "dynamic_target_us": 94.136,
+        "eligible_dynamic": true,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 172
+      },
+      "costs": {
+        "build_s": 1.890454507,
+        "eval_s": 1.387359825,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000650731
+      },
+      "retest": {
+        "ratio_A": 0.88783211,
+        "ratio_B": 0.885225786,
+        "confirmed": 0.885225786
+      }
+    },
+    {
+      "round": 3,
+      "wall_s": 24.253,
+      "elapsed_s": 60.235,
+      "input_tokens": 18616,
+      "cached_input_tokens": 18027,
+      "output_tokens": 739,
+      "total_tokens": 19355,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 49.156000838,
+      "ratio": 1.179347344,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "64 2\nint lane=threadIdx.x&31;\nint rid=row0+(threadIdx.x>>5);\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+7<end;t+=8){\n    #pragma unroll\n    for(int j=0;j<8;j++)add(t+j);\n}\nif(t+3<end){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n    t+=4;\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,0);\n}\n",
+      "feedback": {
+        "round": 3,
+        "state": "ok",
+        "reg": 32,
+        "spill": false,
+        "ops": {
+          "LDG": 58,
+          "STG": 2,
+          "FFMA": 60,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.948,
+        "us": 49.156,
+        "target_us": 57.972,
+        "relative": 1.17935,
+        "dynamic_target_us": 94.224,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.948134963,
+        "eval_s": 1.368643788,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000803656
+      },
+      "retest": {
+        "ratio_A": 1.179727696,
+        "ratio_B": 1.180185431,
+        "confirmed": 1.179347344
+      }
+    },
+    {
+      "round": 4,
+      "wall_s": 23.821,
+      "elapsed_s": 84.056,
+      "input_tokens": 19554,
+      "cached_input_tokens": 18581,
+      "output_tokens": 877,
+      "total_tokens": 20431,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 70.88400051,
+      "ratio": 0.816432491,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 8\nint lane=threadIdx.x&15;\nint rid=row0+(threadIdx.x>>4);\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0},hi={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint4 a=reinterpret_cast<const uint4*>(x)[n*16+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    float2 u=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.z));\n    float2 p=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.w));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n    hi.x=fmaf(wt,u.x,hi.x);\n    hi.y=fmaf(wt,u.y,hi.y);\n    hi.z=fmaf(wt,p.x,hi.z);\n    hi.w=fmaf(wt,p.y,hi.w);\n};\nint t=start;\nfor(;t+3<end;t+=4){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane*2]=sum;\nreinterpret_cast<float4*>(y)[row*32+lane*2+1]=hi;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,0);\n}\n",
+      "feedback": {
+        "round": 4,
+        "state": "ok",
+        "reg": 32,
+        "spill": false,
+        "ops": {
+          "LDG": 34,
+          "STG": 3,
+          "FFMA": 56,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.942,
+        "us": 70.884,
+        "target_us": 57.872,
+        "relative": 0.81643,
+        "dynamic_target_us": 94.192,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.942152828,
+        "eval_s": 1.404905465,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000870218
+      },
+      "retest": {
+        "ratio_A": 0.817459595,
+        "ratio_B": 0.818544174,
+        "confirmed": 0.816432491
+      }
+    },
+    {
+      "round": 5,
+      "wall_s": 18.615,
+      "elapsed_s": 102.671,
+      "input_tokens": 20631,
+      "cached_input_tokens": 19519,
+      "output_tokens": 427,
+      "total_tokens": 21058,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 45.783998445,
+      "ratio": 1.266206598,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 1\nint lane=threadIdx.x&31;\nint rid=row0;\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+7<end;t+=8){\n    #pragma unroll\n    for(int j=0;j<8;j++)add(t+j);\n}\nif(t+3<end){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n    t+=4;\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,0);\n}\n",
+      "feedback": {
+        "round": 5,
+        "state": "ok",
+        "reg": 48,
+        "spill": false,
+        "ops": {
+          "LDG": 58,
+          "STG": 2,
+          "FFMA": 60,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.942,
+        "us": 45.784,
+        "target_us": 57.972,
+        "relative": 1.26621,
+        "dynamic_target_us": 94.188,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.942177813,
+        "eval_s": 1.418538037,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.00077166
+      },
+      "retest": {
+        "ratio_A": 1.2692739,
+        "ratio_B": 1.266718027,
+        "confirmed": 1.266206598
+      }
+    },
+    {
+      "round": 6,
+      "wall_s": 15.717,
+      "elapsed_s": 118.388,
+      "input_tokens": 21260,
+      "cached_input_tokens": 20596,
+      "output_tokens": 371,
+      "total_tokens": 21631,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 50.912000239,
+      "ratio": 1.138120705,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 1\nint lane=threadIdx.x&31;\nint rid=row0;\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+3<end;t+=4){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,0);\n}\n",
+      "feedback": {
+        "round": 6,
+        "state": "ok",
+        "reg": 34,
+        "spill": false,
+        "ops": {
+          "LDG": 34,
+          "STG": 2,
+          "FFMA": 28,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.926,
+        "us": 50.912,
+        "target_us": 57.944,
+        "relative": 1.13812,
+        "dynamic_target_us": 94.2,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.925977017,
+        "eval_s": 1.424758688,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000758927
+      },
+      "retest": {
+        "ratio_A": 1.141722384,
+        "ratio_B": 1.139694748,
+        "confirmed": 1.138120705
+      }
+    },
+    {
+      "round": 7,
+      "wall_s": 20.425,
+      "elapsed_s": 138.813,
+      "input_tokens": 21831,
+      "cached_input_tokens": 21225,
+      "output_tokens": 543,
+      "total_tokens": 22374,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 45.043999329,
+      "ratio": 1.285853883,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 1\nint lane=threadIdx.x&31;\nint rid=row0;\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0};\nauto add=[&](int t){\n    int n=idx[t];\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nint t=start;\nfor(;t+15<end;t+=16){\n    #pragma unroll\n    for(int j=0;j<16;j++)add(t+j);\n}\nif(t+7<end){\n    #pragma unroll\n    for(int j=0;j<8;j++)add(t+j);\n    t+=8;\n}\nif(t+3<end){\n    #pragma unroll\n    for(int j=0;j<4;j++)add(t+j);\n    t+=4;\n}\nif(t+1<end){\n    add(t);\n    add(t+1);\n    t+=2;\n}\nif(t<end)add(t);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,0);\n}\n",
+      "feedback": {
+        "round": 7,
+        "state": "ok",
+        "reg": 64,
+        "spill": false,
+        "ops": {
+          "LDG": 106,
+          "STG": 2,
+          "FFMA": 124,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.987,
+        "us": 45.044,
+        "target_us": 57.92,
+        "relative": 1.28585,
+        "dynamic_target_us": 94.224,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.986704472,
+        "eval_s": 1.371032493,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000777651
+      },
+      "retest": {
+        "ratio_A": 1.288601047,
+        "ratio_B": 1.286375264,
+        "confirmed": 1.285853883
+      }
+    },
+    {
+      "round": 8,
+      "wall_s": 20.875,
+      "elapsed_s": 159.688,
+      "input_tokens": 22573,
+      "cached_input_tokens": 21796,
+      "output_tokens": 652,
+      "total_tokens": 23225,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 176,
+      "time_us": 45.26399821,
+      "ratio": 1.285348244,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 1\nint lane=threadIdx.x&31;\nint rid=row0;\nif(rid>=M)return;\nint4 desc=reinterpret_cast<const int4*>(buf)[rid];\nint row=desc.x,start=desc.y,end=desc.z;\nfloat4 sum={0,0,0,0};\nconst int* inds=buf+desc.w;\nauto add=[&](int t,int n){\n    float wt=__bfloat162float(w[t]);\n    uint2 a=reinterpret_cast<const uint2*>(x)[n*32+lane];\n    float2 v=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.x));\n    float2 z=__bfloat1622float2(*reinterpret_cast<__nv_bfloat162*>(&a.y));\n    sum.x=fmaf(wt,v.x,sum.x);\n    sum.y=fmaf(wt,v.y,sum.y);\n    sum.z=fmaf(wt,z.x,sum.z);\n    sum.w=fmaf(wt,z.y,sum.w);\n};\nauto group=[&](int t){\n    int4 q=*reinterpret_cast<const int4*>(inds+(t-start));\n    add(t,q.x);\n    add(t+1,q.y);\n    add(t+2,q.z);\n    add(t+3,q.w);\n};\nint t=start;\nfor(;t+15<end;t+=16){\n    #pragma unroll\n    for(int j=0;j<16;j+=4)group(t+j);\n}\nif(t+7<end){\n    #pragma unroll\n    for(int j=0;j<8;j+=4)group(t+j);\n    t+=8;\n}\nif(t+3<end){\n    #pragma unroll\n    for(int j=0;j<4;j+=4)group(t+j);\n    t+=4;\n}\nif(t+1<end){\n    add(t,inds[t-start]);\n    add(t+1,inds[t-start+1]);\n    t+=2;\n}\nif(t<end)add(t,inds[t-start]);\nreinterpret_cast<float4*>(y)[row*32+lane]=sum;\n%%PREP\n256 256\n__shared__ int freq[256],before[256];\nint lane=threadIdx.x;\nfreq[lane]=0;\nbefore[lane]=0;\n__syncthreads();\nfor(int j=lane;j<M;j+=256){\n    int d=min(255,ptr[j+1]-ptr[j]);\n    atomicAdd(freq+d,1);\n    if(j<row0)atomicAdd(before+d,1);\n}\n__syncthreads();\nint r=row0+lane;\nif(r<M){\n    int a=ptr[r],b=ptr[r+1],d=min(255,b-a);\n    int rank=atomicAdd(before+d,1);\n    #pragma unroll 4\n    for(int k=255;k>d;k--)rank+=freq[k];\n    int pos=4*M+4*r+(a&~3);\n    reinterpret_cast<int4*>(buf)[rank]=make_int4(r,a,b,pos);\n    for(int j=a;j<b;j++)buf[pos+(j-a)]=idx[j];\n}\n",
+      "feedback": {
+        "round": 8,
+        "state": "ok",
+        "reg": 64,
+        "spill": false,
+        "ops": {
+          "LDG": 114,
+          "STG": 31,
+          "FFMA": 124,
+          "LDS": 2,
+          "STS": 2,
+          "BAR": 2
+        },
+        "build_s": 1.992,
+        "us": 45.264,
+        "target_us": 58.18,
+        "relative": 1.28535,
+        "dynamic_target_us": 94.348,
+        "eligible_dynamic": false,
+        "max_error": 1.30694431277e-07,
+        "compiled": 1,
+        "launches": 176
+      },
+      "costs": {
+        "build_s": 1.992432183,
+        "eval_s": 1.413981007,
+        "reject": 0,
+        "duplicate": 0,
+        "lower_s": 0.000855175
+      },
+      "retest": {
+        "ratio_A": 1.287684842,
+        "ratio_B": 1.285277353,
+        "confirmed": 1.285277353
+      }
+    }
+  ]
+}

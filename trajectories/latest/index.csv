@@ -1,0 +1,4 @@
+id,study,track,version,strategy,kind,runner,model,effort,attribution,project,rounds,elapsed_s,tokens,path,sha256
+argmax-real-A,argmax-real,A,v0.5,v0.5,model,route_a,gpt-6.3-astra,persistent,run_usage_record,newmancai/mini-cake,8,72.105,174401,latest/argmax-real-A.json,9b9f65fa8d07e99c48768f23be3a46287219e78269d125ced445afdc45091498
+argmax-real-D,argmax-real,D,v0.5,v0.5,model,route_d,gpt-6.3-astra,persistent,run_usage_record,newmancai/mini-cake,8,74.146,174590,latest/argmax-real-D.json,f6b32badcd726b7c4ed4483e67648e20c3b030846b0628220144eb0c72351c3e
+argmax-real-E,argmax-real,E,v0.5,v0.5,model,route_e,gpt-6.3-astra,persistent,run_usage_record,newmancai/mini-cake,8,79.109,174309,latest/argmax-real-E.json,1cb6a559bf01a912285d9f313c1cbc35da644835bd93688863e2c931b0368dd9

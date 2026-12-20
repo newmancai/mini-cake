@@ -6,6 +6,10 @@
 
 Save the HTML file and open it locally to break a synchronization rule, change the number of partitions, or compare predictions with recorded H200 timings for 1,280 shapes. No GPU or network connection is required.
 
+**[Current agent trajectories](trajectories/README.md)** · [Three named v0.5 runs](trajectories/latest/index.csv) · [Evaluation protocol](trajectories/protocol.md)
+
+Run `python -m tools.trajectories --seconds 60` to compare the latest eight-round agent study on segmented ArgMax. Each run records its worker, model, effort, proposals, feedback and costs. The Assign dispatcher measurements below are a separate experiment.
+
 Mini Cake is an independent research compiler for **BF16 nearest-centroid assignment on the NVIDIA H200**. It separates a hardware schedule from the input shape, checks it, lowers it to CUDA and PTX, and chooses a launch plan using measured cost models. The warmed dispatcher does no online benchmarking.
 
 The project follows the public [CAKE paper](https://arxiv.org/abs/2608.12629) and studies the schedules and deployment interface in [FlashLib PR #18](https://github.com/FlashML-org/flashlib/pull/18). The implementation, fitted models and H200 experiments here are independent. This repository has no affiliation with the CAKE authors and does not contain their private compiler, agent or training data.

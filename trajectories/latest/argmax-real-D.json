@@ -1,0 +1,1759 @@
+{
+  "id": "argmax-real-D",
+  "study": "argmax-real",
+  "track": "D",
+  "version": "v0.5",
+  "strategy": "v0.5",
+  "kind": "model",
+  "runner": "route_d",
+  "model": "gpt-6.3-astra",
+  "effort": "persistent",
+  "attribution": "run_usage_record",
+  "project": "newmancai/mini-cake",
+  "schema": 1,
+  "hardware": "NVIDIA H200",
+  "rounds": [
+    {
+      "round": 1,
+      "wall_s": 14.78,
+      "elapsed_s": 14.78,
+      "input_tokens": 33767,
+      "cached_input_tokens": 31942,
+      "output_tokens": 174,
+      "total_tokens": 33941,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 49.6293331186,
+      "Q_us": 22.0853338639,
+      "P_ratio": 0.3489871648,
+      "Q_ratio": 0.7307413471,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 128 4 2 0 0 0 0 0 initial",
+      "feedback": {
+        "round": 1,
+        "state": "ok",
+        "P": {
+          "us": 49.62933,
+          "target": 17.32,
+          "relative": 0.348987,
+          "device": 49.62933,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 22.08533,
+          "target": 16.13867,
+          "relative": 0.730741,
+          "device": 22.08533,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 24,
+        "spill": false,
+        "static_ops": {
+          "LDG": 22,
+          "STG": 2,
+          "SHFL": 28,
+          "BAR": 1
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.9503,
+              "peak_steps": 110,
+              "p50_steps": 9,
+              "warps": 9683
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.5322,
+              "peak_steps": 58,
+              "p50_steps": 1,
+              "warps": 65536
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short queue has stragglers; lower cut or increase its team/load width"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            null,
+            null
+          ],
+          "weaker_incumbent": "P",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "check trade-off between work per thread and divergent short groups"
+          ]
+        },
+        "build_s": 1.5487,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.548741551,
+        "eval_s": 2.202040512,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.804999906,
+        "sass_s": 0.739588621,
+        "lower_s": 0.006866184,
+        "extra_s": 0.114619168,
+        "lookup_s": 0.000362069
+      },
+      "online": {
+        "P_device": 49.6293331186,
+        "P_prep": 0,
+        "P_expert": 17.3200002561,
+        "P_ratio": 0.3489871648,
+        "Q_device": 22.0853338639,
+        "Q_prep": 0,
+        "Q_expert": 16.1386666199,
+        "Q_ratio": 0.7307413471
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 53.0862228738,
+            "ref_us": 17.692445053,
+            "kernel_us": 53.0862228738,
+            "prep_us": 0,
+            "ratio": 0.3332775265
+          },
+          {
+            "device": "B",
+            "agent_us": 53.2248881128,
+            "ref_us": 17.6159996125,
+            "kernel_us": 53.2248881128,
+            "prep_us": 0,
+            "ratio": 0.3309729759
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 24.6826658646,
+            "ref_us": 17.5004452467,
+            "kernel_us": 24.6826658646,
+            "prep_us": 0,
+            "ratio": 0.7090176297
+          },
+          {
+            "device": "B",
+            "agent_us": 24.4568892651,
+            "ref_us": 17.372444272,
+            "kernel_us": 24.4568892651,
+            "prep_us": 0,
+            "ratio": 0.7103292689
+          }
+        ]
+      },
+      "prefix": {
+        "P": 1,
+        "Q": 1,
+        "best_long": 0.485488366,
+        "min_six": 0.3309729759,
+        "matched": false
+      }
+    },
+    {
+      "round": 2,
+      "wall_s": 8.416,
+      "elapsed_s": 23.196,
+      "input_tokens": 18144,
+      "cached_input_tokens": 17514,
+      "output_tokens": 107,
+      "total_tokens": 18251,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 22.3733323316,
+      "Q_us": 45.5253322919,
+      "P_ratio": 0.7816448634,
+      "Q_ratio": 0.357778824,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 128 4 2 0 0 0 0 0 group",
+      "feedback": {
+        "round": 2,
+        "state": "ok",
+        "P": {
+          "us": 22.37333,
+          "target": 17.488,
+          "relative": 0.781645,
+          "device": 22.37333,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 45.52533,
+          "target": 16.288,
+          "relative": 0.357779,
+          "device": 45.52533,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 28,
+        "spill": false,
+        "static_ops": {
+          "LDG": 22,
+          "STG": 2,
+          "SHFL": 36,
+          "BAR": 2
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.838,
+              "peak_steps": 28,
+              "p50_steps": 3,
+              "warps": 38732
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.2107,
+              "peak_steps": 15,
+              "p50_steps": 1,
+              "warps": 262144
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short groups waste slots; compare smaller team or vector"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            121.82,
+            -51.49
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "cross-profile rank reversal: retain complementary schedules"
+          ]
+        },
+        "build_s": 1.5491,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.549132888,
+        "eval_s": 1.419233977,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.808073995,
+        "sass_s": 0.73655993,
+        "lower_s": 0.006136772,
+        "extra_s": 8.3637e-05,
+        "lookup_s": 0.0004434
+      },
+      "online": {
+        "P_device": 22.3733323316,
+        "P_prep": 0,
+        "P_expert": 17.4880002936,
+        "P_ratio": 0.7816448634,
+        "Q_device": 45.5253322919,
+        "Q_prep": 0,
+        "Q_expert": 16.2879998485,
+        "Q_ratio": 0.357778824
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 22.9102224112,
+            "ref_us": 17.692445053,
+            "kernel_us": 22.9102224112,
+            "prep_us": 0,
+            "ratio": 0.772251126
+          },
+          {
+            "device": "B",
+            "agent_us": 22.8657772144,
+            "ref_us": 17.6159996125,
+            "kernel_us": 22.8657772144,
+            "prep_us": 0,
+            "ratio": 0.7704089587
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 45.420444674,
+            "ref_us": 17.5004452467,
+            "kernel_us": 45.420444674,
+            "prep_us": 0,
+            "ratio": 0.3852988532
+          },
+          {
+            "device": "B",
+            "agent_us": 45.2817777792,
+            "ref_us": 17.372444272,
+            "kernel_us": 45.2817777792,
+            "prep_us": 0,
+            "ratio": 0.3836519926
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 1,
+        "best_long": 0.7398593297,
+        "min_six": 0.7090176297,
+        "matched": false
+      }
+    },
+    {
+      "round": 3,
+      "wall_s": 7.791,
+      "elapsed_s": 30.987,
+      "input_tokens": 18740,
+      "cached_input_tokens": 18109,
+      "output_tokens": 96,
+      "total_tokens": 18836,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 26.0799999038,
+      "Q_us": 84.0639968713,
+      "P_ratio": 0.6710634123,
+      "Q_ratio": 0.1940109197,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "256 256 4 4 0 0 0 0 0 occupancy",
+      "feedback": {
+        "round": 3,
+        "state": "ok",
+        "P": {
+          "us": 26.08,
+          "target": 17.50133,
+          "relative": 0.671063,
+          "device": 26.08,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 84.064,
+          "target": 16.30933,
+          "relative": 0.194011,
+          "device": 84.064,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 28,
+        "spill": false,
+        "static_ops": {
+          "LDG": 24,
+          "STG": 2,
+          "SHFL": 40,
+          "BAR": 2
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.6641,
+              "peak_steps": 14,
+              "p50_steps": 2,
+              "warps": 77464
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.1102,
+              "peak_steps": 8,
+              "p50_steps": 1,
+              "warps": 524288
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short groups waste slots; compare smaller team or vector"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            -14.21,
+            -73.73
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "check trade-off between work per thread and divergent short groups"
+          ]
+        },
+        "build_s": 1.54,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.539998741,
+        "eval_s": 1.211526124,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.807896188,
+        "sass_s": 0.728056815,
+        "lower_s": 0.006108032,
+        "extra_s": 8.1742e-05,
+        "lookup_s": 0.000460696
+      },
+      "online": {
+        "P_device": 26.0799999038,
+        "P_prep": 0,
+        "P_expert": 17.5013337284,
+        "P_ratio": 0.6710634123,
+        "Q_device": 84.0639968713,
+        "Q_prep": 0,
+        "Q_expert": 16.3093333443,
+        "Q_ratio": 0.1940109197
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 25.8737785949,
+            "ref_us": 17.692445053,
+            "kernel_us": 25.8737785949,
+            "prep_us": 0,
+            "ratio": 0.6837982704
+          },
+          {
+            "device": "B",
+            "agent_us": 25.8808881044,
+            "ref_us": 17.6159996125,
+            "kernel_us": 25.8808881044,
+            "prep_us": 0,
+            "ratio": 0.6806566893
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 83.9679969682,
+            "ref_us": 17.5004452467,
+            "kernel_us": 83.9679969682,
+            "prep_us": 0,
+            "ratio": 0.2084180388
+          },
+          {
+            "device": "B",
+            "agent_us": 83.7831099828,
+            "ref_us": 17.372444272,
+            "kernel_us": 83.7831099828,
+            "prep_us": 0,
+            "ratio": 0.2073501959
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 1,
+        "best_long": 0.7398593297,
+        "min_six": 0.7090176297,
+        "matched": false
+      }
+    },
+    {
+      "round": 4,
+      "wall_s": 7.784,
+      "elapsed_s": 38.771,
+      "input_tokens": 19327,
+      "cached_input_tokens": 18705,
+      "output_tokens": 115,
+      "total_tokens": 19442,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 48.1786678235,
+      "Q_us": 44.0373321374,
+      "P_ratio": 0.3628715303,
+      "Q_ratio": 0.369686332,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 128 1 8 0 0 0 0 0 loads",
+      "feedback": {
+        "round": 4,
+        "state": "ok",
+        "P": {
+          "us": 48.17867,
+          "target": 17.48267,
+          "relative": 0.362872,
+          "device": 48.17867,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 44.03733,
+          "target": 16.28,
+          "relative": 0.369686,
+          "device": 44.03733,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 20,
+        "spill": false,
+        "static_ops": {
+          "LDG": 18,
+          "STG": 2,
+          "SHFL": 36,
+          "BAR": 2
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.9503,
+              "peak_steps": 110,
+              "p50_steps": 9,
+              "warps": 38732
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.5322,
+              "peak_steps": 58,
+              "p50_steps": 1,
+              "warps": 262144
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short queue has stragglers; lower cut or increase its team/load width"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            -53.56,
+            -49.85
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "check trade-off between work per thread and divergent short groups"
+          ]
+        },
+        "build_s": 1.5283,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.528339169,
+        "eval_s": 1.059176858,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.768905538,
+        "sass_s": 0.755882084,
+        "lower_s": 0.006250643,
+        "extra_s": 8.6771e-05,
+        "lookup_s": 0.000476161
+      },
+      "online": {
+        "P_device": 48.1786678235,
+        "P_prep": 0,
+        "P_expert": 17.4826669196,
+        "P_ratio": 0.3628715303,
+        "Q_device": 44.0373321374,
+        "Q_prep": 0,
+        "Q_expert": 16.2799997876,
+        "Q_ratio": 0.369686332
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 52.1155562666,
+            "ref_us": 17.692445053,
+            "kernel_us": 52.1155562666,
+            "prep_us": 0,
+            "ratio": 0.3394849124
+          },
+          {
+            "device": "B",
+            "agent_us": 51.9928882519,
+            "ref_us": 17.6159996125,
+            "kernel_us": 51.9928882519,
+            "prep_us": 0,
+            "ratio": 0.3388155612
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 44.1120002004,
+            "ref_us": 17.5004452467,
+            "kernel_us": 44.1120002004,
+            "prep_us": 0,
+            "ratio": 0.3967275382
+          },
+          {
+            "device": "B",
+            "agent_us": 43.9448886448,
+            "ref_us": 17.372444272,
+            "kernel_us": 43.9448886448,
+            "prep_us": 0,
+            "ratio": 0.3953234337
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 1,
+        "best_long": 0.7398593297,
+        "min_six": 0.7090176297,
+        "matched": false
+      }
+    },
+    {
+      "round": 5,
+      "wall_s": 9.559,
+      "elapsed_s": 48.33,
+      "input_tokens": 19943,
+      "cached_input_tokens": 19292,
+      "output_tokens": 146,
+      "total_tokens": 20089,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 1746,
+      "P_us": 28.3059814551,
+      "Q_us": 25.7852370934,
+      "P_ratio": 0.6172547028,
+      "Q_ratio": 0.633127142,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "16 128 4 4 256 128 0 0 0 balance",
+      "feedback": {
+        "round": 5,
+        "state": "ok",
+        "P": {
+          "us": 28.30598,
+          "target": 17.472,
+          "relative": 0.617255,
+          "device": 27.43733,
+          "prep": 111.187,
+          "phases": 2
+        },
+        "Q": {
+          "us": 25.78524,
+          "target": 16.32533,
+          "relative": 0.633127,
+          "device": 23.09067,
+          "prep": 344.905,
+          "phases": 2
+        },
+        "reg": 30,
+        "spill": false,
+        "static_ops": {
+          "LDG": 41,
+          "STG": 4,
+          "SHFL": 44,
+          "BAR": 2
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.7016,
+              "peak_steps": 4,
+              "p50_steps": 3,
+              "warps": 486
+            },
+            "heavy": {
+              "rows": 8712,
+              "work": 0.9868,
+              "jobs": 8712,
+              "jobs_per_sm": 66,
+              "peak_steps": 28,
+              "merge_pairs": 0,
+              "max_fanin": 1
+            },
+            "advice": [
+              "little work per fragment or many CTAs; try a larger chunk"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.3638,
+              "peak_steps": 4,
+              "p50_steps": 1,
+              "warps": 26554
+            },
+            "heavy": {
+              "rows": 12428,
+              "work": 0.7402,
+              "jobs": 12428,
+              "jobs_per_sm": 94.15,
+              "peak_steps": 15,
+              "merge_pairs": 0,
+              "max_fanin": 1
+            },
+            "advice": [
+              "short groups diverge; bucket lengths or fill a warp",
+              "little work per fragment or many CTAs; try a larger chunk"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            3.07,
+            10.45
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            -20.96,
+            -14.35
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            143276,
+            411280
+          ],
+          "reused_from": null,
+          "advice": [
+            "check trade-off between work per thread and divergent short groups"
+          ]
+        },
+        "build_s": 1.6263,
+        "compiled": 1,
+        "launches": 1746
+      },
+      "costs": {
+        "build_s": 1.626346835,
+        "eval_s": 1.611203512,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.883371694,
+        "sass_s": 0.73824125,
+        "lower_s": 0.010385497,
+        "extra_s": 8.2729e-05,
+        "lookup_s": 0.000835522
+      },
+      "online": {
+        "P_device": 27.4373330176,
+        "P_prep": 111.187,
+        "P_expert": 17.4720001717,
+        "P_ratio": 0.6172547028,
+        "Q_device": 23.0906667809,
+        "Q_prep": 344.905,
+        "Q_expert": 16.3253334661,
+        "Q_ratio": 0.633127142
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 28.6227201801,
+            "ref_us": 17.692445053,
+            "kernel_us": 27.7866654926,
+            "prep_us": 107.015,
+            "ratio": 0.6181259133
+          },
+          {
+            "device": "B",
+            "agent_us": 28.6196076257,
+            "ref_us": 17.6159996125,
+            "kernel_us": 27.7813341882,
+            "prep_us": 107.299,
+            "ratio": 0.615522052
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 41.2765979204,
+            "ref_us": 17.5004452467,
+            "kernel_us": 23.5697776079,
+            "prep_us": 2266.473,
+            "ratio": 0.4239798367
+          },
+          {
+            "device": "B",
+            "agent_us": 26.8485830437,
+            "ref_us": 17.372444272,
+            "kernel_us": 23.4453330437,
+            "prep_us": 435.616,
+            "ratio": 0.6470525556
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 1,
+        "best_long": 0.7398593297,
+        "min_six": 0.7090176297,
+        "matched": false
+      }
+    },
+    {
+      "round": 6,
+      "wall_s": 8.481,
+      "elapsed_s": 56.811,
+      "input_tokens": 20619,
+      "cached_input_tokens": 19908,
+      "output_tokens": 119,
+      "total_tokens": 20738,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 50.3066654007,
+      "Q_us": 25.2533331513,
+      "P_ratio": 0.3455605607,
+      "Q_ratio": 0.6409715062,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 64 4 8 0 0 0 0 1 pair",
+      "feedback": {
+        "round": 6,
+        "state": "ok",
+        "P": {
+          "us": 50.30667,
+          "target": 17.384,
+          "relative": 0.345561,
+          "device": 50.30667,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 25.25333,
+          "target": 16.18667,
+          "relative": 0.640972,
+          "device": 25.25333,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 28,
+        "spill": false,
+        "static_ops": {
+          "LDG": 29,
+          "STG": 2,
+          "SHFL": 28,
+          "BAR": 1
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.9503,
+              "peak_steps": 110,
+              "p50_steps": 9,
+              "warps": 9683
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.5322,
+              "peak_steps": 58,
+              "p50_steps": 1,
+              "warps": 65536
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short queue has stragglers; lower cut or increase its team/load width"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            -55.53,
+            -12.54
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "check trade-off between work per thread and divergent short groups"
+          ]
+        },
+        "build_s": 1.5583,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.558348105,
+        "eval_s": 1.165707504,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.820423605,
+        "sass_s": 0.733883326,
+        "lower_s": 0.006169882,
+        "extra_s": 8.4953e-05,
+        "lookup_s": 0.000433209
+      },
+      "online": {
+        "P_device": 50.3066654007,
+        "P_prep": 0,
+        "P_expert": 17.3839995016,
+        "P_ratio": 0.3455605607,
+        "Q_device": 25.2533331513,
+        "Q_prep": 0,
+        "Q_expert": 16.1866669854,
+        "Q_ratio": 0.6409715062
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 53.4240007401,
+            "ref_us": 17.692445053,
+            "kernel_us": 53.4240007401,
+            "prep_us": 0,
+            "ratio": 0.3311703506
+          },
+          {
+            "device": "B",
+            "agent_us": 53.4435543749,
+            "ref_us": 17.6159996125,
+            "kernel_us": 53.4435543749,
+            "prep_us": 0,
+            "ratio": 0.3296187879
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 27.1022220453,
+            "ref_us": 17.5004452467,
+            "kernel_us": 27.1022220453,
+            "prep_us": 0,
+            "ratio": 0.645719942
+          },
+          {
+            "device": "B",
+            "agent_us": 26.8799993727,
+            "ref_us": 17.372444272,
+            "kernel_us": 26.8799993727,
+            "prep_us": 0,
+            "ratio": 0.646296305
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 1,
+        "best_long": 0.7398593297,
+        "min_six": 0.7090176297,
+        "matched": false
+      }
+    },
+    {
+      "round": 7,
+      "wall_s": 9.105,
+      "elapsed_s": 65.916,
+      "input_tokens": 21240,
+      "cached_input_tokens": 20584,
+      "output_tokens": 117,
+      "total_tokens": 21357,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 32.1093338231,
+      "Q_us": 16.791999961,
+      "P_ratio": 0.5396561764,
+      "Q_ratio": 0.964903951,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "32 128 4 1 0 0 0 0 0 loads",
+      "feedback": {
+        "round": 7,
+        "state": "ok",
+        "P": {
+          "us": 32.10933,
+          "target": 17.328,
+          "relative": 0.539656,
+          "device": 32.10933,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 16.792,
+          "target": 16.20267,
+          "relative": 0.964904,
+          "device": 16.792,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 28,
+        "spill": false,
+        "static_ops": {
+          "LDG": 23,
+          "STG": 2,
+          "SHFL": 28,
+          "BAR": 1
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.9503,
+              "peak_steps": 110,
+              "p50_steps": 9,
+              "warps": 9683
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.5322,
+              "peak_steps": 58,
+              "p50_steps": 1,
+              "warps": 65536
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short queue has stragglers; lower cut or increase its team/load width"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            -30.32,
+            31.52
+          ],
+          "weaker_incumbent": "P",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "cross-profile rank reversal: retain complementary schedules"
+          ]
+        },
+        "build_s": 1.5394,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.53940858,
+        "eval_s": 2.291951643,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.803899953,
+        "sass_s": 0.731347878,
+        "lower_s": 0.006162822,
+        "extra_s": 9.4526e-05,
+        "lookup_s": 0.000518104
+      },
+      "online": {
+        "P_device": 32.1093338231,
+        "P_prep": 0,
+        "P_expert": 17.328000317,
+        "P_ratio": 0.5396561764,
+        "Q_device": 16.791999961,
+        "Q_prep": 0,
+        "Q_expert": 16.2026671072,
+        "Q_ratio": 0.964903951
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 34.1226673788,
+            "ref_us": 17.692445053,
+            "kernel_us": 34.1226673788,
+            "prep_us": 0,
+            "ratio": 0.5184953701
+          },
+          {
+            "device": "B",
+            "agent_us": 34.1866662105,
+            "ref_us": 17.6159996125,
+            "kernel_us": 34.1866662105,
+            "prep_us": 0,
+            "ratio": 0.5152886071
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 18.1102222867,
+            "ref_us": 17.5004452467,
+            "kernel_us": 18.1102222867,
+            "prep_us": 0,
+            "ratio": 0.9663296767
+          },
+          {
+            "device": "B",
+            "agent_us": 17.9591104388,
+            "ref_us": 17.372444272,
+            "kernel_us": 17.9591104388,
+            "prep_us": 0,
+            "ratio": 0.967333228
+          }
+        ]
+      },
+      "prefix": {
+        "P": 2,
+        "Q": 7,
+        "best_long": 0.8635655811,
+        "min_six": 0.7704089587,
+        "matched": false
+      }
+    },
+    {
+      "round": 8,
+      "wall_s": 8.23,
+      "elapsed_s": 74.146,
+      "input_tokens": 21853,
+      "cached_input_tokens": 21205,
+      "output_tokens": 83,
+      "total_tokens": 21936,
+      "compile_attempts": 1,
+      "gpu_trials": 1,
+      "candidate_launches": 874,
+      "P_us": 17.3973329365,
+      "Q_us": 44.5359994967,
+      "P_ratio": 0.9980074136,
+      "Q_ratio": 0.3633914245,
+      "feedback_kind": "evaluator_reply",
+      "valid": true,
+      "proposal": "128 128 4 1 0 0 0 0 0 refine",
+      "feedback": {
+        "round": 8,
+        "state": "ok",
+        "P": {
+          "us": 17.39733,
+          "target": 17.36267,
+          "relative": 0.998007,
+          "device": 17.39733,
+          "prep": 0,
+          "phases": 1
+        },
+        "Q": {
+          "us": 44.536,
+          "target": 16.184,
+          "relative": 0.363391,
+          "device": 44.536,
+          "prep": 0,
+          "phases": 1
+        },
+        "reg": 28,
+        "spill": false,
+        "static_ops": {
+          "LDG": 23,
+          "STG": 2,
+          "SHFL": 36,
+          "BAR": 2
+        },
+        "diagnosis": [
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.838,
+              "peak_steps": 28,
+              "p50_steps": 3,
+              "warps": 38732
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "test load/compare cost at fixed mapping; model does not predict cache effects"
+            ]
+          },
+          {
+            "risk": "diffuse",
+            "short": {
+              "useful": 0.2107,
+              "peak_steps": 15,
+              "p50_steps": 1,
+              "warps": 262144
+            },
+            "heavy": {
+              "rows": 0,
+              "work": 0,
+              "jobs": 0,
+              "jobs_per_sm": 0,
+              "peak_steps": 0,
+              "merge_pairs": 0,
+              "max_fanin": 0
+            },
+            "advice": [
+              "short groups waste slots; compare smaller team or vector"
+            ]
+          }
+        ],
+        "transfer": {
+          "prep_pct": [
+            0,
+            0
+          ],
+          "winning_reuse_vs_current_anchor": [
+            "none",
+            "none"
+          ],
+          "gain_vs_prev_pct": [
+            28.6,
+            -62.3
+          ],
+          "weaker_incumbent": "Q",
+          "mapping_bytes": [
+            0,
+            0
+          ],
+          "reused_from": null,
+          "advice": [
+            "cross-profile rank reversal: retain complementary schedules"
+          ]
+        },
+        "build_s": 1.535,
+        "compiled": 1,
+        "launches": 874
+      },
+      "costs": {
+        "build_s": 1.534999094,
+        "eval_s": 1.818849697,
+        "reject": 0,
+        "duplicate": 0,
+        "graphs": 874,
+        "hit": 0,
+        "ref_kernels": 2604,
+        "ref_graphs": 2604,
+        "nvcc_s": 0.796919989,
+        "sass_s": 0.733871316,
+        "lower_s": 0.006013078,
+        "extra_s": 8.6102e-05,
+        "lookup_s": 0.000575217
+      },
+      "online": {
+        "P_device": 17.3973329365,
+        "P_prep": 0,
+        "P_expert": 17.3626672477,
+        "P_ratio": 0.9980074136,
+        "Q_device": 44.5359994967,
+        "Q_prep": 0,
+        "Q_expert": 16.1840002984,
+        "Q_ratio": 0.3633914245
+      },
+      "retest": {
+        "P": [
+          {
+            "device": "A",
+            "agent_us": 17.6195551951,
+            "ref_us": 17.692445053,
+            "kernel_us": 17.6195551951,
+            "prep_us": 0,
+            "ratio": 1.0041368728
+          },
+          {
+            "device": "B",
+            "agent_us": 17.5608893236,
+            "ref_us": 17.6159996125,
+            "kernel_us": 17.5608893236,
+            "prep_us": 0,
+            "ratio": 1.0031382402
+          }
+        ],
+        "Q": [
+          {
+            "device": "A",
+            "agent_us": 44.4764428669,
+            "ref_us": 17.5004452467,
+            "kernel_us": 44.4764428669,
+            "prep_us": 0,
+            "ratio": 0.3934767288
+          },
+          {
+            "device": "B",
+            "agent_us": 44.3537781636,
+            "ref_us": 17.372444272,
+            "kernel_us": 44.3537781636,
+            "prep_us": 0,
+            "ratio": 0.3916790179
+          }
+        ]
+      },
+      "prefix": {
+        "P": 8,
+        "Q": 7,
+        "best_long": 0.9850624881,
+        "min_six": 0.964903951,
+        "matched": false
+      }
+    }
+  ],
+  "wall_limit_s": 600,
+  "reuse": 128,
+  "initial_feedback": {
+    "round": 0,
+    "state": "input",
+    "P": {
+      "lengths": {
+        "rows": 9683,
+        "items": 11977495,
+        "empty": 0,
+        "mean": 1236.961,
+        "p50": 1035,
+        "p90": 4075,
+        "p95": 4086,
+        "p99": 4122,
+        "p999": 5380,
+        "max": 14050,
+        "top1": 0.037031,
+        "top01": 0.00612,
+        "peak_over_mean": 11.358
+      },
+      "analysis": {
+        "risk": "diffuse",
+        "critical_over_sm": 0.155,
+        "work_gt_p99": 0.0357,
+        "ideas": [
+          "compare a single pass with any extra launch cost"
+        ]
+      }
+    },
+    "Q": {
+      "lengths": {
+        "rows": 65536,
+        "items": 7414141,
+        "empty": 1958,
+        "mean": 113.131,
+        "p50": 10,
+        "p90": 387,
+        "p95": 497,
+        "p99": 741,
+        "p999": 1261,
+        "max": 7315,
+        "top1": 0.087504,
+        "top01": 0.016297,
+        "peak_over_mean": 64.66
+      },
+      "analysis": {
+        "risk": "diffuse",
+        "critical_over_sm": 0.13,
+        "work_gt_p99": 0.0873,
+        "ideas": [
+          "compare a single pass with any extra launch cost"
+        ]
+      }
+    },
+    "transfer": {
+      "distance": 23.987,
+      "median": [
+        1035,
+        10
+      ],
+      "p99": [
+        4122,
+        741
+      ],
+      "rows": [
+        9683,
+        65536
+      ],
+      "mapping": "host stable sort for either ordered plan; unsorted split still scans all rows; unmapped direct has zero table cost",
+      "tradeoff": "when medians diverge, check ordinary team width separately and compare reuse cost on each input"
+    },
+    "compiled": 0,
+    "launches": 0
+  },
+  "final": {
+    "P": 8,
+    "Q": 7,
+    "joint": 0.9850624881,
+    "held": 0.6747384496,
+    "reached": false,
+    "retained": false
+  },
+  "held_out": [
+    {
+      "case": 5,
+      "routed": "P",
+      "device": "A",
+      "agent_us": 14.2079996211,
+      "ref_us": 13.8651430607,
+      "kernel_us": 14.2079996211,
+      "prep_us": 0,
+      "ratio": 0.9758687662
+    },
+    {
+      "case": 5,
+      "routed": "P",
+      "device": "B",
+      "agent_us": 14.1394287348,
+      "ref_us": 13.8262856219,
+      "kernel_us": 14.1394287348,
+      "prep_us": 0,
+      "ratio": 0.9778531991
+    },
+    {
+      "case": 6,
+      "routed": "Q",
+      "device": "A",
+      "agent_us": 14.9005710014,
+      "ref_us": 9.330285447,
+      "kernel_us": 14.9005710014,
+      "prep_us": 0,
+      "ratio": 0.6261696579
+    },
+    {
+      "case": 6,
+      "routed": "Q",
+      "device": "B",
+      "agent_us": 14.8525717003,
+      "ref_us": 9.3257139836,
+      "kernel_us": 14.8525717003,
+      "prep_us": 0,
+      "ratio": 0.6278854714
+    },
+    {
+      "case": 7,
+      "routed": "P",
+      "device": "A",
+      "agent_us": 23.3005711011,
+      "ref_us": 23.2388568776,
+      "kernel_us": 23.3005711011,
+      "prep_us": 0,
+      "ratio": 0.9973513858
+    },
+    {
+      "case": 7,
+      "routed": "P",
+      "device": "B",
+      "agent_us": 23.4057136944,
+      "ref_us": 23.3645715884,
+      "kernel_us": 23.4057136944,
+      "prep_us": 0,
+      "ratio": 0.9982422195
+    },
+    {
+      "case": 8,
+      "routed": "Q",
+      "device": "A",
+      "agent_us": 5.1885715553,
+      "ref_us": 4.9737143729,
+      "kernel_us": 5.1885715553,
+      "prep_us": 0,
+      "ratio": 0.9585903018
+    },
+    {
+      "case": 8,
+      "routed": "Q",
+      "device": "B",
+      "agent_us": 5.3188571972,
+      "ref_us": 5.0971428199,
+      "kernel_us": 5.3188571972,
+      "prep_us": 0,
+      "ratio": 0.9583154108
+    },
+    {
+      "case": 9,
+      "routed": "P",
+      "device": "A",
+      "agent_us": 36.9462839195,
+      "ref_us": 26.7896063049,
+      "kernel_us": 36.9462839195,
+      "prep_us": 0,
+      "ratio": 0.725096098
+    },
+    {
+      "case": 9,
+      "routed": "P",
+      "device": "B",
+      "agent_us": 36.7542845862,
+      "ref_us": 26.7460875606,
+      "kernel_us": 36.7542845862,
+      "prep_us": 0,
+      "ratio": 0.7276998549
+    },
+    {
+      "case": 10,
+      "routed": "Q",
+      "device": "A",
+      "agent_us": 15.6845716493,
+      "ref_us": 10.9851424183,
+      "kernel_us": 15.6845716493,
+      "prep_us": 0,
+      "ratio": 0.7003788604
+    },
+    {
+      "case": 10,
+      "routed": "Q",
+      "device": "B",
+      "agent_us": 15.6845716493,
+      "ref_us": 10.9645718975,
+      "kernel_us": 15.6845716493,
+      "prep_us": 0,
+      "ratio": 0.6990673474
+    },
+    {
+      "case": 11,
+      "routed": "P",
+      "device": "A",
+      "agent_us": 70.8731434175,
+      "ref_us": 30.4926174692,
+      "kernel_us": 70.8731434175,
+      "prep_us": 0,
+      "ratio": 0.4302422046
+    },
+    {
+      "case": 11,
+      "routed": "P",
+      "device": "B",
+      "agent_us": 70.8411421095,
+      "ref_us": 30.5163159105,
+      "kernel_us": 70.8411421095,
+      "prep_us": 0,
+      "ratio": 0.4307710887
+    },
+    {
+      "case": 12,
+      "routed": "P",
+      "device": "A",
+      "agent_us": 68.9211423908,
+      "ref_us": 23.1183015648,
+      "kernel_us": 68.9211423908,
+      "prep_us": 0,
+      "ratio": 0.335431201
+    },
+    {
+      "case": 12,
+      "routed": "P",
+      "device": "B",
+      "agent_us": 69.184001003,
+      "ref_us": 23.1711150489,
+      "kernel_us": 69.184001003,
+      "prep_us": 0,
+      "ratio": 0.3349201363
+    }
+  ]
+}

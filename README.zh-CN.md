@@ -6,6 +6,10 @@
 
 将 HTML 保存到本地，用浏览器打开即可。可以删除一条同步操作、修改质心分片数，或从 1,280 个形状中挑一个，比较普通调用和 CUDA Graph 的预测与实测。演示使用公开数据，无需 GPU。
 
+**[当前 Agent 调优轨迹](trajectories/README.md)** · [v0.5 三条署名索引](trajectories/latest/index.csv) · [实验条件与计分规则](trajectories/protocol.md)
+
+运行 `python -m tools.trajectories --seconds 60` 可比较最近一组分段 ArgMax 八轮搜索在第 60 秒的选择。每条记录标明执行者、基模、推理设置和逐轮提案、反馈与成本。下文的 Assign 分派性能来自另一项实验。
+
 Mini Cake 是围绕 **H200 上的 BF16 K-Means 最近质心分配**构建的独立实验编译器。一份调度可以绑定不同形状，经过资源、同步和流水线检查后生成 CUDA 与 PTX。运行时用离线校准的成本表选调度，热调用不做在线试跑。
 
 设计参考 [CAKE 论文](https://arxiv.org/html/2608.12629v1)图 3、附录 B 及 [FlashLib PR #18](https://github.com/FlashML-org/flashlib/pull/18) 的公开导出。这里的 H200 调度族、定价方法、分桶阈值和实测均由本项目独立完成。仓库不含 CAKE 团队未公开的编译器、智能体或训练数据，也不运行大模型。
