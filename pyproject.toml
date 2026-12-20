@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minicake-h200"
+version = "2026.12.20.4"
+requires-python = ">=3.10"
+description = "Checked SM90a schedules and calibrated dispatch for BF16 K-Means assignment"
+readme = "README.md"
+license = {file = "LICENSE"}
+classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux"]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/newmancai/mini-cake"
+
+[tool.setuptools.packages.find]
+include = ["minicake*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.cu", "*.cu.in", "*.cuh", "*.h"]

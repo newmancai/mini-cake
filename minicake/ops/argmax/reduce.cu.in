@@ -1,0 +1,118 @@
+// Codegen for a schedule. Separate calls share no writable memory except per-plan scratch.
+@@VIEW@@
+namespace prior {
+@@BOUND@@
+}
+constexpr Plan S{@@CONFIG@@};
+extern "C" Plan config04(){return S;}
+using U64=unsigned long long;
+struct PairOp {
+ using T=Pair;
+ __device__ static inline T unit(){return {INT_MAX,-FLT_MAX};}
+ __device__ static inline T encode(int i,float f){return {i,f};}
+ __device__ static inline T best(T a,T b){
+    return (b.value>a.value || (b.value==a.value && b.key<a.key))?b:a;
+ }
+ __device__ static inline T shuffle(T x,int delta,int width){
+    return {__shfl_xor_sync(0xffffffffu,x.key,delta,width),__shfl_xor_sync(0xffffffffu,x.value,delta,width)};
+ }
+ __device__ static inline Pair decode(T a,const float*){return a;}
+};
+struct PackedOp {
+ using T=U64;
+ __device__ static inline T unit(){return 0;}
+ __device__ static inline T encode(int i,float f){
+    unsigned u=(f==0.f)?0u:__float_as_uint(f);
+    unsigned k=u^((u>>31)?0xffffffffu:0x80000000u);
+    return (U64(k)<<32)|unsigned(~i);
+ }
+ __device__ static inline T best(T a,T b){return a>b?a:b;}
+ __device__ static inline T shuffle(T x,int d,int w){return __shfl_xor_sync(0xffffffffu,x,d,w);}
+ __device__ static inline Pair decode(T a,const float* src){
+    int i=int(~unsigned(a));
+    return {i,src[i]}; // Re-read the winning bit pattern including the sign of zero.
+ }
+};
+#include <type_traits>
+using Op=std::conditional_t<S.packed!=0,PackedOp,PairOp>;
+template<int W,class F> __device__ __forceinline__ typename F::T collect(typename F::T v){
+ constexpr int G=(W<32?W:32);
+ #pragma unroll
+ for(int j=G/2;j;j/=2)v=F::best(v,F::shuffle(v,j,G));
+ if constexpr(W>32){
+    __shared__ typename F::T scratch[W/32];
+    if(!(threadIdx.x&31)) scratch[threadIdx.x/32]=v;
+    __syncthreads();
+    if(threadIdx.x<32){
+       v=threadIdx.x<W/32?scratch[threadIdx.x]:F::unit();
+       #pragma unroll
+       for(int j=W/64;j;j/=2)v=F::best(v,F::shuffle(v,j,32));
+    }
+ }
+ return v;
+}
+template<int W,int V,int U>
+__device__ __forceinline__ Op::T read_span(const float* x,int left,int right,int origin,int lane){
+ auto v=Op::unit();
+ int a=min(right,((left+V-1)/V)*V),b=a+(right-a)/V*V;
+ if constexpr(V>1){
+    for(int i=left+lane;i<a;i+=W)v=Op::best(v,Op::encode(i-origin,x[i]));
+    for(int i=b+lane;i<right;i+=W)v=Op::best(v,Op::encode(i-origin,x[i]));
+ }
+ using Vec=std::conditional_t<V==4,float4,std::conditional_t<V==2,float2,float>>;
+ for(int i=a+lane*V;i<b;i+=V*W*U){
+    #pragma unroll
+    for(int k=0;k<U;k++){
+       int j=i+k*V*W;
+       if(j<b){
+          Vec item=*reinterpret_cast<const Vec*>(x+j);
+          if constexpr(V==1)v=Op::best(v,Op::encode(j-origin,item));
+          else {
+             v=Op::best(v,Op::encode(j-origin,item.x));
+             v=Op::best(v,Op::encode(j-origin+1,item.y));
+             if constexpr(V==4){
+                v=Op::best(v,Op::encode(j-origin+2,item.z));
+                v=Op::best(v,Op::encode(j-origin+3,item.w));
+             }
+          }
+       }
+    }
+ }
+ return v;
+}
+template<int W,int B,bool MAPPED>
+__global__ __launch_bounds__(B) void small_rows(View d){
+ const int ix=blockIdx.x*(B/W)+threadIdx.x/W,lane=threadIdx.x%W;
+ bool active=ix<d.small;
+ int row=active?(MAPPED?d.shortIds[ix]:ix):0;
+ int a=active?d.offset[row]:0,b=active?d.offset[row+1]:0;
+ auto val=collect<W,Op>(read_span<W,S.vector,S.ilp>(d.x,a,b,a,lane));
+ if(lane==0&&active)d.y[row]=(a==b)?Pair{1,-FLT_MAX}:Op::decode(val,d.x+a);
+}
+template<int H>
+__global__ __launch_bounds__(H) void large_rows(View d){
+ const int4 u=d.task[blockIdx.x];
+ int a=d.offset[u.x];
+ auto val=collect<H,Op>(read_span<H,S.vector,S.ilp>(d.x,u.y,u.z,a,threadIdx.x));
+ if(!threadIdx.x){
+    Pair q=Op::decode(val,d.x+a);
+    if(u.w>=0)d.temp[u.w]=q;else d.y[u.x]=q;
+ }
+}
+__global__ __launch_bounds__(128) void finish_rows(View d){
+ int q=blockIdx.x;
+ int i=prior::bound(d.owners,d.partials,q),j=prior::bound(d.owners,d.partials,q+1);
+ Pair v=PairOp::unit();
+ for(int z=i+threadIdx.x;z<j;z+=128)v=PairOp::best(v,d.temp[z]);
+ v=collect<128,PairOp>(v);
+ if(!threadIdx.x)d.y[d.merged[q]]=v;
+}
+extern "C" void run04(View d,cudaStream_t stream){
+ constexpr int G=S.block/S.team;
+ if(d.small)small_rows<S.team,S.block,(S.order||S.cut)><<<(d.small+G-1)/G,S.block,0,stream>>>(d);
+ if constexpr(S.cut>0){
+    constexpr int H=S.heavy?S.heavy:64;
+    if(d.large)large_rows<H><<<d.large,H,0,stream>>>(d);
+    if constexpr(S.chunk>0)if(d.merges)finish_rows<<<d.merges,128,0,stream>>>(d);
+ }
+}

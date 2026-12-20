@@ -1,0 +1,26 @@
+template<int D, bool NT, bool KT>
+int enqueue(V x,V c,V sq,void *labels,int b,int n,int k,cudaStream_t stream,bool prepare) {
+    constexpr int bytes = $shared;
+    if (prepare) return cudaFuncSetAttribute(assign_kernel<D,NT,KT>,
+                                             cudaFuncAttributeMaxDynamicSharedMemorySize,bytes);
+    assign_kernel<D,NT,KT><<<dim3((n+127)/128,b,1),256,bytes,stream>>>(
+        static_cast<const bf*>(x),static_cast<const bf*>(c),static_cast<const float*>(sq),
+        static_cast<int*>(labels),n,k);
+    return cudaGetLastError();
+}
+
+// Mode -1 chooses the public route. Mode 1 forces the universal checked variant
+// for testing. Mode 0 admits only fully aligned blocks.
+extern "C" int mc_assign(V x,V c,V sq,void *labels,int b,int n,int k,int d,
+                         cudaStream_t stream,int mode,int prepare) {
+    if (!x||!c||!sq||!labels||b<=0||b>65535||n<=0||k<=0||n>$max_axis||k>$max_axis||
+        mode < -1||mode>1||(uintptr_t(x)|uintptr_t(c))%16||
+        ((uintptr_t(sq)|uintptr_t(labels))%4)) return cudaErrorInvalidValue;
+    bool nt=n%128, kt=k%128 || (uintptr_t(sq)%8);
+    if (mode==0 && (nt||kt)) return cudaErrorInvalidValue;
+    if (mode==1) nt=kt=true;
+    switch(d) {
+$cases
+    default: return cudaErrorInvalidValue;
+    }
+}

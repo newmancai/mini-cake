@@ -1,0 +1,32 @@
+template<int D,int R,int MODE,int PRE>
+int run(View a, int warps,int stage,cudaStream_t stream) {
+  constexpr bool owned=MODE==3;
+  int threads=32*warps, chunks=(a.N+BLOCK-1)/BLOCK;
+  int64_t z=owned ? 1 : (int64_t(a.B)*a.K*(D/4)+BLOCK-1)/BLOCK;
+  reset<D,owned><<<unsigned(z),BLOCK,0,stream>>>(a);
+  if constexpr (MODE==2) {
+    rank_keys<<<dim3(chunks,a.B),BLOCK,0,stream>>>(a);
+    prefix<<<a.B,BLOCK,0,stream>>>(a);
+    scatter<<<dim3(chunks,a.B),BLOCK,0,stream>>>(a);
+  }
+  if constexpr (owned) {
+    owner<D><<<dim3(a.K,a.B),threads,(threads/G)*D*sizeof(float),stream>>>(a);
+  } else {
+    int span=(threads/G)*R;
+    segments<D,R,MODE,PRE><<<dim3((a.N+span-1)/span,a.B),threads,0,stream>>>(a);
+  }
+  if(stage==0) finish<D><<<(a.B*a.K+BLOCK/G-1)/(BLOCK/G),BLOCK,0,stream>>>(a);
+  return int(cudaGetLastError());
+}
+
+extern "C" int mc03(const BF* x,const int* y,const BF* old,float* sums,int* counts,
+  BF* out,float* shift,float* peak,int* bad,int* keys,int* indices,int* ranks,int* starts,
+  int b,int n,int k,int d,int schedule,int stage,cudaStream_t stream) {
+  if(b<=0 || b>65535 || n<=0 || k<=0 || int64_t(b)*n>2147482624LL ||
+     int64_t(b)*k>2147482624LL || (stage!=0 && stage!=1)) return -1;
+  View a{x,y,old,sums,counts,out,shift,peak,bad,keys,indices,ranks,starts,b,n,k};
+  switch(d) {
+$cases
+  }
+  return -2;
+}

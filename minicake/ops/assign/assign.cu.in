@@ -1,0 +1,70 @@
+// Generated from a typed SM90a tile loop. Only the transfer, interval and sink specialize.
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <cstdint>
+#include <climits>
+
+using bf = __nv_bfloat16;
+using U = unsigned long long;
+using V = const void*;
+
+
+struct alignas(8) Winner {float score; int label;};
+static_assert(sizeof(Winner)==8);
+$transport
+__device__ __forceinline__ U desc(char *p) {
+    return (1ull<<62) | (${stride16}ull<<32) | (1ull<<16) |
+           (unsigned(__cvta_generic_to_shared(p))>>4);
+}
+
+$dot
+
+template<bool Mask> __device__ __forceinline__
+float2 norms_at(const float *sq,int col,int k) {
+    if constexpr (!Mask) {
+        return *reinterpret_cast<const float2*>(sq+col);
+    } else {
+        // The next batch of an odd K tensor need not be float2 aligned.
+        float inf = __int_as_float(0x7f800000);
+        return make_float2(col<k ? sq[col] : inf, col+1<k ? sq[col+1] : inf);
+    }
+}
+
+template<int D, bool NT, bool KT>
+__global__ __launch_bounds__($threads,$min_ctas)
+void $kernel($inputs, const float* __restrict__ sq, $output,
+             int n, int k) {
+    extern __shared__ __align__($alignment) char sh[];
+    constexpr int bytes = ((D+63)/64)*16384;
+    char *A = sh+$x_offset, *B = sh+$c_offset;
+    const int t=threadIdx.x;
+    const int start=blockIdx.x*128;
+    size_t base=size_t(blockIdx.y)*n+start;
+    const int tiles=(k+127)/128;
+    $interval
+    $setup
+    sq+=size_t(blockIdx.y)*k;
+    $prologue
+    U ad=desc(A+(t>>7)*$wg_step);
+    float best[2]={__int_as_float(0x7f800000),__int_as_float(0x7f800000)};
+    int idx[2]={$initial,$initial};
+    #pragma unroll 1
+    for(int tile=first;tile<end;++tile){
+        $actions
+    }
+    #pragma unroll
+    for(int r=0;r<2;r++){
+        #pragma unroll
+        for($shuffles){
+            float z=__shfl_xor_sync(0xffffffff,best[r],h);
+            int pos=__shfl_xor_sync(0xffffffff,idx[r],h);
+            $take
+        }
+        int rel=16*(t>>5)+((t>>2)&7)+8*r;
+        if(!(t&3) && (!NT || start+rel<n)){
+            $store
+        }
+    }
+}
+$merge
+$host

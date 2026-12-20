@@ -1,0 +1,13 @@
+__device__ __forceinline__
+void fetch3(char *ptr,const CUtensorMap *map,int row,unsigned edge) {
+    unsigned dst=unsigned(__cvta_generic_to_shared(ptr));
+    asm volatile("mbarrier.arrive.expect_tx.release.cta.shared::cta.b64 _, [%0], %1;"
+                 :: "r"(edge), "r"($tile_bytes) : "memory");
+    #pragma unroll
+    for(int slab=0;slab<$slabs;++slab){
+        asm volatile("cp.async.bulk.tensor.3d.shared::cta.global.mbarrier::complete_tx::bytes "
+                     "[%0], [%1, {%2,%3,%4}], [%5];"
+                     :: "r"(dst+slab*16384), "l"(map), "r"(64*slab), "r"(row),
+                        "r"(blockIdx.y), "r"(edge) : "memory");
+    }
+}

@@ -1,0 +1,23 @@
+template<int D, bool Mask> __device__ __forceinline__
+void copy_tile(char *dst, const bf *src, int rows$extra) {
+    constexpr int width = (D+63)/64*8; // vectors per physical row
+    constexpr int lanes = 256/width;
+    $thread
+    #pragma unroll
+    for (int u=0; u<128/lanes; ++u) {
+        $copy_indices
+        auto *to = reinterpret_cast<uint4*>(dst)+(j>>3)*1024+r*8+((j&7)^(r&7));
+        unsigned sm = (unsigned)__cvta_generic_to_shared(to);
+        if constexpr (!Mask && D%64==0) {
+            $full_address
+            asm volatile("cp.async.cg.shared.global [%0], [%1], 16;" ::
+                         "r"(sm), "l"(from) : "memory");
+        } else {
+            const bool valid = (!Mask || r<rows) && j<D/8;
+            // Keep even unused source addresses inside a real allocation.
+            const bf *from = src + (valid ? r*D+j*8 : 0);
+            asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;" ::
+                         "r"(sm), "l"(from), "r"(valid ? 16 : 0) : "memory");
+        }
+    }
+}

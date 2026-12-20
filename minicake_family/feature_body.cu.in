@@ -1,0 +1,25 @@
+float acc[64];
+        #pragma unroll
+        for(int u=0;u<$slabs;++u) {
+            const int seq=(tile-first)*$slabs+u;
+            const int i=seq%$depth;
+            const unsigned phase=(seq/$depth)&1;
+            const unsigned ax=sm+8*i, ac=sm+8*(i+$depth);
+            char *pa=A+i*16384, *pb=B+i*16384;
+            acquire(ax,phase);
+            acquire(ac,phase);
+            asm volatile("fence.proxy.async.shared::cta;":::"memory");
+            U sa=desc(pa+(t>>7)*$wg_step), sb=desc(pb);
+            asm volatile("wgmma.fence.sync.aligned;":::"memory");
+            /*DOT*/
+            asm volatile("wgmma.commit_group.sync.aligned;":::"memory");
+            asm volatile("wgmma.wait_group.sync.aligned 0;":::"memory");
+            __syncthreads();
+            // Release after both warp groups finish. A refill belongs to this split only.
+            const int next=tile+(u+$depth)/$slabs;
+            const int col=((u+$depth)%$slabs)*64;
+            if(next<end) {
+                if(t==$issuer_x) get_slab(pa,&mapX,start,col,ax);
+                if(t==$issuer_c) get_slab(pb,&mapC,next*128,col,ac);
+            }
+        }

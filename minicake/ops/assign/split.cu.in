@@ -1,0 +1,22 @@
+extern "C" int mc_split(const bf* x,const bf* c,const float* sq,int* labels,Winner* w,
+                        int b,int n,int k,int p,size_t capacity,cudaStream_t stream,int prepare) {
+    if (!x||!c||!sq||!labels||!w || b<1||b>65535||n<1||n>$max_axis||k<1||k>$max_axis||
+        (p!=2 && p!=4 && p!=8) || (k+127)/128<p || size_t(b)*n*p>0x7fffffffu||
+        (uintptr_t(x)|uintptr_t(c))%16 || uintptr_t(w)%8 || uintptr_t(sq)%8 || uintptr_t(labels)%4 ||
+        capacity<size_t(b)*n*p*sizeof(Winner))return cudaErrorInvalidValue;
+    dim3 grid((n+127)/128,b,p);
+    const bool nt=n%128, kt=k%128;
+    #define START(NT,KT) do { \
+        if(prepare)return cudaFuncSetAttribute(partial<$dim,NT,KT>,cudaFuncAttributeMaxDynamicSharedMemorySize,$shared); \
+        partial<$dim,NT,KT><<<grid,256,$shared,stream>>>(x,c,sq,w,n,k); \
+    }while(0)
+    if(nt) {
+        if(kt)START(true,true);else START(true,false);
+    } else {
+        if(kt)START(false,true);else START(false,false);
+    }
+    #undef START
+    cudaError_t err=cudaGetLastError();
+    if(err!=cudaSuccess)return err;
+    return merge_labels(w,labels,b*n,p,stream);
+}

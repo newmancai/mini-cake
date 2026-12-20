@@ -1,0 +1,52 @@
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <cstdint>
+#include <climits>
+#include <type_traits>
+using bf = __nv_bfloat16;
+namespace mc {
+using BF = bf;
+constexpr int G=16;
+@@LOAD@@
+}
+__global__ __launch_bounds__(64) void mc_launch_kernel(const int* __restrict__ ptr,const int* __restrict__ idx,const bf* __restrict__ w,const bf* __restrict__ x,float* __restrict__ y,int M,int N,int E,const int* buf) {
+    const int row0 = int(blockIdx.x) * 1;
+    int t=threadIdx.x, lane=t&15, s=t>>4;
+    int a=ptr[row0]+s,b=ptr[row0+1];
+    float z[4][8]={};
+    for(int i=a;i<b;i+=16){
+      #pragma unroll
+      for(int k=0;k<4;k++){
+        int j=i+4*k;
+        if(j<b){
+          float f[8];
+          mc::load_row<128>(x+idx[j]*128,lane,f);
+          float wj=__bfloat162float(w[j]);
+          #pragma unroll
+          for(int d=0;d<8;d++) z[k][d]=fmaf(f[d],wj,z[k][d]);
+        }
+      }
+    }
+    #pragma unroll
+    for(int d=0;d<8;d++) z[0][d]=(z[0][d]+z[1][d])+(z[2][d]+z[3][d]);
+    __shared__ float4 sm[128];
+    #pragma unroll
+    for(int j=0;j<2;j++){
+      float *p=&z[0][j*4];
+      sm[t+j*64]=make_float4(p[0],p[1],p[2],p[3]);
+    }
+    __syncthreads();
+    if(t<32){
+      int h=(t&1)*64+t/2;
+      float4 v=sm[h];
+      #pragma unroll
+      for(int k=1;k<4;k++){
+        float4 u=sm[h+16*k];
+        v.x+=u.x; v.y+=u.y; v.z+=u.z; v.w+=u.w;
+      }
+      reinterpret_cast<float4*>(y)[row0*32+t]=v;
+    }
+}
+extern "C" void mc_launch(const int* __restrict__ ptr,const int* __restrict__ idx,const bf* __restrict__ w,const bf* __restrict__ x,float* __restrict__ y,int M,int N,int E,const int* buf, cudaStream_t stream) {
+    mc_launch_kernel<<<(M+0)/1,64,0,stream>>>(ptr,idx,w,x,y,M,N,E,buf);
+}

@@ -1,0 +1,75 @@
+# Mini Cake 中文说明
+
+[English](README.md) · [调度设计](docs/scheduling.md) · [完整复现步骤](docs/reproduce.md) · [公开数据字典](data/README.md) · [发布复核](docs/release.md)
+
+Mini Cake 是围绕 **H200 上的 BF16 K-Means 最近质心分配**构建的独立实验编译器。一份调度可以绑定不同形状，经过资源、同步和流水线检查后生成 CUDA 与 PTX。运行时用离线校准的成本表选调度，热调用不做在线试跑。
+
+设计参考 [CAKE 论文](https://arxiv.org/html/2608.12629v1)图 3、附录 B 及 [FlashLib PR #18](https://github.com/FlashML-org/flashlib/pull/18) 的公开导出。这里的 H200 调度族、定价方法、分桶阈值和实测均由本项目独立完成。仓库不含 CAKE 团队未公开的编译器、智能体或训练数据，也不运行大模型。
+
+## 没有 GPU 也可以复现的部分
+
+在仓库根目录用 Python 3.10 及以上版本运行前两条命令。第三条使用 Node.js 22 及以上版本，重新拟合当前定价表并逐字节比对。
+
+```bash
+python -m unittest discover -s tests -v
+python -m tools.replay --check-plans
+node tools/evolve-refit.cjs
+```
+
+静态检查覆盖序列化、合法性、模板生成、资源约束、计时和独立计分。重放检查 2,816 个合成测试形状的调度选择，以及它们与 5,888 个校准形状是否按调度键隔离。拟合只使用校准集的 46,010 组候选计时中位数。
+
+## 在 H200 上使用
+
+需要 Linux、单张空闲的 132 SM H200、可用的 CUDA PyTorch、SM90a 工具链及 C++17 主机编译器。先按环境安装 PyTorch、setuptools 和 wheel。将以下卡号改成本机空闲卡号。
+
+```bash
+export CUDA_VISIBLE_DEVICES=0
+export PATH=/usr/local/cuda/bin:$PATH
+python -m pip install --no-build-isolation --no-deps .
+python -I -B examples/evolved_assign.py --shape 2 129 1025 128
+python -m benchmarks.run warm --group main --limit 4 --output results/smoke.jsonl
+python -m tools.score results/smoke.jsonl --partial
+```
+
+```python
+from minicake.runtime import Session
+from minicake_evolve.runtime import CalibratedAssign
+
+assign = CalibratedAssign(Session(limit=4 << 20))
+# x 和 c 分别为连续 BF16 张量 [B,N,D] 与 [B,K,D]，out 为 int32 [B,N]。
+# 质心改变后重算 c_sq，也可以省略它，让入口自行计算。
+c_sq = assign.compute_norms(c)
+labels = assign(x, c, c_sq=c_sq, out=out)
+```
+
+单一主机线程复用同一个实例。首次调用可能编译内核，编译缓存应由自己控制。固定地址重放前先在图外绑定和预热，保持原设备、流及张量存储有效。
+
+## 结果怎么读
+
+以下是原始冻结实验。每个样本先计算耗时比，再对所有可比较样本取等权几何平均。A 和 B 分别代表两台 H200。
+
+| 口径 | A | B |
+|---|---:|---:|
+| 1,280 条主集，动态热调用，旧版耗时 / 新版耗时 | 1.0216× | 1.0211× |
+| 动态入口距同一候选池实测最佳的差距 | 3.42% → 1.24% | 3.40% → 1.27% |
+| 384 条 K≤128 专项，CUDA Graph，旧版 / 新版 | 1.1929× | 1.1922× |
+| 640 条独立形状，冷 L2 设备时间，原策略 / 新策略 | 1.0345× | 1.0347× |
+| 124 条公开记录，预计算范数，H200 Triton / 新版 | 1.9888× | 1.9846× |
+| 同样的 124 条，计入两组范数和输出分配 | 1.3765× | 1.3752× |
+
+![热调用比最快候选慢超过 10% 的形状数，A 从 127 降到 6，B 从 129 降到 8。](docs/gaps.svg)
+
+每一行统计相对最快候选超过对应差距的形状数，行与行之间有重叠。用 `python -m tools.plot --check` 可以对照原始 CSV 检查图中数据。
+
+主集动态收益主要来自重新估计质心分片的代价。新增的小 K 调度对图重放收益明显，同一组的动态调用仅快约 0.25%。窄维度计划未命中时，首次调用速度比约为 0.82×，连续 32 次仍约 0.967×。因此新版保留为可选入口，老版本 `KMeansAssign` 仍可使用。
+
+离线筛选从 10,841 次候选试跑缩减到 3,810 次。赢家用独立输入和另一批计时打分，距逐形状最佳还差 0.176% / 0.165%。同一形状现在已经公开，后续泛化评估要留出新输入。
+
+## 使用边界
+
+- D 取 16 到 512 的 16 倍数。成本表要求 B≤8、G=B×ceil(N/128)≤1056、T=ceil(K/128)≤64、G×T≤20000，分片工作区上限 4 MiB。
+- `live` 用于普通动态调用，`graph` 用于固定地址重放，`cold` 的标定范围为 K≤128。[设备策略示例](examples/device_plan.py)在已知冷缓存且 K>128 的域内借用图模式排名。该示例没有探测缓存状态。
+- 外部对照为固定版本的 FlashLib H200 Triton 基准程序。出现共享内存不足的额外形状单独计数，不能计为胜出。见[40 点独立复现](upstream/h200_repro/README.md)。
+- 上述结论针对分配算子。质心更新、完整 K-Means、真实模型后端和其他架构都需要单独评测。浮点近似并列可能改变标签，误差判定见[实验协议](docs/reproduce.md)。
+
+本项目采用 [Apache-2.0](LICENSE)，外部依赖和引用见[来源说明](THIRD_PARTY.md)。

@@ -1,0 +1,34 @@
+// Each map belongs to one prepared call and its live tensor. Box depth is one
+// batch: overrun rows are zero, never a read from the following batch.
+struct alignas(64) Maps { CUtensorMap x, c; };
+static_assert(sizeof(Maps)==256);
+static int encode(CUtensorMap* map, V src, int b, int rows, int d) {
+    cuuint64_t dims[3]={unsigned(d),unsigned(rows),unsigned(b)};
+    cuuint64_t stride[2]={2ull*d,2ull*rows*d};
+    cuuint32_t box[3]={64,128,1}, step[3]={1,1,1};
+    return int(cuTensorMapEncodeTiled(map,CU_TENSOR_MAP_DATA_TYPE_BFLOAT16,3,
+        const_cast<void*>(src),dims,stride,box,step,CU_TENSOR_MAP_INTERLEAVE_NONE,
+        CU_TENSOR_MAP_SWIZZLE_128B,CU_TENSOR_MAP_L2_PROMOTION_NONE,CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE));
+}
+extern "C" int mc_tma_assign(V x,V c,const float* sq,int* labels,Winner* w,
+        int b,int n,int k,int d,int p,size_t capacity,Maps* maps,cudaStream_t stream,int prepare) {
+    if(!x||!c||!sq||!labels||!maps||uintptr_t(maps)%64||
+       (uintptr_t(x)|uintptr_t(c))%16||(uintptr_t(labels)|uintptr_t(sq))%4||
+       b<1||b>65535||n<1||k<1||n>$max_axis||k>$max_axis||
+       d<=128||d>512||d%16||(d+63)/64*64!=$width||(p!=1&&p!=2&&p!=4&&p!=8)||(k+127)/128<p||
+       (p!=1&&(!w||uintptr_t(w)%8||size_t(b)*n*p>0x7fffffffu||capacity<size_t(b)*n*p*8)))
+        return cudaErrorInvalidValue;
+    if(prepare){
+        int rc=encode(&maps->x,x,b,n,d);
+        if(rc)return rc;
+        rc=encode(&maps->c,c,b,k,d);
+        if(rc)return rc;
+        return cudaFuncSetAttribute(wide_tiled<$width,true,true>,cudaFuncAttributeMaxDynamicSharedMemorySize,$shared);
+    }
+    void *dst=p==1?static_cast<void*>(labels):static_cast<void*>(w);
+    wide_tiled<$width,true,true><<<dim3((n+127)/128,b,p),256,$shared,stream>>>(
+        maps->x,maps->c,sq,dst,n,k);
+    int rc=cudaGetLastError();
+    if(rc||p==1)return rc;
+    return merge_labels(w,labels,b*n,p,stream);
+}

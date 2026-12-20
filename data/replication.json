@@ -1,0 +1,276 @@
+{
+  "A": {
+    "device-group-control": {
+      "bind_us": 277.4575,
+      "cold_speed": 1.0009979305916192,
+      "failures": 11,
+      "paired": 181,
+      "rows": 192,
+      "triton_speed": 1.4027010468421786,
+      "wins": 158
+    },
+    "device-group-device": {
+      "bind_us": 269.664,
+      "cold_speed": 1.0335189100680544,
+      "failures": 9,
+      "paired": 631,
+      "rows": 640,
+      "triton_speed": 2.648528246889654,
+      "wins": 628
+    },
+    "device-group-k256": {
+      "bind_us": 250.89299999999997,
+      "cold_speed": 1.2354729028235496,
+      "failures": 0,
+      "paired": 192,
+      "rows": 192,
+      "triton_speed": 1.542771359458243,
+      "wins": 192
+    },
+    "device-group-public": {
+      "bind_us": 255.8545,
+      "cold_speed": 1.0538328449573409,
+      "failures": 0,
+      "paired": 124,
+      "rows": 124,
+      "triton_speed": 2.405715584848064,
+      "wins": 124
+    },
+    "first": {
+      "failures": 0,
+      "narrow_32": 0.9673439328740366,
+      "narrow_first": 0.8175233348774458,
+      "rows": 1280,
+      "speed_1": 1.4720820444376623,
+      "speed_32": 1.1164189618143738
+    },
+    "public-timing-span": {
+      "assign_speed": 2.294272811302428,
+      "failures": 0,
+      "raw_speed": 1.4299811360360726,
+      "refresh_speed": 2.6124823227993152,
+      "rows": 124,
+      "wins": 118
+    },
+    "public-timing-wall": {
+      "assign_speed": 1.9785677095045335,
+      "failures": 0,
+      "raw_speed": 1.3612443377915184,
+      "refresh_speed": 2.3754330919740676,
+      "rows": 124,
+      "wins": 124
+    },
+    "screen-all-cached": {
+      "calls": 732434,
+      "candidates": 10841,
+      "gap": 1.0005747056353735,
+      "launches": 1245470,
+      "over10": 0,
+      "seconds": 38.59753222798463
+    },
+    "screen-all-empty": {
+      "calls": 732434,
+      "candidates": 10841,
+      "gap": 1.000631251966776,
+      "launches": 1245470,
+      "over10": 0,
+      "seconds": 117.95062501303619
+    },
+    "screen-new-cached": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.001550071633603,
+      "launches": 457722,
+      "over10": 1,
+      "seconds": 12.919622704968788
+    },
+    "screen-new-empty": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0016589521909576,
+      "launches": 457722,
+      "over10": 1,
+      "seconds": 92.25758826703532
+    },
+    "screen-old-cached": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0101721965185886,
+      "launches": 463439,
+      "over10": 23,
+      "seconds": 12.84061269403901
+    },
+    "screen-old-empty": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0102256567543813,
+      "launches": 463439,
+      "over10": 23,
+      "seconds": 87.8633635789738
+    },
+    "warm-group-low": {
+      "failures": 0,
+      "graph_speed": 1.143546023548944,
+      "live_new_gap": 1.0199981229653357,
+      "live_old_gap": 1.0365715933885935,
+      "live_refit": 1.0150999688582867,
+      "live_speed": 1.0162485303159927,
+      "new_minus_forced_us": 0.28279174999999945,
+      "plan_us": 95.013,
+      "rows": 512,
+      "small_graph": 1.1916292628840917,
+      "small_live": 1.0025505882781636
+    },
+    "warm-group-main": {
+      "after": 5,
+      "before": 130,
+      "failures": 0,
+      "graph_speed": 1.0177539228074783,
+      "live_new_gap": 1.0126315482600796,
+      "live_old_gap": 1.034331991792476,
+      "live_refit": 1.021405663552636,
+      "live_speed": 1.0214297525784997,
+      "new_minus_forced_us": 0.06257300000000221,
+      "plan_us": 103.1845,
+      "rows": 1280,
+      "wins": 860
+    }
+  },
+  "B": {
+    "device-group-control": {
+      "bind_us": 279.273,
+      "cold_speed": 1.0005624730475169,
+      "failures": 11,
+      "paired": 181,
+      "rows": 192,
+      "triton_speed": 1.4065575003781123,
+      "wins": 157
+    },
+    "device-group-device": {
+      "bind_us": 270.5055,
+      "cold_speed": 1.0326935961422674,
+      "failures": 9,
+      "paired": 631,
+      "rows": 640,
+      "triton_speed": 2.640465406966946,
+      "wins": 628
+    },
+    "device-group-k256": {
+      "bind_us": 254.45850000000002,
+      "cold_speed": 1.2350860926183758,
+      "failures": 0,
+      "paired": 192,
+      "rows": 192,
+      "triton_speed": 1.5414395471221978,
+      "wins": 192
+    },
+    "device-group-public": {
+      "bind_us": 257.46349999999995,
+      "cold_speed": 1.0553961828855467,
+      "failures": 0,
+      "paired": 124,
+      "rows": 124,
+      "triton_speed": 2.4180682970495537,
+      "wins": 124
+    },
+    "first": {
+      "failures": 0,
+      "narrow_32": 0.9673696742612904,
+      "narrow_first": 0.8186661137111606,
+      "rows": 1280,
+      "speed_1": 1.4720832521587446,
+      "speed_32": 1.1169300409214724
+    },
+    "public-timing-span": {
+      "assign_speed": 2.2866603210398204,
+      "failures": 0,
+      "raw_speed": 1.4339197805205997,
+      "refresh_speed": 2.5920663057612403,
+      "rows": 124,
+      "wins": 118
+    },
+    "public-timing-wall": {
+      "assign_speed": 1.9670301080336363,
+      "failures": 0,
+      "raw_speed": 1.371208513833621,
+      "refresh_speed": 2.297387180162103,
+      "rows": 124,
+      "wins": 124
+    },
+    "screen-all-cached": {
+      "calls": 732434,
+      "candidates": 10841,
+      "gap": 1.0007510514848479,
+      "launches": 1245470,
+      "over10": 1,
+      "seconds": 38.7139123280067
+    },
+    "screen-all-empty": {
+      "calls": 732434,
+      "candidates": 10841,
+      "gap": 1.0006193665230587,
+      "launches": 1245470,
+      "over10": 0,
+      "seconds": 118.4194731299649
+    },
+    "screen-new-cached": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0017249844731826,
+      "launches": 457722,
+      "over10": 2,
+      "seconds": 12.940773990005255
+    },
+    "screen-new-empty": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0016515606095462,
+      "launches": 457722,
+      "over10": 2,
+      "seconds": 92.77155568700982
+    },
+    "screen-old-cached": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.0102390839739106,
+      "launches": 463439,
+      "over10": 24,
+      "seconds": 12.867892262001988
+    },
+    "screen-old-empty": {
+      "calls": 255585,
+      "candidates": 3810,
+      "gap": 1.010368505959008,
+      "launches": 463439,
+      "over10": 26,
+      "seconds": 88.46144967101282
+    },
+    "warm-group-low": {
+      "failures": 0,
+      "graph_speed": 1.1446377766505733,
+      "live_new_gap": 1.02013126641987,
+      "live_old_gap": 1.0355887226848965,
+      "live_refit": 1.0138721852759658,
+      "live_speed": 1.0151524188835757,
+      "new_minus_forced_us": 0.28453099999999854,
+      "plan_us": 94.102,
+      "rows": 512,
+      "small_graph": 1.1933296172587504,
+      "small_live": 1.0015071328325338
+    },
+    "warm-group-main": {
+      "after": 7,
+      "before": 130,
+      "failures": 0,
+      "graph_speed": 1.0176465068293128,
+      "live_new_gap": 1.012580729194014,
+      "live_old_gap": 1.0335515143716694,
+      "live_refit": 1.0212163811127206,
+      "live_speed": 1.0207102353156055,
+      "new_minus_forced_us": 0.0696982500000054,
+      "plan_us": 102.12,
+      "rows": 1280,
+      "wins": 798
+    }
+  }
+}

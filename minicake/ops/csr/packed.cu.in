@@ -1,0 +1,130 @@
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <cstdint>
+#include <climits>
+#include <type_traits>
+using bf = __nv_bfloat16;
+namespace mc {
+using BF = bf;
+constexpr int G=16;
+@@LOAD@@
+}
+__global__ __launch_bounds__(64) void mc_launch_kernel(const int* __restrict__ ptr,const int* __restrict__ idx,const bf* __restrict__ w,const bf* __restrict__ x,float* __restrict__ y,int M,int N,int E,const int* buf) {
+    const int row0 = int(blockIdx.x) * 1;
+    int t=threadIdx.x, lane=t&15, s=t>>4;
+    float z[2][8]={};
+    int r=row0;
+    if(E>=24*M){
+      uint4 first=reinterpret_cast<const uint4*>(buf)[row0*8+s];
+      uint4 second=reinterpret_cast<const uint4*>(buf)[row0*8+s+4];
+      int start=(first.x>>19)|((first.y>>19)<<13);
+      r=(first.z>>19)|((first.w>>19)<<13);
+      int a=start+s,b=start+(second.x>>19);
+      first.x&=524287u; first.y&=524287u; first.z&=524287u; first.w&=524287u;
+      second.x&=524287u;
+      auto do32=[&](int pos,uint4 v0,uint4 v1,auto count) {
+        uint4 ids[2]={v0,v1};
+        #pragma unroll
+        for(int k=0;k<decltype(count)::value;k++){
+          float f[8];
+          mc::load_row<128>(x+reinterpret_cast<unsigned*>(&ids)[k]*128,lane,f);
+          float wj=pos+k*4<b?__bfloat162float(w[pos+k*4]):0.f;
+          #pragma unroll
+          for(int d=0;d<8;d++) z[k&1][d]=fmaf(f[d],wj,z[k&1][d]);
+        }
+      };
+      if(b-start<=16) {
+        do32(a,first,second,std::integral_constant<int,4>{});
+      } else {
+        do32(a,first,second,std::integral_constant<int,8>{});
+      }
+      int off=32*M+(start&~31);
+      for(int j=32;a+j<b;j+=32) {
+        auto base=reinterpret_cast<const uint4*>(buf+off+j);
+        do32(a+j,base[s],base[s+4],std::integral_constant<int,8>{});
+      }
+    } else {
+    int a=ptr[r]+s,b=ptr[r+1];
+
+    for(int i=a;i<b;i+=16){
+      #pragma unroll
+      for(int k=0;k<4;k++){
+      int j=i+4*k;
+      if(j>=b) continue;
+      float f[8];
+      mc::load_row<128>(x+idx[j]*128,lane,f);
+      float wj=__bfloat162float(w[j]);
+      #pragma unroll
+      for(int d=0;d<8;d++) z[k&1][d]=fmaf(f[d],wj,z[k&1][d]);
+      }
+    }
+    }
+    #pragma unroll
+    for(int d=0;d<8;d++) z[0][d]=z[0][d]+z[1][d];
+    __shared__ float4 sm[128];
+    #pragma unroll
+    for(int j=0;j<2;j++){
+      float *p=&z[0][j*4];
+      sm[t+j*64]=make_float4(p[0],p[1],p[2],p[3]);
+    }
+    __syncthreads();
+    if(t<32){
+      int h=(t>>4)*64+(t&15);
+      float4 v=sm[h];
+      #pragma unroll
+      for(int k=1;k<4;k++){
+        float4 u=sm[h+16*k];
+        v.x+=u.x; v.y+=u.y; v.z+=u.z; v.w+=u.w;
+      }
+      reinterpret_cast<float4*>(y)[r*32+2*(t&15)+(t>>4)]=v;
+    }
+}
+extern "C" void mc_launch(const int* __restrict__ ptr,const int* __restrict__ idx,const bf* __restrict__ w,const bf* __restrict__ x,float* __restrict__ y,int M,int N,int E,const int* buf, cudaStream_t stream) {
+    mc_launch_kernel<<<(M+0)/1,64,0,stream>>>(ptr,idx,w,x,y,M,N,E,buf);
+}
+__global__ __launch_bounds__(256) void mc_prepare_kernel(const int* __restrict__ ptr,const int* __restrict__ idx,int* buf,int M,int N,int E) {
+    const int row0 = int(blockIdx.x) * 256;
+    if(E<24*M) return;
+    __shared__ int keys[256];
+    int t=threadIdx.x,r=row0+t;
+    int key=INT_MAX;
+    if(r<M) key=((1024-(ptr[r+1]-ptr[r]))<<16)|r;
+    keys[t]=key;
+    __syncthreads();
+    for(int step=2;step<=256;step<<=1) {
+      for(int jump=step/2;jump>0;jump>>=1){
+        int u=keys[t^jump];
+        __syncthreads();
+        key=(((t&jump)!=0)^((t&step)!=0))?max(u,key):min(u,key);
+        keys[t]=key;
+        __syncthreads();
+      }
+    }
+    if(r>=M) return;
+    r=key&65535;
+    int q=t*(M/256)+min(t,M%256)+blockIdx.x;
+    int a=ptr[r],b=ptr[r+1];
+    #pragma unroll
+    for(int s=0;s<4;s++){
+      uint4 ids[2];
+      #pragma unroll
+      for(int k=0;k<8;k++) reinterpret_cast<unsigned*>(&ids)[k]=a+s+4*k<b?idx[a+s+4*k]:0;
+      ids[0].x|=unsigned(a)<<19;
+      ids[0].y|=unsigned(a>>13)<<19;
+      ids[0].z|=unsigned(r)<<19;
+      ids[0].w|=unsigned(r>>13)<<19;
+      ids[1].x|=unsigned(b-a)<<19;
+      reinterpret_cast<uint4*>(buf)[q*8+s]=ids[0];
+      reinterpret_cast<uint4*>(buf)[q*8+4+s]=ids[1];
+    }
+    for(int j=32;a+j<b;j+=32){
+      #pragma unroll
+      for(int k=0;k<32;k++){
+        int out=(k/16)*16+(k%4)*4+(k%16)/4;
+        buf[32*M+(a&~31)+j+out]=a+j+k<b?idx[a+j+k]:0;
+      }
+    }
+}
+extern "C" void mc_prepare(const int* __restrict__ ptr,const int* __restrict__ idx,int* buf,int M,int N,int E, cudaStream_t stream) {
+    mc_prepare_kernel<<<(M+255)/256,256,0,stream>>>(ptr,idx,buf,M,N,E);
+}

@@ -1,0 +1,99 @@
+
+// For a sorted row at position r, a run fragment occupies histogram_id + floor(r / R).
+// A subsequent fragment increases at least one of the two monotone coordinates.
+// The valid slots of one ID are dense even if there are empty IDs in the input.
+template<int D,int R>
+__global__ void pack_runs(View a,const int64_t* order,int* edges,float* slots,int stride) {
+  constexpr int V=D/G;
+  int lane=threadIdx.x%G, b=blockIdx.y, base=b*a.N;
+  int tile=blockIdx.x*(blockDim.x/G)+threadIdx.x/G;
+  int start=tile*R;
+  bool valid=start+lane<a.N && lane<R;
+  int v=valid?a.keys[base+start+lane]:-1;
+  int ix=valid?int(order[base+start+lane]):0;
+  if(valid && (unsigned(v)>=unsigned(a.K) || unsigned(ix)>=unsigned(a.N))) {
+    atomicExch(a.bad,1);
+    v=-1;
+    ix=0;
+  }
+  int prev=(start>0 && start<a.N)?a.keys[base+start-1]:-1;
+  const int after=(start+R<a.N)?a.keys[base+start+R]:-1;
+  float acc[V]={};
+  #pragma unroll
+  for(int next=0;next<R;next+=4) {
+    float values[4][V];
+    int labels[4];
+    #pragma unroll
+    for(int q=0;q<4;q++) {
+      const int r=next+q;
+      const int id=__shfl_sync(FULL,v,r,G);
+      int pt=__shfl_sync(FULL,ix,r,G);
+      labels[q]=id;
+      if(id>=0) load_row<D>(a.x+(int64_t(base)+pt)*D,lane,values[q]);
+    }
+    #pragma unroll
+    for(int q=0;q<4;q++) {
+      const int j=next+q;
+      int id=labels[q];
+      int nz=__shfl_sync(FULL,v,(j+1)%G,G);
+      if(j==R-1) nz=after;
+      if(id>=0) {
+        int64_t dst=int64_t(b)*a.K+id;
+        if(!lane && prev!=id) edges[2*dst]=start+j;
+        if(!lane && nz!=id) edges[2*dst+1]=start+j+1;
+        #pragma unroll
+        for(int c=0;c<V;c++) acc[c]+=values[q][c];
+        if (j==R-1 || nz!=id) {
+          int64_t pos=(int64_t(b)*stride+id+tile)*D;
+          #pragma unroll
+          for(int c=0;c<V;c++) slots[pos+col<D>(lane,c)]=acc[c];
+          #pragma unroll
+          for(int c=0;c<V;c++) acc[c]=0.f;
+        }
+      }
+      prev=id;
+    }
+  }
+}
+
+template<int D,int R> __global__ void fold_runs(View a,const int* edges,const float* slots,int stride) {
+  int b=blockIdx.y, id=blockIdx.x;
+  int64_t row=int64_t(b)*a.K+id;
+  int lo=edges[2*row], hi=edges[2*row+1];
+  if(!threadIdx.x) a.counts[row]=hi-lo;
+  int first=lo/R, stop=(hi+R-1)/R;
+  // Coalesced reads; interleaved partials are added by one thread per column.
+  int j=threadIdx.x;
+  if(j<D) {
+    float x=0.f;
+    int64_t base=(int64_t(b)*stride+id)*D+j;
+    #pragma unroll 8
+    for(int p=first;p<stop;p++) x+=slots[base+int64_t(p)*D];
+    a.sums[row*D+j]=x;
+  }
+}
+
+template<int D,int R>
+int exact(View a, const int64_t* order, int* edges, float* slots, int warps,cudaStream_t st) {
+  int nt=(a.N+R-1)/R, stride=nt+a.K-1;
+  int threads=32*warps, groups=threads/G;
+  reset<D,true><<<1,BLOCK,0,st>>>(a);
+  int rc=cudaMemsetAsync(edges,0,size_t(a.B)*a.K*2*sizeof(int),st);
+  if (rc) return rc;
+  pack_runs<D,R><<<dim3((nt+groups-1)/groups,a.B),threads,0,st>>>(a,order,edges,slots,stride);
+  fold_runs<D,R><<<dim3(a.K,a.B),((D+31)/32)*32,0,st>>>(a,edges,slots,stride);
+  finish<D><<<(a.B*a.K+BLOCK/G-1)/(BLOCK/G),BLOCK,0,st>>>(a);
+  return int(cudaGetLastError());
+}
+
+extern "C" int mc03_ordered(const BF* x,const int* y,const BF* old,float* sums,int* counts,
+ BF* out,float* shift,float* peak,int* bad,int* keys,const int64_t* order,int* edges,float* slots,
+ int b,int n,int k,int d,int width,int warps,cudaStream_t st) {
+  if(b<=0 || b>65535 || n<=0 || k<=0 || int64_t(b)*n>2147482624LL ||
+     int64_t(b)*k>2147482624LL || (warps!=2 && warps!=4 && warps!=8)) return -1;
+  View a{x,y,old,sums,counts,out,shift,peak,bad,keys,nullptr,nullptr,nullptr,b,n,k};
+  switch (d) {
+$cases
+  }
+  return -2;
+}

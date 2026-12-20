@@ -1,0 +1,227 @@
+// One pointer table for all shape-specialized programs. Row addressing uses 64-bit products.
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <stdint.h>
+#include <type_traits>
+using BF = __nv_bfloat16;
+struct View {
+  const BF* x;
+  const int* y;
+  const BF* old;
+  float* sums;
+  int* counts;
+  BF* out;
+  float* shift;
+  float* peak;
+  int* bad;
+  int* keys;
+  int* indices;
+  int* ranks;
+  int* starts;
+  int B,N,K;
+};
+constexpr unsigned FULL=0xffffffffu;
+constexpr int G=16;
+constexpr int BLOCK=256;
+
+template<int D, bool OWNER>
+__global__ void reset(View a) {
+  const int64_t i=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;
+  if (!i) { *a.peak=0.f; *a.bad=0; }
+  if constexpr(!OWNER) {
+    const int64_t m=int64_t(a.B)*a.K;
+    if (i<m) a.counts[i]=0;
+    if (i<m*(D/4)) reinterpret_cast<float4*>(a.sums)[i]=make_float4(0,0,0,0);
+  }
+}
+
+// Counting-sort grouping. Equal keys in a warp reserve a contiguous sub-range.
+// The order between warps is unspecified. Invalid external keys are reported
+// and replaced by 0 before any addressing, even on a trusted fast path.
+__global__ void rank_keys(View a) {
+  int r=blockIdx.x*BLOCK+threadIdx.x;
+  bool active=r<a.N;
+  int pos=blockIdx.y*a.N+r;
+  int key=active ? a.y[pos] : -1;
+  if (active && unsigned(key)>=unsigned(a.K)) { atomicExch(a.bad,1); key=0; }
+  unsigned mask=__match_any_sync(FULL,key);
+  int lane=threadIdx.x%32, leader=__ffs(mask)-1;
+  int first=0;
+  if (active && lane==leader) first=atomicAdd(a.counts+blockIdx.y*a.K+key,__popc(mask));
+  first=__shfl_sync(FULL,first,leader);
+  if (active) a.ranks[pos]=first+__popc(mask & ((1u<<lane)-1u));
+}
+
+__device__ __forceinline__ int warp_scan(int v){
+  #pragma unroll
+  for(int d=1;d<32;d*=2) {
+    int y=__shfl_up_sync(FULL,v,d);
+    if((threadIdx.x&31)>=d) v+=y;
+  }
+  return v;
+}
+
+__global__ void prefix(View a) {
+  __shared__ int words[8];
+  int lane=threadIdx.x%32, warp=threadIdx.x/32;
+  int base=blockIdx.x*a.K;
+  int carry=0;
+  for(int off=0;off<a.K;off+=BLOCK) {
+    int j=off+threadIdx.x;
+    int v=j<a.K?a.counts[base+j]:0;
+    int z=warp_scan(v);
+    if(lane==31) words[warp]=z;
+    __syncthreads();
+    if(warp==0) {
+      int w=warp_scan(lane<8 ? words[lane]:0);
+      if(lane<8) words[lane]=w;
+    }
+    __syncthreads();
+    if(j<a.K) a.starts[base+j]=carry+(warp ? words[warp-1]:0)+(z-v);
+    carry+=words[7];
+    __syncthreads();
+  }
+}
+
+__global__ void scatter(View a) {
+  int r=blockIdx.x*BLOCK+threadIdx.x;
+  if (r>=a.N) return;
+  int i=blockIdx.y*a.N+r, key=a.y[i];
+  if(unsigned(key)>=unsigned(a.K)) key=0;
+  int slot=blockIdx.y*a.N+a.starts[blockIdx.y*a.K+key]+a.ranks[i];
+  a.indices[slot]=r;
+  a.keys[slot]=key;
+}
+
+$load_row
+
+template<int D>
+__device__ __forceinline__ void add_sum(float* dst,int lane,const float* acc) {
+  constexpr int V=D/G;
+  if constexpr(V==8 || V==4) {
+    #pragma unroll
+    for(int j=0;j<V;j+=4) {
+      atomicAdd(reinterpret_cast<float4*>(dst+lane*V+j),make_float4(acc[j],acc[j+1],acc[j+2],acc[j+3]));
+    }
+  } else if constexpr (V==2) {
+    atomicAdd(reinterpret_cast<float2*>(dst)+lane,make_float2(acc[0],acc[1]));
+  } else {
+    #pragma unroll
+    for(int j=0;j<V;j++) atomicAdd(dst+col<D>(lane,j),acc[j]);
+  }
+}
+
+// Segment contiguous equal labels within a tile. Original order, sorted pairs
+// and bucket-grouped pairs share the reduction. Boundary runs merge by FP32
+// atomics. No loop over the potentially sparse numeric range of cluster IDs.
+template<int D,int R,int LAYOUT,int PRE>
+__global__ void segments(View a) {
+  constexpr int V=D/G;
+  const int lane=threadIdx.x%G;
+  const int start=(blockIdx.x*(blockDim.x/G)+threadIdx.x/G)*R;
+  const int b=blockIdx.y, base=b*a.N;
+  const bool valid=start+lane<a.N && lane<R;
+  int local=valid ? (LAYOUT==0 ? a.y[base+start+lane] : a.keys[base+start+lane]) : -1;
+  int row=valid && LAYOUT!=0 ? a.indices[base+start+lane] : start+lane;
+  if (valid && (unsigned(local)>=unsigned(a.K) || unsigned(row)>=unsigned(a.N))) {
+    atomicExch(a.bad,1);
+    local=-1;
+    row=0;
+  }
+  float acc[V]={};
+  int size=0;
+  #pragma unroll
+  for (int tile=0;tile<R;tile+=PRE) {
+    float v[PRE][V];
+    int ids[PRE];
+    #pragma unroll
+    for(int q=0;q<PRE;q++) {
+      const int t=tile+q;
+      int id=__shfl_sync(FULL,local,t,G);
+      int source=LAYOUT==0 ? start+t : __shfl_sync(FULL,row,t,G);
+      ids[q]=id;
+      if(id>=0) load_row<D>(a.x+(int64_t(base)+source)*D,lane,v[q]);
+    }
+    #pragma unroll
+    for(int q=0;q<PRE;q++) {
+      int t=tile+q, id=ids[q];
+      int next=__shfl_sync(FULL,local,(t+1)%G,G);
+      if(id>=0) {
+        #pragma unroll
+        for(int j=0;j<V;j++) acc[j]+=v[q][j];
+        size++;
+        if(t==R-1 || id!=next) {
+          int dest=b*a.K+id;
+          add_sum<D>(a.sums+int64_t(dest)*D,lane,acc);
+          if (LAYOUT!=2 && !lane) atomicAdd(a.counts+dest,size);
+          #pragma unroll
+          for(int j=0;j<V;j++) acc[j]=0;
+          size=0;
+        }
+      }
+    }
+  }
+}
+
+// Fixed-order mode: one CTA owns a full interval. This is intentionally
+// separate from the atomic schedules and gives repeatable sums for fixed pairs.
+$bound
+
+template<int D> __global__ void owner(View a) {
+  constexpr int V=D/G;
+  extern __shared__ float partial[];
+  __shared__ int edges[2];
+  int key=blockIdx.x, b=blockIdx.y, lane=threadIdx.x%G;
+  int dst=b*a.K+key, base=b*a.N;
+  const int* ys=a.keys+base;
+  if(threadIdx.x<2) edges[threadIdx.x]=bound(ys,a.N,key+threadIdx.x);
+  if(!key && !threadIdx.x && (ys[0]<0 || ys[a.N-1]>=a.K)) atomicExch(a.bad,1);
+  __syncthreads();
+  int g=threadIdx.x/G, groups=blockDim.x/G;
+  float acc[V]={};
+  for (int j=edges[0]+g;j<edges[1];j+=groups) {
+    int t=a.indices[base+j];
+    if(unsigned(t)>=unsigned(a.N)){atomicExch(a.bad,1); continue;}
+    float v[V];
+    load_row<D>(a.x+(int64_t(base)+t)*D,lane,v);
+    #pragma unroll
+    for(int z=0;z<V;z++) acc[z]+=v[z];
+  }
+  #pragma unroll
+  for(int z=0;z<V;z++) partial[g*D+col<D>(lane,z)]=acc[z];
+  __syncthreads();
+  if(threadIdx.x==0) a.counts[dst]=edges[1]-edges[0];
+  for(int j=threadIdx.x;j<D;j+=blockDim.x) {
+    float v=0.f;
+    for(int r=0;r<groups;r++) v+=partial[r*D+j];
+    a.sums[int64_t(dst)*D+j]=v;
+  }
+}
+
+template<int D> __global__ void finish(View a) {
+  int i=blockIdx.x*(BLOCK/G)+threadIdx.x/G, lane=threadIdx.x%G;
+  float sum=0.f;
+  if(i<a.B*a.K) {
+    int count=a.counts[i];
+    // Match the observed FlashLib finalize instruction before BF16 rounding.
+    float inv, denom=float(max(1,count));
+    $inverse
+    #pragma unroll
+    for(int j=0;j<D/G;j++){
+      int64_t p=int64_t(i)*D+j*G+lane;
+      float old=__bfloat162float(a.old[p]);
+      float center=count==0?old:a.sums[p]*inv;
+      float delta=center-old;
+      sum=fmaf(delta,delta,sum);
+      a.out[p]=__float2bfloat16_rn(center);
+    }
+  }
+  #pragma unroll
+  for(int d=8;d;d>>=1) sum+=__shfl_xor_sync(FULL,sum,d,G);
+  if(!lane && i<a.B*a.K) {
+    float val=sqrtf(sum);
+    a.shift[i]=val;
+    if(!isfinite(val)) atomicExch(a.bad,2);
+    atomicMax(reinterpret_cast<unsigned*>(a.peak),__float_as_uint(val));
+  }
+}

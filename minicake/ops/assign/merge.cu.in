@@ -1,0 +1,20 @@
+template<int P> __global__ void merge(const Winner* __restrict__ w,int* __restrict__ labels,int rows) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i>=rows)return;
+    Winner best=w[i];
+    #pragma unroll
+    for(int p=1;p<P;p++) {
+        Winner q=w[i+p*rows];
+        if (q.score<best.score || (q.score==best.score && q.label<best.label))best=q;
+    }
+    labels[i]=best.label;
+}
+
+
+static int merge_labels(const Winner* w,int *labels,int rows,int p,cudaStream_t stream){
+    int blocks=(rows+255)/256;
+    if(p==2)merge<2><<<blocks,256,0,stream>>>(w,labels,rows);
+    else if(p==4)merge<4><<<blocks,256,0,stream>>>(w,labels,rows);
+    else merge<8><<<blocks,256,0,stream>>>(w,labels,rows);
+    return cudaGetLastError();
+}

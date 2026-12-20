@@ -1,0 +1,10 @@
+__device__ __forceinline__
+void get_slab(char *ptr, const CUtensorMap *map, int row, int col, unsigned edge) {
+    unsigned dst=unsigned(__cvta_generic_to_shared(ptr));
+    asm volatile("mbarrier.arrive.expect_tx.release.cta.shared::cta.b64 _, [%0], %1;"
+                 :: "r"(edge), "r"(16384) : "memory");
+    asm volatile("cp.async.bulk.tensor.3d.shared::cta.global.mbarrier::complete_tx::bytes "
+                 "[%0], [%1, {%2,%3,%4}], [%5];"
+                 :: "r"(dst), "l"(map), "r"(col), "r"(row),
+                    "r"(blockIdx.y), "r"(edge) : "memory");
+}
