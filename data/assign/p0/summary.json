@@ -1,0 +1,531 @@
+{
+  "runA": {
+    "stages": {
+      "fit": {
+        "seconds": 50.656598997011315,
+        "rank_s": 0.032597500015981495,
+        "nvcc_s": 33.81374855223112,
+        "sass_s": 15.614898298168555,
+        "builds": 20,
+        "launches": 680,
+        "evictions": 180,
+        "activities": {
+          "integer": 20,
+          "gaussian": 20,
+          "warm": 60,
+          "cold": 180,
+          "live_check": 20,
+          "graph_check": 20,
+          "live": 180,
+          "graph": 180
+        },
+        "checks": 80,
+        "max_different": 4,
+        "max_relative": 5.40431107124357e-08
+      },
+      "top": {
+        "seconds": 12.923451943031978,
+        "rank_s": 0.061860150017309934,
+        "nvcc_s": 8.619190870027523,
+        "sass_s": 3.927409285097383,
+        "builds": 5,
+        "launches": 170,
+        "evictions": 45,
+        "activities": {
+          "integer": 5,
+          "gaussian": 5,
+          "warm": 15,
+          "cold": 45,
+          "live_check": 5,
+          "graph_check": 5,
+          "live": 45,
+          "graph": 45
+        },
+        "checks": 20,
+        "max_different": 0,
+        "max_relative": 0.0
+      },
+      "all": {
+        "seconds": 101.11734764400171,
+        "rank_s": 0.061195032962132245,
+        "nvcc_s": 67.55647214700002,
+        "sass_s": 31.372930308280047,
+        "builds": 40,
+        "launches": 1360,
+        "evictions": 360,
+        "activities": {
+          "integer": 40,
+          "gaussian": 40,
+          "warm": 120,
+          "cold": 360,
+          "live_check": 40,
+          "graph_check": 40,
+          "live": 360,
+          "graph": 360
+        },
+        "checks": 160,
+        "max_different": 0,
+        "max_relative": 0.0
+      },
+      "confirm": {
+        "seconds": 11.127569622010924,
+        "rank_s": 0.06299460801528767,
+        "nvcc_s": 3.7525584409595467,
+        "sass_s": 2.215099335007835,
+        "builds": 3,
+        "launches": 2988,
+        "evictions": 1408,
+        "activities": {
+          "integer": 44,
+          "gaussian": 44,
+          "warm": 132,
+          "cold": 1408,
+          "live_check": 40,
+          "graph_check": 40,
+          "live": 640,
+          "graph": 640
+        },
+        "checks": 168,
+        "max_different": 2,
+        "max_relative": 1.0249616221603457e-08
+      },
+      "refresh": {
+        "seconds": 2.9600847890251316,
+        "rank_s": 0,
+        "nvcc_s": 0,
+        "sass_s": 0,
+        "builds": 0,
+        "launches": 2180,
+        "evictions": 2048,
+        "activities": {
+          "gaussian": 4,
+          "warm": 128,
+          "cold": 2048
+        },
+        "checks": 4,
+        "max_different": 2,
+        "max_relative": 4.9495030216037345e-08
+      },
+      "smoke": {
+        "seconds": 0.4204567350097932,
+        "rank_s": 0,
+        "nvcc_s": 0,
+        "sass_s": 0,
+        "builds": 0,
+        "launches": 150,
+        "evictions": 0,
+        "activities": {
+          "integer": 7,
+          "gaussian": 7,
+          "warm": 8,
+          "live": 128
+        },
+        "checks": 14,
+        "max_different": 0,
+        "max_relative": 0.0
+      }
+    },
+    "selected": "cp-va/1",
+    "full": "cp-v6/1",
+    "fastest": "cp-va/1",
+    "best_in_screen": "cp-va/1",
+    "in_band": [
+      "cp/1",
+      "cp-va/1",
+      "cp-v6/1",
+      "cp-v5/1"
+    ],
+    "fresh": [
+      "cp-va/1",
+      "cp-v6/1",
+      "cp-v9/1"
+    ],
+    "fresh_count": 20,
+    "short_new_screen": "cp-va/1",
+    "short_new_full": "cp-v6/1",
+    "best_new": "cp-va/1",
+    "comparisons": {
+      "confirm": {
+        "cp/1": {
+          "delta_pct": -0.01985766604163386,
+          "lo": -1.2874541635479297,
+          "hi": 0.6011855453276205
+        },
+        "cp-v6/1": {
+          "delta_pct": -0.06946734466243276,
+          "lo": -1.4982358395394302,
+          "hi": 1.2679586961626965
+        },
+        "cp-va/1": {
+          "delta_pct": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "cp-vc/1": {
+          "delta_pct": -1.4002205184120653,
+          "lo": -1.7559845292550391,
+          "hi": 0.49426367039795416
+        }
+      },
+      "refresh": {
+        "cp/1": {
+          "delta_pct": 0.06435060131735337,
+          "lo": -0.021904924785742796,
+          "hi": 0.290516470453106
+        },
+        "cp-v6/1": {
+          "delta_pct": 0.050157884456258905,
+          "lo": -0.03925205214635463,
+          "hi": 0.2685642853672121
+        },
+        "cp-va/1": {
+          "delta_pct": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "cp-vc/1": {
+          "delta_pct": 0.02507265427165173,
+          "lo": -0.08630983760510302,
+          "hi": 0.24951377180670864
+        }
+      },
+      "smoke": {
+        "delta_pct": 0.06838993098410295,
+        "lo": -0.024041816889119882,
+        "hi": 0.2648416194671599
+      }
+    },
+    "baseline_us": {
+      "B06": 1029.217,
+      "H08": 1018.113,
+      "O04": 1021.2485,
+      "triton": 1664.9935,
+      "cp-vc/1": 980.417,
+      "cp/1": 966.881,
+      "cp-va/1": 966.689,
+      "cp-v6/1": 967.361,
+      "cp-v9/1": 979.633
+    },
+    "refresh_us": {
+      "cp-vc/1": 1019.0385,
+      "cp/1": 1018.6385,
+      "cp-va/1": 1019.294,
+      "cp-v6/1": 1018.783
+    },
+    "wheel_us": {
+      "api": 1071.065,
+      "default": 1070.333
+    },
+    "families": {
+      "cp": {
+        "base_us": 966.881,
+        "best": "cp-va/1",
+        "best_us": 966.689,
+        "spill": [
+          0
+        ]
+      },
+      "group2": {
+        "base_us": 1004.833,
+        "best": "group2-v6/1",
+        "best_us": 1002.385,
+        "spill": [
+          144,
+          152
+        ]
+      },
+      "tma2": {
+        "base_us": 1083.601,
+        "best": "tma2-va/1",
+        "best_us": 1052.449,
+        "spill": [
+          0
+        ]
+      },
+      "group1": {
+        "base_us": 1152.705,
+        "best": "group1-va/1",
+        "best_us": 1142.897,
+        "spill": [
+          168,
+          248
+        ]
+      },
+      "tma3": {
+        "base_us": 1355.0415,
+        "best": "tma3-v6/1",
+        "best_us": 1354.177,
+        "spill": [
+          0
+        ]
+      }
+    },
+    "passed": true,
+    "study": {
+      "builds": 68,
+      "launches": 7528,
+      "evictions": 4041,
+      "checks": 446
+    }
+  },
+  "runB": {
+    "stages": {
+      "fit": {
+        "seconds": 51.78308443701826,
+        "rank_s": 0.03254852403188124,
+        "nvcc_s": 34.654523816891015,
+        "sass_s": 15.896192614804022,
+        "builds": 20,
+        "launches": 680,
+        "evictions": 180,
+        "activities": {
+          "integer": 20,
+          "gaussian": 20,
+          "warm": 60,
+          "cold": 180,
+          "live_check": 20,
+          "graph_check": 20,
+          "live": 180,
+          "graph": 180
+        },
+        "checks": 80,
+        "max_different": 4,
+        "max_relative": 5.40431107124357e-08
+      },
+      "top": {
+        "seconds": 13.215432801982388,
+        "rank_s": 0.061638233019039035,
+        "nvcc_s": 8.837095024995506,
+        "sass_s": 4.0021151439868845,
+        "builds": 5,
+        "launches": 170,
+        "evictions": 45,
+        "activities": {
+          "integer": 5,
+          "gaussian": 5,
+          "warm": 15,
+          "cold": 45,
+          "live_check": 5,
+          "graph_check": 5,
+          "live": 45,
+          "graph": 45
+        },
+        "checks": 20,
+        "max_different": 0,
+        "max_relative": 0.0
+      },
+      "all": {
+        "seconds": 102.50155161897419,
+        "rank_s": 0.06151081598363817,
+        "nvcc_s": 68.33031378191663,
+        "sass_s": 31.98281380912522,
+        "builds": 40,
+        "launches": 1360,
+        "evictions": 360,
+        "activities": {
+          "integer": 40,
+          "gaussian": 40,
+          "warm": 120,
+          "cold": 360,
+          "live_check": 40,
+          "graph_check": 40,
+          "live": 360,
+          "graph": 360
+        },
+        "checks": 160,
+        "max_different": 0,
+        "max_relative": 0.0
+      },
+      "confirm": {
+        "seconds": 11.261583800020162,
+        "rank_s": 0.06279154500225559,
+        "nvcc_s": 3.8559593909303658,
+        "sass_s": 2.272377813991625,
+        "builds": 3,
+        "launches": 2988,
+        "evictions": 1408,
+        "activities": {
+          "integer": 44,
+          "gaussian": 44,
+          "warm": 132,
+          "cold": 1408,
+          "live_check": 40,
+          "graph_check": 40,
+          "live": 640,
+          "graph": 640
+        },
+        "checks": 168,
+        "max_different": 2,
+        "max_relative": 1.0249616221603457e-08
+      },
+      "refresh": {
+        "seconds": 2.9384168900432996,
+        "rank_s": 0,
+        "nvcc_s": 0,
+        "sass_s": 0,
+        "builds": 0,
+        "launches": 2180,
+        "evictions": 2048,
+        "activities": {
+          "gaussian": 4,
+          "warm": 128,
+          "cold": 2048
+        },
+        "checks": 4,
+        "max_different": 2,
+        "max_relative": 4.9495030216037345e-08
+      },
+      "smoke": {
+        "seconds": 0.4156224500038661,
+        "rank_s": 0,
+        "nvcc_s": 0,
+        "sass_s": 0,
+        "builds": 0,
+        "launches": 150,
+        "evictions": 0,
+        "activities": {
+          "integer": 7,
+          "gaussian": 7,
+          "warm": 8,
+          "live": 128
+        },
+        "checks": 14,
+        "max_different": 0,
+        "max_relative": 0.0
+      }
+    },
+    "selected": "cp-va/1",
+    "full": "cp/1",
+    "fastest": "cp-v6/1",
+    "best_in_screen": "cp-v6/1",
+    "in_band": [
+      "cp-vc/1",
+      "cp/1",
+      "cp-va/1",
+      "cp-v6/1",
+      "cp-v5/1"
+    ],
+    "fresh": [
+      "cp-va/1",
+      "cp-v6/1",
+      "cp-v9/1"
+    ],
+    "fresh_count": 20,
+    "short_new_screen": "cp-va/1",
+    "short_new_full": "cp-va/1",
+    "best_new": "cp-v6/1",
+    "comparisons": {
+      "confirm": {
+        "cp/1": {
+          "delta_pct": 0.18298645648406886,
+          "lo": -0.29517695942574695,
+          "hi": 1.876851468849372
+        },
+        "cp-v6/1": {
+          "delta_pct": 0.38014978910938524,
+          "lo": -1.1457448328721531,
+          "hi": 1.6128973589513818
+        },
+        "cp-vc/1": {
+          "delta_pct": 0.018331421627926225,
+          "lo": -0.801562333228012,
+          "hi": 1.444357263608942
+        }
+      },
+      "refresh": {
+        "cp/1": {
+          "delta_pct": -0.004796297258513604,
+          "lo": -0.1615847197732112,
+          "hi": 0.07990762678344865
+        },
+        "cp-v6/1": {
+          "delta_pct": -0.01598586849225203,
+          "lo": -0.18544603520375125,
+          "hi": 0.06554834790184483
+        },
+        "cp-vc/1": {
+          "delta_pct": 0.0015988680014622503,
+          "lo": -0.1262708281907221,
+          "hi": 0.1377279445043067
+        }
+      },
+      "smoke": {
+        "delta_pct": 0.05973923893833888,
+        "lo": -0.17399877899243466,
+        "hi": 0.3027333984600311
+      }
+    },
+    "baseline_us": {
+      "B06": 1008.932,
+      "H08": 1002.9485,
+      "O04": 1002.724,
+      "triton": 1649.2075,
+      "cp-vc/1": 954.645,
+      "cp/1": 953.076,
+      "cp-va/1": 954.82,
+      "cp-v6/1": 951.204,
+      "cp-v9/1": 966.772
+    },
+    "refresh_us": {
+      "cp-vc/1": 1000.708,
+      "cp/1": 1000.772,
+      "cp-va/1": 1000.724,
+      "cp-v6/1": 1000.884
+    },
+    "wheel_us": {
+      "api": 1047.676,
+      "default": 1047.0505
+    },
+    "families": {
+      "cp": {
+        "base_us": 953.076,
+        "best": "cp-v6/1",
+        "best_us": 951.204,
+        "spill": [
+          0
+        ]
+      },
+      "group2": {
+        "base_us": 994.66,
+        "best": "group2-vc/1",
+        "best_us": 985.045,
+        "spill": [
+          144,
+          152
+        ]
+      },
+      "tma2": {
+        "base_us": 1054.052,
+        "best": "tma2-vc/1",
+        "best_us": 1034.884,
+        "spill": [
+          0
+        ]
+      },
+      "group1": {
+        "base_us": 1129.573,
+        "best": "group1-v6/1",
+        "best_us": 1121.253,
+        "spill": [
+          168,
+          248
+        ]
+      },
+      "tma3": {
+        "base_us": 1335.0135,
+        "best": "tma3/1",
+        "best_us": 1335.0135,
+        "spill": [
+          0
+        ]
+      }
+    },
+    "passed": true,
+    "study": {
+      "builds": 68,
+      "launches": 7528,
+      "evictions": 4041,
+      "checks": 446
+    }
+  }
+}

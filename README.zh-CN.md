@@ -1,5 +1,9 @@
 # Mini Cake 中文说明
 
+**H200 更新 · 2026.12.21.2**　[从调度筛选到 GLM‑5.3‑Flash](docs/h200.zh-CN.md) · [复现实验](docs/h200-run.md) · [逐轮数据](data/sglang/) · [Assign 候选](data/assign/)
+
+新增分组拷贝调度、限定工具链的候选去重，以及两种 GLM‑5.3‑Flash 文本推理实验。四张 H200、SGLang TP4、29 输入与 48 输出时，原生解码 5.445 ms/token，仅替换 Mini Cake mHC Post 为 5.417，仅调 SGLang 原有 MoE 内核为 5.080。两项单独测试，组合实验缺少完整数据。下文保留早期 Assign 的独立结果。
+
 [English](README.md) · [调度设计](docs/scheduling.md) · [完整复现步骤](docs/reproduce.md) · [公开数据字典](data/README.md) · [发布复核](docs/release.md)
 
 **学术报告** · [上游与自研能力对照](docs/research/README.md) · [一页对照表 PDF](docs/research/comparison.zh-CN.pdf)

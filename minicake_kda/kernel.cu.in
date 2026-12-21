@@ -1,0 +1,88 @@
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <math.h>
+
+// One CTA owns a disjoint column interval of S[K,V] for one sequence head.
+// No cross-CTA reductions. Keep the live state in registers across time.
+constexpr int D=128, V=@V@, P=@P@, WARPS=@W@;
+constexpr int G=V/P, K=32/G, R=D/K, SPLITS=D/(V*WARPS);
+static_assert(V%P==0 && D%(V*WARPS)==0 && D%K==0);
+using BF=__nv_bfloat16;
+struct alignas(4*P) Fragment { float x[P]; };
+
+__device__ __forceinline__ float sum_k(float value) {
+    #pragma unroll
+    for (int offset=16; offset>=G; offset/=2)
+        value += __shfl_xor_sync(0xffffffffu, value, offset);
+    return value;
+}
+
+__global__ void __launch_bounds__(32*WARPS) recur(
+    const BF* __restrict__ q, const BF* __restrict__ k, const BF* __restrict__ v,
+    const float* __restrict__ log_decay, const void* __restrict__ beta,
+    const float* __restrict__ initial, BF* __restrict__ y,
+    float* __restrict__ final_state, int T, int H, int pack, int beta_bf16) {
+    int lane=threadIdx.x%32, warp=threadIdx.x/32;
+    int bh=blockIdx.x/SPLITS, head=bh%H, b=bh/H;
+    int vi=(blockIdx.x%SPLITS*WARPS+warp)*V+(lane%G)*P;
+    int ki=lane/G;
+    int off=bh*D*D+ki*D+vi;
+    Fragment s[R] = {};
+    if (initial) {
+        #pragma unroll
+        for (int i=0;i<R;++i)
+            s[i] = *reinterpret_cast<const Fragment*>(initial+off+i*K*D);
+    }
+    #pragma unroll 1
+    for (int t=0;t<T;++t) {
+        int h=(b*T+t)*H+head, pos=((b*T+t)*H*pack+head)*D;
+        float strength=beta_bf16 ? __bfloat162float(static_cast<const BF*>(beta)[h])
+                                 : static_cast<const float*>(beta)[h];
+        float keys[R], queries[R], k2=0, q2=0;
+        #pragma unroll
+        for (int i=0;i<R;++i) {
+            int a=pos+ki+i*K;
+            float key=__bfloat162float(k[a]), query=__bfloat162float(q[a]);
+            keys[i]=key; queries[i]=query;
+            k2=fmaf(key,key,k2); q2=fmaf(query,query,q2);
+            float decay=expf(log_decay[h*D+ki+i*K]);
+            #pragma unroll
+            for (int j=0;j<P;++j) s[i].x[j]*=decay;
+        }
+        float invk=rsqrtf(sum_k(k2)+1.e-6f);
+        float invq=rsqrtf(sum_k(q2)+1.e-6f)*0.08838834764831844f;
+        float dot[P]={}, delta[P], output[P]={};
+        #pragma unroll
+        for (int i=0;i<R;++i) {
+            keys[i]*=invk;
+            #pragma unroll
+            for (int j=0;j<P;++j) dot[j]=fmaf(keys[i],s[i].x[j],dot[j]);
+        }
+        #pragma unroll
+        for (int j=0;j<P;++j)
+            delta[j]=(__bfloat162float(v[pos+vi+j])-sum_k(dot[j]))*strength;
+        #pragma unroll
+        for (int i=0;i<R;++i) {
+            float qi=queries[i]*invq;
+            #pragma unroll
+            for (int j=0;j<P;++j) {
+                s[i].x[j]=fmaf(keys[i],delta[j],s[i].x[j]);
+                output[j]=fmaf(qi,s[i].x[j],output[j]);
+            }
+        }
+        #pragma unroll
+        for (int j=0;j<P;++j) {
+            float a=sum_k(output[j]);
+            if (ki==0) y[h*D+vi+j]=__float2bfloat16_rn(a);
+        }
+    }
+    #pragma unroll
+    for (int i=0;i<R;++i)
+        *reinterpret_cast<Fragment*>(final_state+off+i*K*D) = s[i];
+}
+extern "C" int launch(const BF* q,const BF* k,const BF* v,const float* g,
+    const void* beta,const float* initial,BF* y,float* final_state,
+    int B,int T,int H,int pack,int beta_bf16,cudaStream_t stream) {
+    recur<<<B*H*SPLITS,32*WARPS,0,stream>>>(q,k,v,g,beta,initial,y,final_state,T,H,pack,beta_bf16);
+    return int(cudaGetLastError());
+}

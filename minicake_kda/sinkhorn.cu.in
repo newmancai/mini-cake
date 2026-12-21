@@ -1,0 +1,37 @@
+#include <cuda_runtime.h>
+__device__ __forceinline__ float row(float a,float b,float c,float d) {return @ROWS@;}
+__device__ __forceinline__ float col(float a,float b,float c,float d) {return @COLS@;}
+
+// One live 4x4 matrix per thread. No global intermediate allocations.
+__global__ void sink(const float* __restrict__ x, float* __restrict__ y,int n) {
+    int lane=threadIdx.x;
+    int t=blockIdx.x*32+lane;
+    if (t>=n) return;
+    float f[16];
+    #pragma unroll
+    for (int i=0;i<16;i++) f[i]=x[16*t+i];
+    #pragma unroll 1
+    for(int step=0;step<20;++step) {
+        if (step) {
+            #pragma unroll
+            for(int i=0;i<16;i+=4) {
+                float d=row(f[i],f[i+1],f[i+2],f[i+3])+1e-6f;
+                #pragma unroll
+                for(int j=0;j<4;++j) f[i+j]=__fdiv_rn(f[i+j],d);
+            }
+        }
+        #pragma unroll
+        for(int i=0;i<4;++i) {
+            float d=col(f[i],f[i+4],f[i+8],f[i+12])+1e-6f;
+            #pragma unroll
+            for(int j=0;j<16;j+=4) f[i+j]=__fdiv_rn(f[i+j],d);
+        }
+    }
+    #pragma unroll
+    for(int i=0;i<16;i++) y[16*t+i]=f[i];
+}
+
+extern "C" int normalize(const float* src,float* dst,int n,cudaStream_t stream) {
+    sink<<<(n+31)/32,32,0,stream>>>(src,dst,n);
+    return int(cudaGetLastError());
+}

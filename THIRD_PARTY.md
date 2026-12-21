@@ -1,5 +1,11 @@
 # Provenance and third-party references
 
+## H200 inference and scheduling update
+
+The optional inference experiments integrate [SGLang](https://github.com/sgl-project/sglang), [Transformers](https://github.com/huggingface/transformers), [Flash Linear Attention](https://github.com/fla-org/flash-linear-attention), [TileLang](https://github.com/tile-ai/tilelang), [Triton](https://github.com/triton-lang/triton), PyTorch and the NVIDIA CUDA toolkit as external dependencies under their respective licenses. The MoE experiment selects configuration parameters for SGLang's kernels. The Mini Cake Post template is an independent CUDA implementation. The package inventory is for reproducibility and grants no rights to dependency binaries.
+
+The [GLM‑5.3‑Flash checkpoint](https://huggingface.co/zai-org/GLM-5.3-Flash) and its tokenizer must be obtained separately and are subject to the publisher's terms. The repository contains measurements from synthetic prompts, output token identifiers and aggregate kernel counters. No model shards, tokenizer, upstream model code or profiler captures are included. Fixture files describe experimental inputs and pin an external baseline by hash. All references to CAKE describe public evidence or independent experiments.
+
 Mini Cake is an independent implementation. Its public source, documentation and locally derived numerical tables are provided under the [Apache License, Version 2.0](LICENSE).
 
 - [CAKE: Compiler–Agent Co-Design for Frontier Kernel Evolution](https://arxiv.org/abs/2608.12629) describes the research direction. Figure 3 and Appendix B informed the representation. The cost features, splits, thresholds and measurement protocols in this repository are specific to this implementation.

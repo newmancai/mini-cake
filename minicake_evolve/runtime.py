@@ -15,7 +15,7 @@ class CalibratedAssign(Portfolio):
     def _decision(self,shape,mode):
         props=torch.cuda.get_device_properties(torch.cuda.current_device())
         try:
-            return choose(shape,props.multi_processor_count,props.name,mode=mode,
+            return choose(shape,props.multi_processor_count,props.name,mode=mode,measured=True,
                           budget=min(self._limit,self.session.limit),enable_single=self._enable_single)
         except Finding as exc:
             if exc.code!="UNCALIBRATED" or mode=="cold":

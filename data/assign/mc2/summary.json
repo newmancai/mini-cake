@@ -1,0 +1,1131 @@
+{
+ "runA": {
+  "groups": {
+   "regular": {
+    "best": "all_early-mc2-c",
+    "best_us": 1001.824,
+    "full": "all_early-mc2-c",
+    "full_us": 1001.824,
+    "cases": {
+     "zero": {
+      "code": "all_early-mc2-4",
+      "us": 1003.411,
+      "loss": {
+       "delta_pct": 0.1584110582297793,
+       "lo": -0.015658411259689142,
+       "hi": 0.8555971233437321
+      },
+      "full_loss": {
+       "delta_pct": 0.1584110582297793,
+       "lo": -0.015658411259689142,
+       "hi": 0.8555971233437321
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-4",
+      "fixed_delta_pct": 0.1584110582297793,
+      "top5_seconds": 5.464419002993964,
+      "top5_depths": [
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "all_early-mc2-c",
+      "us": 1001.824,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-c",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.343644029926509,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "all_early-mc2-8",
+      "us": 1003.167,
+      "loss": {
+       "delta_pct": 0.13405548279936674,
+       "lo": 0.006333059066987445,
+       "hi": 0.8560465073010892
+      },
+      "full_loss": {
+       "delta_pct": 0.13405548279936674,
+       "lo": 0.006333059066987445,
+       "hi": 0.8560465073010892
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-8",
+      "fixed_delta_pct": 0.13405548279938895,
+      "top5_seconds": 5.354355257935822,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "all_early-mc2-0",
+      "us": 1002.9145,
+      "loss": {
+       "delta_pct": 0.10885145494616832,
+       "lo": -0.03351734622420999,
+       "hi": 0.819432957223265
+      },
+      "full_loss": {
+       "delta_pct": 0.10885145494616832,
+       "lo": -0.03351734622420999,
+       "hi": 0.819432957223265
+      },
+      "retained_delta_pct": 0.0,
+      "status": "covered",
+      "fixed_code": "all_early-mc2-0",
+      "fixed_delta_pct": 0.10885145494619053,
+      "top5_seconds": 5.3306069009704515,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "all_early-mc2-0",
+      "us": 1002.9145,
+      "loss": {
+       "delta_pct": 0.10885145494616832,
+       "lo": -0.03351734622420999,
+       "hi": 0.819432957223265
+      },
+      "full_loss": {
+       "delta_pct": 0.10885145494616832,
+       "lo": -0.03351734622420999,
+       "hi": 0.819432957223265
+      },
+      "retained_delta_pct": 0.0,
+      "status": "covered",
+      "fixed_code": "all_early-mc2-0",
+      "fixed_delta_pct": 0.10885145494619053,
+      "top5_seconds": 5.3429116000188515,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "all_early-mc2-c",
+      "us": 1001.824,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-0",
+      "fixed_delta_pct": 0.10885145494619053,
+      "top5_seconds": 5.351962001994252,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "all_early-mc2-c",
+      "us": 1001.824,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-c",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.308763338951394,
+      "top5_depths": [
+       1,
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   },
+   "split": {
+    "best": "split_reversed-mc2-c",
+    "best_us": 1140.815,
+    "full": "split_reversed-mc2-c",
+    "full_us": 1140.815,
+    "cases": {
+     "zero": {
+      "code": "split_reversed-mc2-c",
+      "us": 1140.815,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-c",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.930531022022478,
+      "top5_depths": [
+       1
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "split_reversed-mc2-8",
+      "us": 1142.6425,
+      "loss": {
+       "delta_pct": 0.1601924939626409,
+       "lo": -0.13489557425939713,
+       "hi": 0.653349735074249
+      },
+      "full_loss": {
+       "delta_pct": 0.1601924939626409,
+       "lo": -0.13489557425939713,
+       "hi": 0.653349735074249
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-8",
+      "fixed_delta_pct": 0.1601924939626409,
+      "top5_seconds": 5.978762294980697,
+      "top5_depths": [
+       1
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "split_reversed-mc2-4",
+      "us": 1142.0505,
+      "loss": {
+       "delta_pct": 0.1082997681482123,
+       "lo": -0.15709413483140366,
+       "hi": 0.6386078788963134
+      },
+      "full_loss": {
+       "delta_pct": 0.1082997681482123,
+       "lo": -0.15709413483140366,
+       "hi": 0.6386078788963134
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-4",
+      "fixed_delta_pct": 0.1082997681482123,
+      "top5_seconds": 5.869442210998386,
+      "top5_depths": [
+       1
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "split_late-mc2-8",
+      "us": 1187.124,
+      "loss": {
+       "delta_pct": 4.059290945508254,
+       "lo": 3.411559582598822,
+       "hi": 4.512696425280871
+      },
+      "full_loss": {
+       "delta_pct": 4.059290945508254,
+       "lo": 3.411559582598822,
+       "hi": 4.512696425280871
+      },
+      "retained_delta_pct": 4.059290945508254,
+      "status": "covered",
+      "fixed_code": "split_late-mc2-8",
+      "fixed_delta_pct": 4.059290945508254,
+      "top5_seconds": 6.002840991015546,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "split_late-mc2-8",
+      "us": 1187.124,
+      "loss": {
+       "delta_pct": 4.059290945508254,
+       "lo": 3.411559582598822,
+       "hi": 4.512696425280871
+      },
+      "full_loss": {
+       "delta_pct": 4.059290945508254,
+       "lo": 3.411559582598822,
+       "hi": 4.512696425280871
+      },
+      "retained_delta_pct": 4.059290945508254,
+      "status": "covered",
+      "fixed_code": "split_late-mc2-0",
+      "fixed_delta_pct": 4.157378716093318,
+      "top5_seconds": 6.04025758896023,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "split_late-mc2-c",
+      "us": 1190.675,
+      "loss": {
+       "delta_pct": 4.37055964376345,
+       "lo": 4.053315222450493,
+       "hi": 4.847867473432399
+      },
+      "full_loss": {
+       "delta_pct": 4.37055964376345,
+       "lo": 4.053315222450493,
+       "hi": 4.847867473432399
+      },
+      "retained_delta_pct": 4.059290945508254,
+      "status": "uncovered",
+      "fixed_code": "split_late-mc2-4",
+      "fixed_delta_pct": 4.158167625776299,
+      "top5_seconds": 6.047457242035307,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "split_reversed-mc2-8",
+      "us": 1142.6425,
+      "loss": {
+       "delta_pct": 0.1601924939626409,
+       "lo": -0.13489557425939713,
+       "hi": 0.653349735074249
+      },
+      "full_loss": {
+       "delta_pct": 0.1601924939626409,
+       "lo": -0.13489557425939713,
+       "hi": 0.653349735074249
+      },
+      "retained_delta_pct": 0.035369450787370305,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-8",
+      "fixed_delta_pct": 0.1601924939626409,
+      "top5_seconds": 5.950424497015774,
+      "top5_depths": [
+       1,
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   },
+   "bulk": {
+    "best": "bulk3_swap-mc2-d",
+    "best_us": 1371.7745,
+    "full": "bulk3_swap-mc2-9",
+    "full_us": 1372.64,
+    "cases": {
+     "zero": {
+      "code": "bulk3_swap-mc2-d",
+      "us": 1371.7745,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": -0.06305367758480118,
+       "lo": -0.4326393259811878,
+       "hi": 0.05859648304491483
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "bulk3_swap-mc2-d",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 4.671153559000231,
+      "top5_depths": [
+       3
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "bulk3_swap-mc2-d",
+      "us": 1371.7745,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": -0.06305367758480118,
+       "lo": -0.4326393259811878,
+       "hi": 0.05859648304491483
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "bulk3_swap-mc2-d",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 4.666699088993482,
+      "top5_depths": [
+       2,
+       3
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1397.619,
+      "loss": {
+       "delta_pct": 1.884019567355999,
+       "lo": 1.1978636288423328,
+       "hi": 2.094888601853917
+      },
+      "full_loss": {
+       "delta_pct": 1.8197779461475605,
+       "lo": 1.134637641866143,
+       "hi": 1.9847101972802594
+      },
+      "retained_delta_pct": 1.8651389131376872,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 1.884019567355999,
+      "top5_seconds": 4.668753769015893,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1397.619,
+      "loss": {
+       "delta_pct": 1.884019567355999,
+       "lo": 1.1978636288423328,
+       "hi": 2.094888601853917
+      },
+      "full_loss": {
+       "delta_pct": 1.8197779461475605,
+       "lo": 1.134637641866143,
+       "hi": 1.9847101972802594
+      },
+      "retained_delta_pct": 1.8651389131376872,
+      "status": "covered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 1.884019567355999,
+      "top5_seconds": 4.6799494120059535,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "bulk2_swap-mc2-8",
+      "us": 1397.36,
+      "loss": {
+       "delta_pct": 1.8651389131376872,
+       "lo": 1.1707525016896536,
+       "hi": 2.0739541522434735
+      },
+      "full_loss": {
+       "delta_pct": 1.8009091968760993,
+       "lo": 1.101774723263027,
+       "hi": 1.9753438967657688
+      },
+      "retained_delta_pct": 1.8651389131376872,
+      "status": "covered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 1.884019567355999,
+      "top5_seconds": 4.672032422036864,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1397.619,
+      "loss": {
+       "delta_pct": 1.884019567355999,
+       "lo": 1.1978636288423328,
+       "hi": 2.094888601853917
+      },
+      "full_loss": {
+       "delta_pct": 1.8197779461475605,
+       "lo": 1.134637641866143,
+       "hi": 1.9847101972802594
+      },
+      "retained_delta_pct": 1.8651389131376872,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 1.884019567355999,
+      "top5_seconds": 4.691507800016552,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "bulk2_swap-mc2-8",
+      "us": 1397.36,
+      "loss": {
+       "delta_pct": 1.8651389131376872,
+       "lo": 1.1707525016896536,
+       "hi": 2.0739541522434735
+      },
+      "full_loss": {
+       "delta_pct": 1.8009091968760993,
+       "lo": 1.101774723263027,
+       "hi": 1.9753438967657688
+      },
+      "retained_delta_pct": 1.8651389131376872,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-8",
+      "fixed_delta_pct": 1.8651389131376872,
+      "top5_seconds": 4.658997421036474,
+      "top5_depths": [
+       2,
+       3
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   }
+  },
+  "hashes": {
+   "module": {
+    "test": 48,
+    "train_overlap": 0,
+    "history_overlap": 0
+   },
+   "active": {
+    "test": 48,
+    "train_overlap": 0,
+    "history_overlap": 0
+   }
+  },
+  "fastest": "all_early-mc2-c",
+  "fastest_us": 1001.824,
+  "p0_us": 979.202,
+  "vs_p0": {
+   "delta_pct": 2.3102485493289526,
+   "lo": 1.6421007697076107,
+   "hi": 2.8930049180159623
+  },
+  "checks": 758,
+  "max_relative": 1.4572500995061188e-08,
+  "max_different": 1,
+  "full_seconds": 32.95664582401514,
+  "builds": 166,
+  "launches": 18399,
+  "evictions": 14029,
+  "seconds": 174.99551374092698
+ },
+ "runB": {
+  "groups": {
+   "regular": {
+    "best": "all_early-mc2-4",
+    "best_us": 985.9255,
+    "full": "all_early-mc2-c",
+    "full_us": 986.661,
+    "cases": {
+     "zero": {
+      "code": "all_early-mc2-4",
+      "us": 985.9255,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": -0.0745443470452356,
+       "lo": -0.20083471930210095,
+       "hi": 0.1916319367614605
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-4",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.341484830947593,
+      "top5_depths": [
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "all_early-mc2-c",
+      "us": 986.661,
+      "loss": {
+       "delta_pct": 0.0745999570961553,
+       "lo": -0.19310607754357,
+       "hi": 0.20114094769423385
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-c",
+      "fixed_delta_pct": 0.0745999570961331,
+      "top5_seconds": 5.3424156550318,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "all_early-mc2-c",
+      "us": 986.661,
+      "loss": {
+       "delta_pct": 0.0745999570961553,
+       "lo": -0.19310607754357,
+       "hi": 0.20114094769423385
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-c",
+      "fixed_delta_pct": 0.0745999570961331,
+      "top5_seconds": 5.357725789071992,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "all_early-mc2-4",
+      "us": 985.9255,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": -0.0745443470452356,
+       "lo": -0.20083471930210095,
+       "hi": 0.1916319367614605
+      },
+      "retained_delta_pct": 0.0,
+      "status": "covered",
+      "fixed_code": "all_early-mc2-4",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.340928461053409,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "all_early-mc2-8",
+      "us": 988.3895,
+      "loss": {
+       "delta_pct": 0.24991746333775655,
+       "lo": 0.05838349558278111,
+       "hi": 0.629356096126843
+      },
+      "full_loss": {
+       "delta_pct": 0.17518681695132265,
+       "lo": 0.025963496235292816,
+       "hi": 0.5997770910380451
+      },
+      "retained_delta_pct": 0.0,
+      "status": "covered",
+      "fixed_code": "all_early-mc2-0",
+      "fixed_delta_pct": 0.11030245185867926,
+      "top5_seconds": 5.363071825006045,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "all_early-mc2-c",
+      "us": 986.661,
+      "loss": {
+       "delta_pct": 0.0745999570961553,
+       "lo": -0.19310607754357,
+       "hi": 0.20114094769423385
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-8",
+      "fixed_delta_pct": 0.24991746333773435,
+      "top5_seconds": 5.383852237020619,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "all_early-mc2-8",
+      "us": 988.3895,
+      "loss": {
+       "delta_pct": 0.24991746333775655,
+       "lo": 0.05838349558278111,
+       "hi": 0.629356096126843
+      },
+      "full_loss": {
+       "delta_pct": 0.17518681695132265,
+       "lo": 0.025963496235292816,
+       "hi": 0.5997770910380451
+      },
+      "retained_delta_pct": 0.0745999570961331,
+      "status": "uncovered",
+      "fixed_code": "all_early-mc2-8",
+      "fixed_delta_pct": 0.24991746333773435,
+      "top5_seconds": 5.338663293980062,
+      "top5_depths": [
+       1,
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   },
+   "split": {
+    "best": "split_reversed-mc2-4",
+    "best_us": 1126.134,
+    "full": "split_reversed-mc2-0",
+    "full_us": 1126.1505,
+    "cases": {
+     "zero": {
+      "code": "split_reversed-mc2-0",
+      "us": 1126.1505,
+      "loss": {
+       "delta_pct": 0.0014651897553896731,
+       "lo": -0.34151202444749895,
+       "hi": 0.26875188515009807
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-0",
+      "fixed_delta_pct": 0.0014651897553896731,
+      "top5_seconds": 5.924782747984864,
+      "top5_depths": [
+       1
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "split_reversed-mc2-4",
+      "us": 1126.134,
+      "loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "full_loss": {
+       "delta_pct": -0.0014651682878952244,
+       "lo": -0.26807584805402795,
+       "hi": 0.34119776408840785
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-4",
+      "fixed_delta_pct": 0.0,
+      "top5_seconds": 5.943029709975235,
+      "top5_depths": [
+       1
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "split_reversed-mc2-0",
+      "us": 1126.1505,
+      "loss": {
+       "delta_pct": 0.0014651897553896731,
+       "lo": -0.34151202444749895,
+       "hi": 0.26875188515009807
+      },
+      "full_loss": {
+       "delta_pct": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-0",
+      "fixed_delta_pct": 0.0014651897553896731,
+      "top5_seconds": 5.909595201956108,
+      "top5_depths": [
+       1
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "split_late-mc2-4",
+      "us": 1169.574,
+      "loss": {
+       "delta_pct": 3.8574450287443662,
+       "lo": 3.5421882280820105,
+       "hi": 4.030422911511367
+      },
+      "full_loss": {
+       "delta_pct": 3.8559233423951733,
+       "lo": 3.5941517896441955,
+       "hi": 4.111736874467753
+      },
+      "retained_delta_pct": 3.8574450287443662,
+      "status": "covered",
+      "fixed_code": "split_late-mc2-4",
+      "fixed_delta_pct": 3.8574450287443662,
+      "top5_seconds": 6.03110130794812,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "split_late-mc2-8",
+      "us": 1169.894,
+      "loss": {
+       "delta_pct": 3.885860830061083,
+       "lo": 3.517839486191665,
+       "hi": 4.048590197644497
+      },
+      "full_loss": {
+       "delta_pct": 3.884338727372594,
+       "lo": 3.523571484322341,
+       "hi": 4.141792339285377
+      },
+      "retained_delta_pct": 3.8574450287443662,
+      "status": "covered",
+      "fixed_code": "split_late-mc2-0",
+      "fixed_delta_pct": 3.871741728781819,
+      "top5_seconds": 6.0373956529656425,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "split_late-mc2-8",
+      "us": 1169.894,
+      "loss": {
+       "delta_pct": 3.885860830061083,
+       "lo": 3.517839486191665,
+       "hi": 4.048590197644497
+      },
+      "full_loss": {
+       "delta_pct": 3.884338727372594,
+       "lo": 3.523571484322341,
+       "hi": 4.141792339285377
+      },
+      "retained_delta_pct": 3.8574450287443662,
+      "status": "uncovered",
+      "fixed_code": "split_late-mc2-8",
+      "fixed_delta_pct": 3.885860830061083,
+      "top5_seconds": 6.047819475992583,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "split_reversed-mc2-8",
+      "us": 1127.062,
+      "loss": {
+       "delta_pct": 0.08240582381848771,
+       "lo": -0.2068646276990438,
+       "hi": 0.3255718496958826
+      },
+      "full_loss": {
+       "delta_pct": 0.0809394481465775,
+       "lo": -0.2058038458706557,
+       "hi": 0.37861299186996433
+      },
+      "retained_delta_pct": 0.0,
+      "status": "uncovered",
+      "fixed_code": "split_reversed-mc2-8",
+      "fixed_delta_pct": 0.0824058238184655,
+      "top5_seconds": 6.018529766006395,
+      "top5_depths": [
+       1,
+       2
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   },
+   "bulk": {
+    "best": "bulk3_swap-mc2-9",
+    "best_us": 1350.5515,
+    "full": "bulk3_swap-mc2-9",
+    "full_us": 1350.5515,
+    "cases": {
+     "zero": {
+      "code": "bulk3_swap-mc2-d",
+      "us": 1351.752,
+      "loss": {
+       "delta_pct": 0.0888896128729666,
+       "lo": -0.11452693469637953,
+       "hi": 0.2572813321719103
+      },
+      "full_loss": {
+       "delta_pct": 0.0888896128729666,
+       "lo": -0.11452693469637953,
+       "hi": 0.2572813321719103
+      },
+      "retained_delta_pct": 0.0888896128729666,
+      "status": "uncovered",
+      "fixed_code": "bulk3_swap-mc2-d",
+      "fixed_delta_pct": 0.0888896128729666,
+      "top5_seconds": 4.6689342259196565,
+      "top5_depths": [
+       3
+      ],
+      "builds": 5,
+      "launches": 170
+     },
+     "low": {
+      "code": "bulk3_swap-mc2-d",
+      "us": 1351.752,
+      "loss": {
+       "delta_pct": 0.0888896128729666,
+       "lo": -0.11452693469637953,
+       "hi": 0.2572813321719103
+      },
+      "full_loss": {
+       "delta_pct": 0.0888896128729666,
+       "lo": -0.11452693469637953,
+       "hi": 0.2572813321719103
+      },
+      "retained_delta_pct": 0.0888896128729666,
+      "status": "uncovered",
+      "fixed_code": "bulk3_swap-mc2-d",
+      "fixed_delta_pct": 0.0888896128729666,
+      "top5_seconds": 4.707461548037827,
+      "top5_depths": [
+       2,
+       3
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "high": {
+      "code": "bulk2_swap-mc2-8",
+      "us": 1376.328,
+      "loss": {
+       "delta_pct": 1.9085906757350557,
+       "lo": 1.7322654250847558,
+       "hi": 2.1825504151399278
+      },
+      "full_loss": {
+       "delta_pct": 1.9085906757350557,
+       "lo": 1.7322654250847558,
+       "hi": 2.1825504151399278
+      },
+      "retained_delta_pct": 1.9085906757350557,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-8",
+      "fixed_delta_pct": 1.9085906757350557,
+      "top5_seconds": 4.692490621935576,
+      "top5_depths": [
+       2
+      ],
+      "builds": 6,
+      "launches": 204
+     },
+     "two": {
+      "code": "bulk2_swap-mc2-8",
+      "us": 1376.328,
+      "loss": {
+       "delta_pct": 1.9085906757350557,
+       "lo": 1.7322654250847558,
+       "hi": 2.1825504151399278
+      },
+      "full_loss": {
+       "delta_pct": 1.9085906757350557,
+       "lo": 1.7322654250847558,
+       "hi": 2.1825504151399278
+      },
+      "retained_delta_pct": 1.9085906757350557,
+      "status": "covered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 2.0495701200583527,
+      "top5_seconds": 4.678210771991871,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "four": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1378.232,
+      "loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "full_loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "retained_delta_pct": 1.9085906757350557,
+      "status": "covered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 2.0495701200583527,
+      "top5_seconds": 4.681828347034752,
+      "top5_depths": [
+       2
+      ],
+      "builds": 9,
+      "launches": 306
+     },
+     "legacy": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1378.232,
+      "loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "full_loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "retained_delta_pct": 1.9085906757350557,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 2.0495701200583527,
+      "top5_seconds": 4.666623273980804,
+      "top5_depths": [
+       2
+      ],
+      "builds": 7,
+      "launches": 238
+     },
+     "diverse": {
+      "code": "bulk2_swap-mc2-c",
+      "us": 1378.232,
+      "loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "full_loss": {
+       "delta_pct": 2.0495701200583527,
+       "lo": 1.8457814852793186,
+       "hi": 2.3945700901552236
+      },
+      "retained_delta_pct": 1.9085906757350557,
+      "status": "uncovered",
+      "fixed_code": "bulk2_swap-mc2-c",
+      "fixed_delta_pct": 2.0495701200583527,
+      "top5_seconds": 4.682212954969145,
+      "top5_depths": [
+       2,
+       3
+      ],
+      "builds": 5,
+      "launches": 170
+     }
+    }
+   }
+  },
+  "hashes": {
+   "module": {
+    "test": 48,
+    "train_overlap": 0,
+    "history_overlap": 0
+   },
+   "active": {
+    "test": 48,
+    "train_overlap": 0,
+    "history_overlap": 0
+   }
+  },
+  "fastest": "all_early-mc2-4",
+  "fastest_us": 985.9255,
+  "p0_us": 965.4935,
+  "vs_p0": {
+   "delta_pct": 2.1162234649948486,
+   "lo": 1.7981008752649519,
+   "hi": 2.353162943069398
+  },
+  "checks": 758,
+  "max_relative": 1.4572500995061188e-08,
+  "max_different": 1,
+  "full_seconds": 33.95211701199878,
+  "builds": 166,
+  "launches": 18399,
+  "evictions": 14029,
+  "seconds": 176.40627710381523
+ },
+ "independent": true
+}

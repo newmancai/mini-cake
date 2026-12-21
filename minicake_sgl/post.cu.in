@@ -1,0 +1,49 @@
+#include <cuda_bf16.h>
+#include <cuda_runtime.h>
+using B=__nv_bfloat16;
+constexpr int T=@T@, V=@V@, R=@R@, D=4096, S=4, tiles=D/(V*T);
+static_assert(D%(V*T)==0 && S%R==0);
+struct alignas(2*V) Pack { B a[V]; };
+
+// Each CTA owns R outputs at consecutive columns. Independent column groups.
+// Both the current residual and branch values are shared across R accumulators.
+__global__ void __launch_bounds__(T) mc_sgl_post(
+    const Pack* __restrict__ x,const Pack* __restrict__ r,
+    const float* __restrict__ post,const float* __restrict__ matrix,
+    Pack* __restrict__ dest) {
+    const int group=blockIdx.x/tiles;
+    const int tok=group/(S/R), first=(group%(S/R))*R;
+    const int h=(blockIdx.x%tiles)*T+threadIdx.x;
+    const Pack base=x[tok*(D/V)+h];
+    Pack state[4];
+    #pragma unroll
+    for(int i=0;i<S;i++) state[i]=r[(tok*S+i)*(D/V)+h];
+    #pragma unroll
+    for(int j=0;j<R;j++) {
+        const int col=first+j;
+        float p=post[S*tok+col];
+        Pack y;
+        #pragma unroll
+        for(int v=0;v<V;v++) {
+            float out;
+            if constexpr (@FIRST@) {
+                float first_product=__fmul_rn(matrix[16*tok+col],__bfloat162float(state[0].a[v]));
+                out=__fmaf_rn(p,__bfloat162float(base.a[v]),first_product);
+            } else out=__fmul_rn(p,__bfloat162float(base.a[v]));
+            #pragma unroll
+            for(int i=@FIRST@;i<S;i++) {
+                const float a=matrix[16*tok+i*S+col];
+                const float b=__bfloat162float(state[i].a[v]);
+                if constexpr (@FMA@) out=__fmaf_rn(a,b,out);
+                else out=__fadd_rn(__fmul_rn(a,b),out);
+            }
+            y.a[v]=__float2bfloat16_rn(out);
+        }
+        dest[(tok*S+col)*(D/V)+h]=y;
+    }
+}
+extern "C" int launch(const Pack* x,const Pack* r,const float* post,const float* matrix,
+                      Pack* output,int tokens,cudaStream_t stream) {
+    mc_sgl_post<<<tokens*(S/R)*tiles,T,0,stream>>>(x,r,post,matrix,output);
+    return int(cudaGetLastError());
+}

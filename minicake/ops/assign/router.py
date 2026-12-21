@@ -23,12 +23,10 @@ class Choice:
         return f"{self.family}/{self.parts}"
 
 
-@lru_cache(3)
+@lru_cache(100)
 def hardware(family):
-    if family=="cp":
-        return from_legacy()
-    require(family in ("tma2","tma3"),"ROUTE","family","unknown Assign implementation")
-    return tma(int(family[-1]))
+    from .structures import decode
+    return decode(family)
 
 
 def select_unchecked(q,sm,name,budget,mode):

@@ -1,0 +1,66 @@
+{
+  "version": "0.1",
+  "target": "sm_90a",
+  "op": "euclidean_assign",
+  "shape": [
+    32,
+    65536,
+    1024,
+    128
+  ],
+  "types": [
+    "bf16",
+    "bf16",
+    "f32",
+    "i32"
+  ],
+  "tile": [
+    128,
+    128,
+    16
+  ],
+  "roles": {
+    "copy": [
+      0,
+      1
+    ],
+    "compute": [
+      0,
+      1
+    ]
+  },
+  "shared": {
+    "x": 1,
+    "c": 2,
+    "swizzle": 128,
+    "align": 1024
+  },
+  "transfer": "linear_vec",
+  "prologue": "split",
+  "pipeline": [
+    "wait0",
+    "sync",
+    "prefetch",
+    "issue",
+    "commit",
+    "drain",
+    "reduce"
+  ],
+  "mma": {
+    "kind": "wgmma.ss",
+    "acc": "f32",
+    "first": "zero_rw",
+    "predicate": "immediate"
+  },
+  "epilogue": {
+    "norm": "inline",
+    "score": "fmaf",
+    "min": "predicated",
+    "shuffle": [
+      1,
+      2
+    ],
+    "tie": "min",
+    "initial_index": 0
+  }
+}

@@ -1,0 +1,180 @@
+{
+ "runA": {
+  "folds": {
+   "regular": {
+    "oracle": "all_early-c",
+    "oracle_us": 1005.634,
+    "with": {
+     "candidate": "all_early-0",
+     "us": 1008.2095,
+     "delta_pct": 0.2561070926400788,
+     "best_available_delta": 0.0,
+     "seconds": 5.3070171939907596
+    },
+    "without": {
+     "candidate": "all_early-4",
+     "us": 1008.4335,
+     "delta_pct": 0.27838159807642704,
+     "best_available_delta": 0.0,
+     "seconds": 5.4291589870117605
+    }
+   },
+   "split": {
+    "oracle": "split_late-c",
+    "oracle_us": 1071.0425,
+    "with": {
+     "candidate": "split_late-0",
+     "us": 1071.1855,
+     "delta_pct": 0.01335147764911504,
+     "best_available_delta": 0.0,
+     "seconds": 5.810563408012968
+    },
+    "without": {
+     "candidate": "split_reversed-8",
+     "us": 1147.8255,
+     "delta_pct": 7.168996561761087,
+     "best_available_delta": 7.070447717994388,
+     "seconds": 5.793073276989162
+    }
+   },
+   "bulk": {
+    "oracle": "bulk2_swap-c",
+    "oracle_us": 1071.041,
+    "with": {
+     "candidate": "bulk2_swap-8",
+     "us": 1072.192,
+     "delta_pct": 0.1074655405348679,
+     "best_available_delta": 0.0,
+     "seconds": 4.564461825997569
+    },
+    "without": {
+     "candidate": "bulk3_swap-0",
+     "us": 1381.138,
+     "delta_pct": 28.952859881181013,
+     "best_available_delta": 28.69591360181356,
+     "seconds": 4.624041475006379
+    }
+   }
+  },
+  "builds": 30,
+  "launches": 14070,
+  "evictions": 13070,
+  "seconds": 18.401877260010224,
+  "comparisons": {
+   "all_early-2": {
+    "delta_pct": 0.07775517292711864,
+    "lo": -0.12354010993336217,
+    "hi": 0.34719405390366553
+   },
+   "all_early-8": {
+    "delta_pct": 0.049209400384442326,
+    "lo": -0.08397066822817267,
+    "hi": 0.3624162073958548
+   },
+   "p0-deploy": {
+    "delta_pct": 2.4829751189277216,
+    "lo": 2.3415607495511415,
+    "hi": 2.787981855942556
+   }
+  },
+  "medians": {
+   "all_early-4": 1008.4335,
+   "all_early-2": 1007.65,
+   "all_early-8": 1007.9375,
+   "p0-deploy": 984.001
+  },
+  "raw_sha256": "e12e53edb141895e4cfbbab1e5958c66ce0efcd26af24ea9977708c51bf73b19"
+ },
+ "runB": {
+  "folds": {
+   "regular": {
+    "oracle": "all_early-c",
+    "oracle_us": 994.9175,
+    "with": {
+     "candidate": "all_early-4",
+     "us": 995.989,
+     "delta_pct": 0.1076973718926455,
+     "best_available_delta": 0.0,
+     "seconds": 5.306646651006304
+    },
+    "without": {
+     "candidate": "all_early-8",
+     "us": 995.7015,
+     "delta_pct": 0.07880050355932866,
+     "best_available_delta": 0.0,
+     "seconds": 5.284303908003494
+    }
+   },
+   "split": {
+    "oracle": "split_late-c",
+    "oracle_us": 1057.798,
+    "with": {
+     "candidate": "split_late-4",
+     "us": 1058.7735,
+     "delta_pct": 0.09221987562841871,
+     "best_available_delta": 0.0,
+     "seconds": 5.861477633996401
+    },
+    "without": {
+     "candidate": "split_reversed-0",
+     "us": 1134.1815,
+     "delta_pct": 7.220991153320377,
+     "best_available_delta": 7.220991153320377,
+     "seconds": 5.880582543031778
+    }
+   },
+   "bulk": {
+    "oracle": "bulk2_swap-c",
+    "oracle_us": 1058.7415,
+    "with": {
+     "candidate": "bulk2_swap-c",
+     "us": 1058.7415,
+     "delta_pct": 0.0,
+     "best_available_delta": 0.0,
+     "seconds": 4.881447941006627
+    },
+    "without": {
+     "candidate": "bulk3_swap-0",
+     "us": 1363.015,
+     "delta_pct": 28.73916815388837,
+     "best_available_delta": 28.73916815388837,
+     "seconds": 4.641527382016648
+    }
+   }
+  },
+  "builds": 30,
+  "launches": 14070,
+  "evictions": 13070,
+  "seconds": 18.302849348983727,
+  "comparisons": {
+   "all_early-8": {
+    "delta_pct": -0.07873845725852036,
+    "lo": -0.22632955448734782,
+    "hi": 0.06429595427754897
+   },
+   "all_early-0": {
+    "delta_pct": -0.019294359062993482,
+    "lo": -0.1861448257908127,
+    "hi": 0.115528147313948
+   },
+   "p0-deploy": {
+    "delta_pct": 2.372407165222179,
+    "lo": 2.2142831804448093,
+    "hi": 2.5569340899818327
+   },
+   "all_early-e": {
+    "delta_pct": 0.03866136166421619,
+    "lo": -0.13825535105459474,
+    "hi": 0.21111970930285384
+   }
+  },
+  "medians": {
+   "all_early-c": 994.9175,
+   "all_early-8": 995.7015,
+   "all_early-0": 995.1095,
+   "p0-deploy": 971.861,
+   "all_early-e": 994.533
+  },
+  "raw_sha256": "dfdcfd10b68505ea740dd31965d534cc53dca2d9f75aacc45e9215031b79cc96"
+ }
+}

@@ -1,5 +1,9 @@
 # Mini Cake
 
+**H200 update · 2026.12.21.2** · [Study in Chinese](docs/h200.zh-CN.md) · [Run and audit](docs/h200-run.md) · [Service measurements](data/sglang/summary.json) · [Assign experiments](data/assign/)
+
+This release adds grouped copy schedules, compiler-scoped candidate equivalence and experimental GLM‑5.3‑Flash text inference. In a four-H200 SGLang TP4 test with 29 input and 48 output tokens, median time per output token was 5.445 ms for stock, 5.417 ms for Mini Cake mHC Post, and 5.080 ms for tuning SGLang's existing MoE kernels alone. These are separate interventions. No complete combined timing record is available. The figures below describe the earlier Assign study.
+
 [中文说明](README.zh-CN.md) · [Reproduce the measurements](docs/reproduce.md) · [How scheduling works](docs/scheduling.md) · [Data](data/README.md) · [Release verification](docs/release.md)
 
 **Research reports in Chinese** · [Scope and evidence matrix](docs/research/README.md) · [One-page PDF](docs/research/comparison.zh-CN.pdf)

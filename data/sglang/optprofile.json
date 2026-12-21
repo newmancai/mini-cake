@@ -1,0 +1,122 @@
+[
+ {
+  "total_us": 97859.084,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 1008,
+    "us": 23772.213
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 1080,
+    "us": 5829.326
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 585,
+    "us": 3703.901
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 495,
+    "us": 3630.257
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 374,
+    "us": 2290.113
+   }
+  ]
+ },
+ {
+  "total_us": 95960.404,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 1008,
+    "us": 23823.685
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 1080,
+    "us": 5829.381
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 585,
+    "us": 3260.253
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 495,
+    "us": 3162.87
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 374,
+    "us": 2281.882
+   }
+  ]
+ },
+ {
+  "total_us": 98936.899,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 1008,
+    "us": 23831.549
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 1080,
+    "us": 5816.205
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 585,
+    "us": 3800.933
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 495,
+    "us": 3783.898
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 374,
+    "us": 2286.001
+   }
+  ]
+ },
+ {
+  "total_us": 93139.447,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 1008,
+    "us": 23756.744
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 1080,
+    "us": 5898.579
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 495,
+    "us": 3217.665
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 374,
+    "us": 2284.322
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 585,
+    "us": 1989.334
+   }
+  ]
+ }
+]

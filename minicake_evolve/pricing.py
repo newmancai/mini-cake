@@ -4,6 +4,7 @@ from functools import lru_cache
 import math
 
 from minicake import Finding,verify as verify_old
+from minicake.core.schedules import SHAPE as PAPER_SHAPE
 from minicake.errors import require
 from minicake_family.rank import domain,artifact
 from minicake_family.wide import verify as verify_wide
@@ -127,8 +128,15 @@ class Estimate:
     bucket: str
 
 
-def choose(shape,sm,name,*,budget=LIMIT,mode="graph",enable_single=True):
+def _paper(shape):
+    return type(shape) is tuple and all(type(d) is int for d in shape) and shape==PAPER_SHAPE
+
+
+def choose(shape,sm,name,*,budget=LIMIT,mode="graph",enable_single=True,measured=False):
     """The warmed host path caches this decision with the exact device and shape."""
+    if _paper(shape):
+        from .paper import first
+        return first(sm,name,budget,mode,measured=measured)
     limit=_inputs(shape,sm,name,budget,mode)
     best=min(_prices(shape,mode,limit,enable_single),key=lambda t:t[0])
     value,code=best[:2]
@@ -138,6 +146,9 @@ def choose(shape,sm,name,*,budget=LIMIT,mode="graph",enable_single=True):
 
 def rank(shape,sm,name,*,budget=LIMIT,mode="graph",enable_single=True):
     """Validate every candidate, attach a transparent cost report, then rank."""
+    if _paper(shape):
+        from .paper import ranking
+        return ranking(sm,name,budget,mode)
     limit=_inputs(shape,sm,name,budget,mode)
     result=[]
     for value,code,raw,x,coeff,host in _prices(shape,mode,limit,enable_single):

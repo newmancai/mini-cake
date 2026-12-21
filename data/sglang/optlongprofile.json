@@ -1,0 +1,122 @@
+[
+ {
+  "total_us": 137340.15,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 37931.391
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 180,
+    "us": 5239.42
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4457.172
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 532.194
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 418.115
+   }
+  ]
+ },
+ {
+  "total_us": 137255.648,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 37946.546
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 180,
+    "us": 5240.54
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4474.6539999999995
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 460.259
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 416.253
+   }
+  ]
+ },
+ {
+  "total_us": 137319.722,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 38067.496
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 180,
+    "us": 5241.691
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4477.043
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 471.64799999999997
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 415.68
+   }
+  ]
+ },
+ {
+  "total_us": 137331.677,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 37979.091
+   },
+   {
+    "name": "mc_sgl_post(Pack const*, Pack const*, float const*, float const*, Pack*)",
+    "count": 180,
+    "us": 5220.735
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4491.124
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 524.638
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 414.785
+   }
+  ]
+ }
+]

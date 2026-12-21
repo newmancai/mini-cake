@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minicake-h200"
-version = "2026.12.20.4"
+version = "2026.12.21.2"
 requires-python = ">=3.10"
-description = "Checked SM90a schedules and calibrated dispatch for BF16 K-Means assignment"
+description = "Checked H200 schedules for BF16 assignment and experimental text inference"
 readme = "README.md"
 license = {file = "LICENSE"}
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux"]

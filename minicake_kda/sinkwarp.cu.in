@@ -1,0 +1,30 @@
+#include <cuda_runtime.h>
+__device__ __forceinline__ float row(float a,float b,float c,float d) {return @ROWS@;}
+__device__ __forceinline__ float col(float a,float b,float c,float d) {return @COLS@;}
+__device__ __forceinline__ float get(float x,int i) {
+    return __shfl_sync(0xffffu,x,i);
+}
+
+// The lower half warp owns one matrix. Source order follows the reference reductions.
+__global__ void sinkwarp(const float* __restrict__ x, float* __restrict__ y) {
+    int lane=threadIdx.x;
+    if(lane>=16) return;
+    int offset=16*blockIdx.x+lane;
+    int r=lane&12, c=lane&3;
+    float t=x[offset];
+    #pragma unroll 1
+    for(int step=0;step<20;step++) {
+        if (step) {
+            float d=row(get(t,r),get(t,r+1),get(t,r+2),get(t,r+3));
+            t=__fdiv_rn(t,d+1e-6f);
+        }
+        float d=col(get(t,c),get(t,c+4),get(t,c+8),get(t,c+12));
+        t=__fdiv_rn(t,d+1e-6f);
+    }
+    y[offset]=t;
+}
+
+extern "C" int normalize(const float* src,float* dst,int n,cudaStream_t stream) {
+    sinkwarp<<<n,32,0,stream>>>(src,dst);
+    return int(cudaGetLastError());
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "total_us": 137747.953,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 38008.892
+   },
+   {
+    "name": "mhc_post_tilelang_kernel",
+    "count": 180,
+    "us": 5323.963
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4432.824
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 492.45
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 413.411
+   }
+  ]
+ },
+ {
+  "total_us": 137841.012,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 37918.546
+   },
+   {
+    "name": "mhc_post_tilelang_kernel",
+    "count": 180,
+    "us": 5308.947
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4462.941
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 496.798
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 409.28
+   }
+  ]
+ },
+ {
+  "total_us": 137446.722,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 38085.729
+   },
+   {
+    "name": "mhc_post_tilelang_kernel",
+    "count": 180,
+    "us": 5326.881
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4470.134
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 472.288
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 412.094
+   }
+  ]
+ },
+ {
+  "total_us": 137576.404,
+  "kernels": [
+   {
+    "name": "fused_moe_kernel",
+    "count": 252,
+    "us": 37979.313
+   },
+   {
+    "name": "mhc_post_tilelang_kernel",
+    "count": 180,
+    "us": 5296.759
+   },
+   {
+    "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "count": 270,
+    "us": 4492.278
+   },
+   {
+    "name": "mhc_fused_post_pre_fma_tilelang_kernel",
+    "count": 90,
+    "us": 521.921
+   },
+   {
+    "name": "void sglang::kda_decode_fusion_many_heads_kernel<16, true, 4, true, true>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, float const*, float const*, float const*, float const*, float const*, __nv_bfloat16*, __nv_bfloat16*, __nv_bfloat16*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, float const*, int const*, float*, __nv_bfloat16*, float, float, float, long, int, int, int, long, long, long)",
+    "count": 68,
+    "us": 414.498
+   }
+  ]
+ }
+]

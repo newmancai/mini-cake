@@ -18,3 +18,10 @@ dist/
 results/
 .env
 .env.*
+/evidence/
+/trace_*/
+/moe_configs/
+/moe_multi/
+/*.json
+/kda*.txt
+/packages.txt
