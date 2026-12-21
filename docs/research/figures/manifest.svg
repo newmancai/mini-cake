@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="140" viewBox="0 0 700 140" role="img" aria-label="136 个 CUDA 模块与 124 个 CuTe DSL 模块中 124 对匹配">
+<title>136 个 CUDA 模块与 124 个 CuTe DSL 模块中 124 对匹配</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="0" y="47" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">CUDA C++</text>
+<rect x="131" y="25" width="473.68" height="33" fill="#254981"/>
+<text x="368" y="47" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">124 对调度键与启动字段一致</text>
+<rect x="604.6800000000001" y="25" width="45.839999999999996" height="33" fill="#A94222"/>
+<text x="627.5999999999999" y="47" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">12</text>
+<text x="697" y="47" font-size="17" fill="#172A39" font-weight="700" text-anchor="end">136</text>
+<text x="0" y="95" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">CuTe DSL</text>
+<rect x="131" y="73" width="473.68" height="33" fill="#254981"/>
+<text x="368" y="95" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">124 对调度键与启动字段一致</text>
+<text x="697" y="95" font-size="17" fill="#172A39" font-weight="700" text-anchor="end">124</text>
+<text x="131" y="136" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">对照单位为一个模块。</text>
+<text x="697" y="136" font-size="14" fill="#A94222" font-weight="700" text-anchor="end">仅 CUDA 包含另 9 个协作排序和 3 个初始化模块。</text>
+</g>
+</svg>

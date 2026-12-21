@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="166" viewBox="0 0 700 166" role="img" aria-label="同一缓冲槽的生产、消费、交还与再次写入">
+<title>同一缓冲槽的生产、消费、交还与再次写入</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="0" y="17" font-size="14" fill="#485C68" font-weight="700" text-anchor="start">执行顺序</text>
+<path d="M113 12L690 12" fill="none" stroke="#485C68" stroke-width="1.6" />
+<path d="M690 12L683.8569220667674 8.64402122977058" fill="none" stroke="#485C68" stroke-width="1.6" />
+<path d="M690 12L683.8569220667674 15.35597877022942" fill="none" stroke="#485C68" stroke-width="1.6" />
+<text x="0" y="59" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">生产者</text>
+<path d="M80 53L685 53" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="0" y="125" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">消费者</text>
+<path d="M80 119L685 119" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<rect x="92" y="34" width="116" height="39" fill="#EAF0F8"/>
+<text x="150" y="59" font-size="16" fill="#254981" font-weight="700" text-anchor="middle">写入槽 s</text>
+<rect x="223" y="34" width="116" height="39" fill="#EAF0F8"/>
+<text x="281" y="59" font-size="16" fill="#254981" font-weight="700" text-anchor="middle">发布完成</text>
+<rect x="223" y="100" width="116" height="39" fill="#F7EFE2"/>
+<text x="281" y="125" font-size="16" fill="#AC561B" font-weight="700" text-anchor="middle">取得数据</text>
+<rect x="356" y="100" width="116" height="39" fill="#F7EFE2"/>
+<text x="414" y="125" font-size="16" fill="#AC561B" font-weight="700" text-anchor="middle">计算与等待</text>
+<rect x="485" y="100" width="116" height="39" fill="#F7EFE2"/>
+<text x="543" y="125" font-size="16" fill="#AC561B" font-weight="700" text-anchor="middle">释放槽 s</text>
+<rect x="562" y="34" width="116" height="39" fill="#EAF0F8"/>
+<text x="620" y="59" font-size="16" fill="#254981" font-weight="700" text-anchor="middle">下一轮写入</text>
+<path d="M281 73L281 98" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M281 98L284.3559787702294 91.8569220667674" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M281 98L277.6440212297706 91.8569220667674" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M543 100V87H620V75" fill="none" stroke="#A94222" stroke-width="1.7" stroke-dasharray="4 3"/>
+<path d="M616 81L620 74L624 81" fill="none" stroke="#A94222" stroke-width="1.7"/>
+<path d="M208 53L221 53" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M221 53L214.8569220667674 49.64402122977058" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M221 53L214.8569220667674 56.35597877022942" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M339 119L353 119" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<path d="M353 119L346.85692206676737 115.64402122977057" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<path d="M353 119L346.85692206676737 122.35597877022943" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<path d="M472 119L483 119" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<path d="M483 119L476.85692206676737 115.64402122977057" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<path d="M483 119L476.85692206676737 122.35597877022943" fill="none" stroke="#AC561B" stroke-width="1.6" />
+<text x="677" y="161" font-size="14" fill="#A94222" font-weight="700" text-anchor="end">读完后才能覆盖同一槽</text>
+</g>
+</svg>

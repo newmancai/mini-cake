@@ -1,0 +1,180 @@
+{
+  "as_of_utc": "2026-12-21T03:25:00Z",
+  "paper": "https://arxiv.org/html/2608.12629v1",
+  "mini_cake_commit": "e305ba2a3d1e6cf5bd67b811b029ab0d6abad0d2",
+  "flashinfer": {
+    "repo": "flashinfer-ai/flashinfer",
+    "main": "ae07c6e6485341b869bffceb985b33a7dfddbd41",
+    "latest_release": "v0.7.8",
+    "release_commit": "00fe7abc3b326a3b68a71806ab5769f424490f61"
+  },
+  "flashlib": {
+    "repo": "FlashML-org/flashlib",
+    "main": "179bfaa539a3071523680fa80db78e453c923f50",
+    "nightly": "033e0f3c43a59c18df69e55cda3a42e3e69640b3"
+  },
+  "pull_requests": [
+    {
+      "repo": "FlashML-org/flashlib",
+      "number": 18,
+      "status": "merged",
+      "opened": "2026-07-23T05:13:34Z",
+      "merged": "2026-08-04T05:34:21Z",
+      "revision": "06efbfaf7b563bf155d4450e2b9d7e25b7eba6b9"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 5783,
+      "status": "merged",
+      "opened": "2026-10-01T00:08:24Z",
+      "merged": "2026-10-05T04:44:07Z",
+      "revision": "cab5c6172454484701dfda0e6fa4fd639909b0b4"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 6577,
+      "status": "merged",
+      "opened": "2026-10-16T08:20:27Z",
+      "merged": "2026-10-17T05:53:56Z",
+      "revision": "3184bbea6e41290320237fbda2ed87b05661881e"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 10573,
+      "status": "merged",
+      "opened": "2026-12-08T21:13:44Z",
+      "merged": "2026-12-10T20:19:10Z",
+      "revision": "a650a9743bcf92065be7c37fb9d2e6341e78b07c"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 10858,
+      "status": "merged",
+      "opened": "2026-12-14T22:22:24Z",
+      "merged": "2026-12-18T20:05:32Z",
+      "revision": "9a3d32b94319e75f00ca1da6defffe5244834909"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11021,
+      "status": "merged",
+      "opened": "2026-12-18T01:19:27Z",
+      "merged": "2026-12-19T05:12:44Z",
+      "revision": "57818e73e68d832ec8c9e21be8fb69e5d314cf73"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11092,
+      "status": "open",
+      "opened": "2026-12-19T07:17:12Z",
+      "merged": null,
+      "revision": "90cd2e66fea84484bb96eb63d1c09c40d915c26e"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11132,
+      "status": "open",
+      "opened": "2026-12-20T08:58:22Z",
+      "merged": null,
+      "revision": "8e45341cfaed66652b8ac3b2b3b607b2dbe9681e"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11135,
+      "status": "open",
+      "opened": "2026-12-20T11:30:03Z",
+      "merged": null,
+      "revision": "2609b8fbfa6b26467d61bb3e6c2ace549fd4f5e6"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11137,
+      "status": "draft",
+      "opened": "2026-12-20T14:22:10Z",
+      "merged": null,
+      "revision": "27b82f085f53d6f96b7dfdb909ddda8285497d02"
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "number": 11142,
+      "status": "open",
+      "opened": "2026-12-20T20:32:19Z",
+      "merged": null,
+      "revision": "6724665405d699d56b290b9ef8d1cdcaadda3610"
+    }
+  ],
+  "files": [
+    {
+      "id": "cuda",
+      "project": "flashinfer",
+      "path": "csrc/fused_moe/cake_mxfp4_situ_moe/cake_mxfp4_situ_moe_manifest.json",
+      "sha256": "73b9319fcecc5ef0c6931601bf3f91d47bd5fce10e21164dc238efe497805525"
+    },
+    {
+      "id": "cute",
+      "project": "flashinfer",
+      "path": "csrc/fused_moe/cake_mxfp4_situ_moe/cake_mxfp4_situ_moe_cute_manifest.json",
+      "sha256": "2940907cfe034cd04debb4faca9102e55116836b5ebb065a8d366261fa09daf1"
+    },
+    {
+      "id": "cudaSample",
+      "project": "flashinfer",
+      "path": "csrc/fused_moe/cake_mxfp4_situ_moe/cuda/sm_103a/cake_mxfp4_situ_moe_e378b7aac620a73b9527_kernel.cu",
+      "sha256": "4ed0e733189a95cfcadf816272b18ace888bfeeff7d89f46f29660ae1b37ed18"
+    },
+    {
+      "id": "cuteSample",
+      "project": "flashinfer",
+      "path": "csrc/fused_moe/cake_mxfp4_situ_moe/cute/sm_103a/cake_mxfp4_situ_moe_a251cfee19c1d1e8e8f1_kernel.py",
+      "sha256": "2b01e281dee58ef6a193d6d45f490d2f5cf075ab0b2a24260cc6307b9f11c10b"
+    },
+    {
+      "id": "kda",
+      "project": "flashinfer",
+      "path": "flashinfer/cake_kda_tf32_runtime.py",
+      "sha256": "bd3c25d212f43891b70b65ed3f6497262ab371fa5d6ec6359a6f9353d3fbf9df"
+    },
+    {
+      "id": "scan",
+      "project": "flashinfer",
+      "path": "flashinfer/jit/cake_kda_tf32.py",
+      "sha256": "ed6edb71244a29cc18762c8b91992fabafb009498ed02da3c1484c3178db6603"
+    },
+    {
+      "id": "auto",
+      "project": "flashinfer",
+      "path": "flashinfer/gdp_prefill.py",
+      "sha256": "40e2b6b887737e2b9dea01abd20c6bbcfd70525498627560f36492d85392bed2"
+    },
+    {
+      "id": "probe",
+      "project": "flashinfer",
+      "path": "flashinfer/cake_gdp_backend/cake_gdp_zx_probe.cu",
+      "sha256": "7c0cc9306b70da231ecfc35769bcdfb9ecaf1f36084f15ab6a37690d0202ffea"
+    },
+    {
+      "id": "plan",
+      "project": "flashinfer",
+      "path": "csrc/cake_gdp_v6_plan.cpp",
+      "sha256": "51e0d700c823f715079c1575ac7cdbd4df04d92a7d3d58f8012632fc08d6e248"
+    },
+    {
+      "id": "km_manifest",
+      "project": "flashlib",
+      "path": "cake_exports/kmeans/EXPORT_MANIFEST.json",
+      "sha256": "5ae79f72ce449719a58bbcf47d27c11b7e86a8a5bfdd3963afad3f2a053af2a3"
+    },
+    {
+      "id": "km_routes",
+      "project": "flashlib",
+      "path": "cake_exports/kmeans/benchmarks/expected_routes.json",
+      "sha256": "12e77943b55a08124ea1b88e1c33cc76db4f685d5fc98901ad29e0e007bbc975"
+    },
+    {
+      "id": "km_results",
+      "project": "flashlib",
+      "path": "cake_exports/kmeans/RESULTS.md",
+      "sha256": "d773741fca41351beed1d7379c1059d33defab9eca5a4bfd6b9728ddad404bf5"
+    }
+  ]
+}

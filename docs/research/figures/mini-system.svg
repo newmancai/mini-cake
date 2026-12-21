@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="186" viewBox="0 0 700 186" role="img" aria-label="硬件调度编译和运行时选择的两条路径">
+<title>硬件调度编译和运行时选择的两条路径</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="0" y="18" font-size="15" fill="#006658" font-weight="700" text-anchor="start">编译阶段</text>
+<text x="98" y="18" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">给定一个候选，检查它能否生成代码。</text>
+<rect x="1" y="33" width="156" height="57" fill="#E4F2ED"/>
+<path d="M1 33L157 33" fill="none" stroke="#006658" stroke-width="2" />
+<text x="79" y="57" font-size="17" fill="#006658" font-weight="700" text-anchor="middle">调度与形状</text>
+<text x="79" y="78" font-size="14" fill="#172A39" font-weight="400" text-anchor="middle">绑定资源</text>
+<path d="M157 61L178 61" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M178 61L171.8569220667674 57.64402122977058" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M178 61L171.8569220667674 64.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<rect x="181" y="33" width="156" height="57" fill="#E4F2ED"/>
+<path d="M181 33L337 33" fill="none" stroke="#006658" stroke-width="2" />
+<text x="259" y="57" font-size="17" fill="#006658" font-weight="700" text-anchor="middle">静态检查</text>
+<text x="259" y="78" font-size="14" fill="#172A39" font-weight="400" text-anchor="middle">约束与同步</text>
+<path d="M337 61L358 61" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M358 61L351.85692206676737 57.64402122977058" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M358 61L351.85692206676737 64.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<rect x="361" y="33" width="156" height="57" fill="#E4F2ED"/>
+<path d="M361 33L517 33" fill="none" stroke="#006658" stroke-width="2" />
+<text x="439" y="57" font-size="17" fill="#006658" font-weight="700" text-anchor="middle">代码生成</text>
+<text x="439" y="78" font-size="14" fill="#172A39" font-weight="400" text-anchor="middle">CUDA / PTX</text>
+<path d="M517 61L538 61" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M538 61L531.8569220667674 57.64402122977058" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M538 61L531.8569220667674 64.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<rect x="541" y="33" width="156" height="57" fill="#E4F2ED"/>
+<path d="M541 33L697 33" fill="none" stroke="#006658" stroke-width="2" />
+<text x="619" y="57" font-size="17" fill="#006658" font-weight="700" text-anchor="middle">实测与校准</text>
+<text x="619" y="78" font-size="14" fill="#172A39" font-weight="400" text-anchor="middle">冻结参数</text>
+<text x="0" y="122" font-size="15" fill="#006658" font-weight="700" text-anchor="start">运行阶段</text>
+<rect x="105" y="100" width="592" height="38" fill="#f0f4f4"/>
+<text x="115" y="124" font-size="15" fill="#172A39" font-weight="700" text-anchor="start">新形状</text>
+<path d="M191 119L217 119" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M217 119L210.8569220667674 115.64402122977057" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M217 119L210.8569220667674 122.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<text x="232" y="124" font-size="15" fill="#172A39" font-weight="700" text-anchor="start">查表排序</text>
+<path d="M320 119L350 119" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M350 119L343.85692206676737 115.64402122977057" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M350 119L343.85692206676737 122.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<text x="367" y="124" font-size="15" fill="#172A39" font-weight="700" text-anchor="start">准备并保存计划</text>
+<path d="M506 119L540 119" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M540 119L533.8569220667674 115.64402122977057" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M540 119L533.8569220667674 122.35597877022943" fill="none" stroke="#006658" stroke-width="1.6" />
+<text x="559" y="124" font-size="15" fill="#006658" font-weight="700" text-anchor="start">执行所选方案</text>
+<text x="115" y="173" font-size="15" fill="#485C68" font-weight="700" text-anchor="start">已有计划</text>
+<path d="M191 168L608 168" fill="none" stroke="#006658" stroke-width="1.4" />
+<path d="M608 168L608 139" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M608 139L604.6440212297706 145.1430779332326" fill="none" stroke="#006658" stroke-width="1.6" />
+<path d="M608 139L611.3559787702294 145.1430779332326" fill="none" stroke="#006658" stroke-width="1.6" />
+<rect x="284" y="155" width="188" height="23" fill="#FFFFFF"/>
+<text x="380" y="173" font-size="14" fill="#006658" font-weight="700" text-anchor="middle">复用计划，无需试跑</text>
+</g>
+</svg>

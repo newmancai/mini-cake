@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="208" viewBox="0 0 700 208" role="img" aria-label="空编译缓存下三种方法的时间与验收差距">
+<title>空编译缓存下三种方法的时间与验收差距</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<path d="M63 165L659 165" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="49" y="170" font-size="14" fill="#485C68" font-weight="400" text-anchor="end">0.0%</text>
+<path d="M63 109L659 109" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="49" y="114" font-size="14" fill="#485C68" font-weight="400" text-anchor="end">0.5%</text>
+<path d="M63 53L659 53" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="49" y="58" font-size="14" fill="#485C68" font-weight="400" text-anchor="end">1.0%</text>
+<path d="M79.5 165L79.5 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="79.5" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">85</text>
+<path d="M162 165L162 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="162" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">90</text>
+<path d="M244.5 165L244.5 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="244.5" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">95</text>
+<path d="M327 165L327 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="327" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">100</text>
+<path d="M409.5 165L409.5 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="409.5" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">105</text>
+<path d="M492 165L492 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="492" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">110</text>
+<path d="M574.5 165L574.5 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="574.5" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">115</text>
+<path d="M657 165L657 171" fill="none" stroke="#485C68" stroke-width="1" />
+<text x="657" y="189" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">120</text>
+<text x="57" y="17" font-size="15" fill="#172A39" font-weight="700" text-anchor="start">独立验收差距</text>
+<text x="691" y="205" font-size="14" fill="#485C68" font-weight="700" text-anchor="end">秒</text>
+<circle cx="126.69" cy="50.424" r="3.85" fill="#A94222"/>
+<rect x="132.84" y="45.106" width="7.5" height="7.5" fill="#A94222"/>
+<text x="151.69" y="54.42400000000001" font-size="16" fill="#A94222" font-weight="700" text-anchor="start">旧排序</text>
+<circle cx="199.29" cy="146.408" r="3.85" fill="#006658"/>
+<rect x="203.955" y="142.77" width="7.5" height="7.5" fill="#006658"/>
+<text x="199.29000000000008" y="130.408" font-size="16" fill="#006658" font-weight="700" text-anchor="middle">新排序</text>
+<circle cx="623.175" cy="157.944" r="3.85" fill="#254981"/>
+<rect x="627.18" y="154.306" width="7.5" height="7.5" fill="#254981"/>
+<text x="616.1750000000001" y="141.944" font-size="16" fill="#254981" font-weight="700" text-anchor="middle">全量</text>
+<circle cx="500" cy="13" r="4.4" fill="#485C68" stroke="#485C68" stroke-width="1.5"/>
+<text x="513" y="18" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">H200 A</text>
+<rect x="589.5" y="8.5" width="9" height="9" fill="#485C68"/>
+<text x="606" y="18" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">H200 B</text>
+</g>
+</svg>

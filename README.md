@@ -2,6 +2,13 @@
 
 [中文说明](README.zh-CN.md) · [Reproduce the measurements](docs/reproduce.md) · [How scheduling works](docs/scheduling.md) · [Data](data/README.md) · [Release verification](docs/release.md)
 
+**Research reports in Chinese** · [Scope and evidence matrix](docs/research/README.md) · [One-page PDF](docs/research/comparison.zh-CN.pdf)
+
+| Report | Research question | Read |
+|---|---|---|
+| A · CAKE literature and public code | What do the paper, released kernels, merged changes and pending proposals establish as of 2026-12-21? | [Review](docs/research/cake.zh-CN.md) · [PDF](docs/research/cake.zh-CN.pdf) |
+| B · Mini Cake experiments | Which schedules can this project verify, how well does selection work on H200, and where does it fail? | [Study](docs/research/mini-cake.zh-CN.md) · [PDF](docs/research/mini-cake.zh-CN.pdf) |
+
 **A worked example in Chinese** · [10-page PDF](docs/mini-cake.zh-CN.pdf) · [Speaker notes](docs/talk.zh-CN.md) · [Download the interactive walkthrough](https://raw.githubusercontent.com/newmancai/mini-cake/main/docs/mini-cake.zh-CN.html)
 
 Save the HTML file and open it locally to break a synchronization rule, change the number of partitions, or compare predictions with recorded H200 timings for 1,280 shapes. No GPU or network connection is required.

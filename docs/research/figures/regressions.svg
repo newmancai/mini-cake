@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="218" viewBox="0 0 700 218" role="img" aria-label="双卡新增超限形状相对最佳值的差距">
+<title>双卡新增超限形状相对最佳值的差距</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<path d="M99 25L99 192" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="99" y="212" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">0%</text>
+<path d="M204 25L204 192" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="204" y="212" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">5%</text>
+<path d="M309 25L309 192" fill="none" stroke="#A94222" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="309" y="212" font-size="14" fill="#A94222" font-weight="400" text-anchor="middle">10%</text>
+<path d="M414 25L414 192" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="414" y="212" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">15%</text>
+<path d="M519 25L519 192" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="519" y="212" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">20%</text>
+<text x="0" y="16" font-size="14" fill="#485C68" font-weight="700" text-anchor="start">样本号</text>
+<text x="108" y="16" font-size="14" fill="#485C68" font-weight="700" text-anchor="start">动态调用相对最快值的额外耗时</text>
+<circle cx="565" cy="11" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="580" y="16" font-size="14" fill="#006658" font-weight="700" text-anchor="start">A</text>
+<rect x="645.5" y="6.5" width="9" height="9" fill="#254981"/>
+<text x="665" y="16" font-size="14" fill="#254981" font-weight="700" text-anchor="start">B</text>
+<text x="0" y="48" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">#43</text>
+<path d="M99 38L320.0145 38" fill="none" stroke="#87B3A7" stroke-width="2.7" />
+<circle cx="320.0145" cy="38" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="621" y="48" font-size="15" fill="#006658" font-weight="700" text-anchor="end">10.52%</text>
+<path d="M99 48L315.1971 48" fill="none" stroke="#A8B7D0" stroke-width="2.7" />
+<rect x="310.6971" y="43.5" width="9" height="9" fill="#254981"/>
+<text x="698" y="48" font-size="15" fill="#254981" font-weight="700" text-anchor="end">10.30%</text>
+<text x="0" y="81" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">#53</text>
+<path d="M99 71L345.0759 71" fill="none" stroke="#87B3A7" stroke-width="2.7" />
+<circle cx="345.0759" cy="71" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="621" y="81" font-size="15" fill="#006658" font-weight="700" text-anchor="end">11.72%</text>
+<path d="M99 81L321.0099 81" fill="none" stroke="#A8B7D0" stroke-width="2.7" />
+<rect x="316.5099" y="76.5" width="9" height="9" fill="#254981"/>
+<text x="698" y="81" font-size="15" fill="#254981" font-weight="700" text-anchor="end">10.57%</text>
+<text x="0" y="114" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">#169</text>
+<path d="M99 104L312.97529999999995 104" fill="none" stroke="#87B3A7" stroke-width="2.7" />
+<circle cx="312.97529999999995" cy="104" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="621" y="114" font-size="15" fill="#006658" font-weight="700" text-anchor="end">10.19%</text>
+<path d="M99 114L310.6821 114" fill="none" stroke="#A8B7D0" stroke-width="2.7" />
+<rect x="306.1821" y="109.5" width="9" height="9" fill="#254981"/>
+<text x="698" y="114" font-size="15" fill="#254981" font-weight="700" text-anchor="end">10.08%</text>
+<text x="0" y="147" font-size="16" fill="#A94222" font-weight="700" text-anchor="start">#344</text>
+<path d="M99 137L524.1072 137" fill="none" stroke="#87B3A7" stroke-width="2.7" />
+<circle cx="524.1072" cy="137" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="621" y="147" font-size="15" fill="#006658" font-weight="700" text-anchor="end">20.24%</text>
+<path d="M99 147L526.8371999999999 147" fill="none" stroke="#A8B7D0" stroke-width="2.7" />
+<rect x="522.3371999999999" y="142.5" width="9" height="9" fill="#254981"/>
+<text x="698" y="147" font-size="15" fill="#254981" font-weight="700" text-anchor="end">20.37%</text>
+<text x="0" y="180" font-size="16" fill="#172A39" font-weight="700" text-anchor="start">#1193</text>
+<path d="M99 170L406.4757 170" fill="none" stroke="#87B3A7" stroke-width="2.7" />
+<circle cx="406.4757" cy="170" r="4.4" fill="#006658" stroke="#006658" stroke-width="1.5"/>
+<text x="621" y="180" font-size="15" fill="#006658" font-weight="700" text-anchor="end">14.64%</text>
+<path d="M99 180L401.8284 180" fill="none" stroke="#A8B7D0" stroke-width="2.7" />
+<rect x="397.3284" y="175.5" width="9" height="9" fill="#254981"/>
+<text x="698" y="180" font-size="15" fill="#254981" font-weight="700" text-anchor="end">14.42%</text>
+</g>
+</svg>

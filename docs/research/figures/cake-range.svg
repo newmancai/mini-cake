@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="172" viewBox="0 0 700 172" role="img" aria-label="B200 三次冷启动比较，显示中位数及极值范围">
+<title>B200 三次冷启动比较，显示中位数及极值范围</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<path d="M167 19L167 141" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="167" y="162" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">0.8×</text>
+<path d="M290 19L290 141" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="290" y="162" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">0.9×</text>
+<path d="M412.99999999999994 19L412.99999999999994 141" fill="none" stroke="#A94222" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="412.99999999999994" y="162" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">1.0×</text>
+<path d="M536 19L536 141" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="536" y="162" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">1.1×</text>
+<path d="M658.9999999999999 19L658.9999999999999 141" fill="none" stroke="#CCD7DC" stroke-width="1" />
+<text x="658.9999999999999" y="162" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">1.2×</text>
+<text x="412.99999999999994" y="13" font-size="14" fill="#A94222" font-weight="700" text-anchor="middle">参考</text>
+<text x="2" y="51" font-size="17" fill="#254981" font-weight="700" text-anchor="start">CAKE IR</text>
+<path d="M463.42999999999984 46L665.1500000000001 46" fill="none" stroke="#254981" stroke-width="3" />
+<circle cx="590.1199999999999" cy="46" r="5.5" fill="#254981" stroke="#254981" stroke-width="1.5"/>
+<text x="590.1199999999999" y="32" font-size="16" fill="#254981" font-weight="700" text-anchor="middle">1.144</text>
+<path d="M463.42999999999984 39L463.42999999999984 53" fill="none" stroke="#254981" stroke-width="1.7" />
+<text x="463.42999999999984" y="69" font-size="14" fill="#254981" font-weight="400" text-anchor="middle">1.041</text>
+<path d="M665.1500000000001 39L665.1500000000001 53" fill="none" stroke="#254981" stroke-width="1.7" />
+<text x="665.1500000000001" y="69" font-size="14" fill="#254981" font-weight="400" text-anchor="middle">1.205</text>
+<text x="2" y="116" font-size="17" fill="#485C68" font-weight="700" text-anchor="start">CUDA / PTX</text>
+<path d="M230.95999999999992 111L598.73 111" fill="none" stroke="#485C68" stroke-width="3" />
+<circle cx="324.44" cy="111" r="5.5" fill="#485C68" stroke="#485C68" stroke-width="1.5"/>
+<text x="324.44" y="97" font-size="16" fill="#485C68" font-weight="700" text-anchor="middle">0.928</text>
+<path d="M230.95999999999992 104L230.95999999999992 118" fill="none" stroke="#485C68" stroke-width="1.7" />
+<text x="230.95999999999992" y="134" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">0.852</text>
+<path d="M598.73 104L598.73 118" fill="none" stroke="#485C68" stroke-width="1.7" />
+<text x="598.73" y="134" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">1.151</text>
+</g>
+</svg>

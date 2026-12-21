@@ -2,6 +2,13 @@
 
 [English](README.md) · [调度设计](docs/scheduling.md) · [完整复现步骤](docs/reproduce.md) · [公开数据字典](data/README.md) · [发布复核](docs/release.md)
 
+**学术报告** · [上游与自研能力对照](docs/research/README.md) · [一页对照表 PDF](docs/research/comparison.zh-CN.pdf)
+
+| 报告 | 研究问题 | 阅读入口 |
+|---|---|---|
+| A · CAKE 上游技术综述 | 截至 2026-12-21，论文、公开内核、已合并实现和在审提案分别能证明什么？ | [全文](docs/research/cake.zh-CN.md) · [PDF](docs/research/cake.zh-CN.pdf) |
+| B · Mini Cake 自研实证 | 自研编译器能检查哪些调度？在 H200 上如何选择实现？在哪些输入上仍会误选？ | [全文](docs/research/mini-cake.zh-CN.md) · [PDF](docs/research/mini-cake.zh-CN.pdf) |
+
 **从一个形状看懂 Mini Cake**　[10 页 PDF](docs/mini-cake.zh-CN.pdf) · [三分钟速讲和逐页讲稿](docs/talk.zh-CN.md) · [下载离线交互演示](https://raw.githubusercontent.com/newmancai/mini-cake/main/docs/mini-cake.zh-CN.html)
 
 将 HTML 保存到本地，用浏览器打开即可。可以删除一条同步操作、修改质心分片数，或从 1,280 个形状中挑一个，比较普通调用和 CUDA Graph 的预测与实测。演示使用公开数据，无需 GPU。

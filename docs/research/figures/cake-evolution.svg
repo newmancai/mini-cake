@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="211" viewBox="0 0 700 211" role="img" aria-label="候选优化与编译器改进的两条反馈路径">
+<title>候选优化与编译器改进的两条反馈路径</title>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="0" y="18" font-size="15" fill="#254981" font-weight="700" text-anchor="start">内循环</text>
+<text x="68" y="18" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">固定任务、目标设备、参考判据与预算</text>
+<rect x="0" y="32" width="159" height="66" fill="#EAF0F8"/>
+<path d="M0 32L159 32" fill="none" stroke="#254981" stroke-width="2" />
+<text x="79.5" y="58" font-size="17" fill="#172A39" font-weight="700" text-anchor="middle">提出调度</text>
+<text x="79.5" y="82" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">角色与流水</text>
+<path d="M160 65L176 65" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M176 65L169.8569220667674 61.64402122977058" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M176 65L169.8569220667674 68.35597877022943" fill="none" stroke="#254981" stroke-width="1.6" />
+<rect x="179" y="32" width="159" height="66" fill="#EAF0F8"/>
+<path d="M179 32L338 32" fill="none" stroke="#254981" stroke-width="2" />
+<text x="258.5" y="58" font-size="17" fill="#172A39" font-weight="700" text-anchor="middle">静态分析</text>
+<text x="258.5" y="82" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">硬检查与成本排序</text>
+<path d="M339 65L355 65" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M355 65L348.85692206676737 61.64402122977058" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M355 65L348.85692206676737 68.35597877022943" fill="none" stroke="#254981" stroke-width="1.6" />
+<rect x="358" y="32" width="159" height="66" fill="#EAF0F8"/>
+<path d="M358 32L517 32" fill="none" stroke="#254981" stroke-width="2" />
+<text x="437.5" y="58" font-size="17" fill="#172A39" font-weight="700" text-anchor="middle">设备实验</text>
+<text x="437.5" y="82" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">正确性与计时</text>
+<path d="M518 65L534 65" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M534 65L527.8569220667674 61.64402122977058" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M534 65L527.8569220667674 68.35597877022943" fill="none" stroke="#254981" stroke-width="1.6" />
+<rect x="537" y="32" width="159" height="66" fill="#EAF0F8"/>
+<path d="M537 32L696 32" fill="none" stroke="#254981" stroke-width="2" />
+<text x="616.5" y="58" font-size="17" fill="#172A39" font-weight="700" text-anchor="middle">诊断偏差</text>
+<text x="616.5" y="82" font-size="14" fill="#485C68" font-weight="400" text-anchor="middle">程序或工具链</text>
+<path d="M617 98L617 123" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M617 123L79 123" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M79 123L79 99" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M79 99L75.64402122977057 105.1430779332326" fill="none" stroke="#254981" stroke-width="1.6" />
+<path d="M79 99L82.35597877022943 105.1430779332326" fill="none" stroke="#254981" stroke-width="1.6" />
+<rect x="232" y="111" width="224" height="25" fill="#FFFFFF"/>
+<text x="344" y="128" font-size="15" fill="#254981" font-weight="700" text-anchor="middle">修改候选，重新验证</text>
+<path d="M617 123L617 170" fill="none" stroke="#A94222" stroke-width="1.4" stroke-dasharray="4 3"/>
+<path d="M617 170L585 170" fill="none" stroke="#A94222" stroke-width="1.6" />
+<path d="M585 170L591.1430779332326 173.35597877022943" fill="none" stroke="#A94222" stroke-width="1.6" />
+<path d="M585 170L591.1430779332326 166.64402122977057" fill="none" stroke="#A94222" stroke-width="1.6" />
+<rect x="68" y="148" width="515" height="45" fill="#F9EFE6"/>
+<text x="0" y="176" font-size="15" fill="#A94222" font-weight="700" text-anchor="start">外循环</text>
+<text x="324" y="176" font-size="16" fill="#A94222" font-weight="700" text-anchor="middle">增补原语或检查规则  /  重新校准  /  既有内核回归</text>
+<text x="69" y="210" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">只有在回归通过后，新的编译器能力才进入后续搜索。</text>
+</g>
+</svg>
