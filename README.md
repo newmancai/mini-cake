@@ -1,5 +1,9 @@
 # Mini Cake
 
+**RTX 5090 · Post-generation study** · [Patch and reproduction](benchmarks/postcake/README.md) · [Report in Chinese](data/postcake/README.zh-CN.md) · [Replay results](data/postcake/replay.csv)
+
+We changed address shuffles in two FlashInfer CAKE NVFP4 Sparse MLA prefill kernels. Cold K512 throughput improved 1.88%. Repeated graph tests exposed a K128 regression and showed how a synchronous input scan can outweigh a specialized kernel's gains. These are single-GPU operator measurements. The H200 package and runtime defaults are unchanged.
+
 **H200 update · 2026.12.21.2** · [Study in Chinese](docs/h200.zh-CN.md) · [Run and audit](docs/h200-run.md) · [Service measurements](data/sglang/summary.json) · [Assign experiments](data/assign/)
 
 This release adds grouped copy schedules, compiler-scoped candidate equivalence and experimental GLM‑5.3‑Flash text inference. In a four-H200 SGLang TP4 test with 29 input and 48 output tokens, median time per output token was 5.445 ms for stock, 5.417 ms for Mini Cake mHC Post, and 5.080 ms for tuning SGLang's existing MoE kernels alone. These are separate interventions. No complete combined timing record is available. The figures below describe the earlier Assign study.

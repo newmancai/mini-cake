@@ -1,5 +1,11 @@
 # Provenance and third-party references
 
+## SM120 post-generation study
+
+Copyright (c) 2026 by FlashInfer team. The patch in [data/postcake](data/postcake/) contains excerpts and modifications of the Apache-2.0 [FlashInfer v0.7.6.post1 SM120a prefill sources](https://github.com/flashinfer-ai/flashinfer/tree/v0.7.6.post1/csrc/cake_dsv4/sm_120a). Mini Cake changed the single-cache four-tile gather for 64 and 128 heads. The [generator](benchmarks/postcake/build.py) also includes research variants adapted from the same sources. It retains the original file notices and marks modified output. The applicable license text is in [LICENSE](LICENSE).
+
+The external [FlashInfer benchmark helper](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.6.post1/benchmarks/bench_cake_sparse_mla_sm120_dsv4_nvfp4_prefill.py) and the official baseline are supplied separately by the user. FlashInfer and NVIDIA binaries are not redistributed. No upstream support or endorsement is implied.
+
 ## H200 inference and scheduling update
 
 The optional inference experiments integrate [SGLang](https://github.com/sgl-project/sglang), [Transformers](https://github.com/huggingface/transformers), [Flash Linear Attention](https://github.com/fla-org/flash-linear-attention), [TileLang](https://github.com/tile-ai/tilelang), [Triton](https://github.com/triton-lang/triton), PyTorch and the NVIDIA CUDA toolkit as external dependencies under their respective licenses. The MoE experiment selects configuration parameters for SGLang's kernels. The Mini Cake Post template is an independent CUDA implementation. The package inventory is for reproducibility and grants no rights to dependency binaries.

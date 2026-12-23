@@ -1,5 +1,9 @@
 # Mini Cake 中文说明
 
+**RTX 5090 · 直接优化 CAKE 生成代码**　[实验与退化案例](data/postcake/README.zh-CN.md) · [源码补丁](data/postcake/flashinfer-0.7.6.post1.patch) · [复现](benchmarks/postcake/README.md)
+
+改写 Sparse MLA 的地址交换后，K512 冷缓存吞吐提高 1.88%，连续重放提高 1.31%。K128 有退化反例，特化版逐次检查索引还可能抵消收益。数据来自单卡算子实验，未计整模型服务性能。H200 包和默认运行路径保持原样。
+
 **H200 更新 · 2026.12.21.2**　[从调度筛选到 GLM‑5.3‑Flash](docs/h200.zh-CN.md) · [复现实验](docs/h200-run.md) · [逐轮数据](data/sglang/) · [Assign 候选](data/assign/)
 
 新增分组拷贝调度、限定工具链的候选去重，以及两种 GLM‑5.3‑Flash 文本推理实验。四张 H200、SGLang TP4、29 输入与 48 输出时，原生解码 5.445 ms/token，仅替换 Mini Cake mHC Post 为 5.417，仅调 SGLang 原有 MoE 内核为 5.080。两项单独测试，组合实验缺少完整数据。下文保留早期 Assign 的独立结果。

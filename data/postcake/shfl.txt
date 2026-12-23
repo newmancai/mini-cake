@@ -1,0 +1,8 @@
+stock 64 93
+stock 128 93
+genericroute 64 69
+genericroute 128 69
+routevalid 64 45
+routevalid 128 45
+routevalidearly 64 45
+routevalidearly 128 45

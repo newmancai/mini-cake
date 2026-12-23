@@ -1,0 +1,250 @@
+--- a/csrc/cake_dsv4/sm_120a/cake_sparse_mla_dsv4_nvfp4_prefill_h64.cu
++++ b/csrc/cake_dsv4/sm_120a/cake_sparse_mla_dsv4_nvfp4_prefill_h64.cu
+@@ -20833,10 +20833,12 @@
+ #undef THREADS
+ #undef kv_empty_addr
+ #undef kv_full_addr
+
+ namespace prefill_ht4 {
++// Mini Cake modification: split payload and scale pointers across the two half-warps before gathering.
++
+
+ __device__ __forceinline__ int make_warp_uniform(int x) {
+     int result;
+     asm volatile("shfl.sync.idx.b32 %0, %1, 0, 0x1F, 0xFFFFFFFF;"
+                  : "=r"(result) : "r"(x));
+@@ -25448,71 +25450,48 @@
+                         itab[(int)io_stage * 64 + entry] = idx;
+                         unsigned long long page_u64 = base_u64 + (unsigned long long)page * pstride_u64;
+                         unsigned long long data_u64 = page_u64 + (unsigned long long)local * 352;
+                         unsigned long long sc_u64 = page_u64 + (unsigned long long)ps * 352 + (unsigned long long)local * 32;
+                         int vbytes = ((idx >= 0) ? 16 : 0);
+-                        unsigned long long _shfl_0 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[0]);
+-                        unsigned long long _shfl_1 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[0]);
+-                        int _shfl_2 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_1 : _shfl_0) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_2));
+-                        unsigned long long _shfl_3 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[1]);
+-                        unsigned long long _shfl_4 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[1]);
+-                        int _shfl_5 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_4 : _shfl_3) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_5));
+-                        unsigned long long _shfl_6 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[2]);
+-                        unsigned long long _shfl_7 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[2]);
+-                        int _shfl_8 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_7 : _shfl_6) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_8));
+-                        unsigned long long _shfl_9 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[0]);
+-                        unsigned long long _shfl_10 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[0]);
+-                        int _shfl_11 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_10 : _shfl_9) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_11));
+-                        unsigned long long _shfl_12 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[1]);
+-                        unsigned long long _shfl_13 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[1]);
+-                        int _shfl_14 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_13 : _shfl_12) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_14));
+-                        unsigned long long _shfl_15 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[2]);
+-                        unsigned long long _shfl_16 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[2]);
+-                        int _shfl_17 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_16 : _shfl_15) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_17));
+-                        unsigned long long _shfl_18 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[0]);
+-                        unsigned long long _shfl_19 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[0]);
+-                        int _shfl_20 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 2 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_19 : _shfl_18) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_20));
+-                        unsigned long long _shfl_21 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[1]);
+-                        unsigned long long _shfl_22 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[1]);
+-                        int _shfl_23 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 2 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_22 : _shfl_21) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_23));
+-                        unsigned long long _shfl_24 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[2]);
+-                        unsigned long long _shfl_25 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[2]);
+-                        int _shfl_26 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 2 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_25 : _shfl_24) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_26));
+-                        unsigned long long _shfl_27 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[0]);
+-                        unsigned long long _shfl_28 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[0]);
+-                        int _shfl_29 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 3 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_28 : _shfl_27) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_29));
+-                        unsigned long long _shfl_30 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[1]);
+-                        unsigned long long _shfl_31 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[1]);
+-                        int _shfl_32 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 3 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_31 : _shfl_30) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_32));
+-                        unsigned long long _shfl_33 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[2]);
+-                        unsigned long long _shfl_34 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[2]);
+-                        int _shfl_35 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 3 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_34 : _shfl_33) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_35));
+-                        mbarrier_arrive(kv_full_addr + (io_stage) * 8);
++                        const unsigned long long route=io_lane<16?data_u64:sc_u64;
++auto off0=__shfl_sync(0xffffffff,route,0+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb0=__shfl_sync(0xffffffff,vbytes,0+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(off0+cp_src_add[0]), "r"(vb0));
++auto off1=__shfl_sync(0xffffffff,route,0+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb1=__shfl_sync(0xffffffff,vbytes,0+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(off1+cp_src_add[1]), "r"(vb1));
++auto off2=__shfl_sync(0xffffffff,route,0+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb2=__shfl_sync(0xffffffff,vbytes,0+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(off2+cp_src_add[2]), "r"(vb2));
++auto off3=__shfl_sync(0xffffffff,route,4+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb3=__shfl_sync(0xffffffff,vbytes,4+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(off3+cp_src_add[0]), "r"(vb3));
++auto off4=__shfl_sync(0xffffffff,route,4+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb4=__shfl_sync(0xffffffff,vbytes,4+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(off4+cp_src_add[1]), "r"(vb4));
++auto off5=__shfl_sync(0xffffffff,route,4+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb5=__shfl_sync(0xffffffff,vbytes,4+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(off5+cp_src_add[2]), "r"(vb5));
++auto off6=__shfl_sync(0xffffffff,route,8+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb6=__shfl_sync(0xffffffff,vbytes,8+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 2 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(off6+cp_src_add[0]), "r"(vb6));
++auto off7=__shfl_sync(0xffffffff,route,8+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb7=__shfl_sync(0xffffffff,vbytes,8+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 2 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(off7+cp_src_add[1]), "r"(vb7));
++auto off8=__shfl_sync(0xffffffff,route,8+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb8=__shfl_sync(0xffffffff,vbytes,8+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 2 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(off8+cp_src_add[2]), "r"(vb8));
++auto off9=__shfl_sync(0xffffffff,route,12+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb9=__shfl_sync(0xffffffff,vbytes,12+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 3 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(off9+cp_src_add[0]), "r"(vb9));
++auto off10=__shfl_sync(0xffffffff,route,12+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb10=__shfl_sync(0xffffffff,vbytes,12+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 3 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(off10+cp_src_add[1]), "r"(vb10));
++auto off11=__shfl_sync(0xffffffff,route,12+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb11=__shfl_sync(0xffffffff,vbytes,12+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 3 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(off11+cp_src_add[2]), "r"(vb11));
++mbarrier_arrive(kv_full_addr + (io_stage) * 8);
+                         asm volatile(
+                             "{\n\t"
+                             "cp.async.mbarrier.arrive.noinc.shared::cta.b64 [%0];\n\t"
+                             "}"
+                             :: "r"(kv_full_addr + (io_stage) * 8) : "memory");
+--- a/csrc/cake_dsv4/sm_120a/cake_sparse_mla_dsv4_nvfp4_prefill_h128.cu
++++ b/csrc/cake_dsv4/sm_120a/cake_sparse_mla_dsv4_nvfp4_prefill_h128.cu
+@@ -20833,10 +20833,12 @@
+ #undef THREADS
+ #undef kv_empty_addr
+ #undef kv_full_addr
+
+ namespace prefill_ht4 {
++// Mini Cake modification: split payload and scale pointers across the two half-warps before gathering.
++
+
+ __device__ __forceinline__ int make_warp_uniform(int x) {
+     int result;
+     asm volatile("shfl.sync.idx.b32 %0, %1, 0, 0x1F, 0xFFFFFFFF;"
+                  : "=r"(result) : "r"(x));
+@@ -25448,71 +25450,48 @@
+                         itab[(int)io_stage * 64 + entry] = idx;
+                         unsigned long long page_u64 = base_u64 + (unsigned long long)page * pstride_u64;
+                         unsigned long long data_u64 = page_u64 + (unsigned long long)local * 352;
+                         unsigned long long sc_u64 = page_u64 + (unsigned long long)ps * 352 + (unsigned long long)local * 32;
+                         int vbytes = ((idx >= 0) ? 16 : 0);
+-                        unsigned long long _shfl_0 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[0]);
+-                        unsigned long long _shfl_1 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[0]);
+-                        int _shfl_2 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_1 : _shfl_0) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_2));
+-                        unsigned long long _shfl_3 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[1]);
+-                        unsigned long long _shfl_4 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[1]);
+-                        int _shfl_5 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_4 : _shfl_3) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_5));
+-                        unsigned long long _shfl_6 = __shfl_sync(0xFFFFFFFF, data_u64, cp_cl[2]);
+-                        unsigned long long _shfl_7 = __shfl_sync(0xFFFFFFFF, sc_u64, cp_cl[2]);
+-                        int _shfl_8 = __shfl_sync(0xFFFFFFFF, vbytes, cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_7 : _shfl_6) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_8));
+-                        unsigned long long _shfl_9 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[0]);
+-                        unsigned long long _shfl_10 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[0]);
+-                        int _shfl_11 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_10 : _shfl_9) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_11));
+-                        unsigned long long _shfl_12 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[1]);
+-                        unsigned long long _shfl_13 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[1]);
+-                        int _shfl_14 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_13 : _shfl_12) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_14));
+-                        unsigned long long _shfl_15 = __shfl_sync(0xFFFFFFFF, data_u64, 4 + cp_cl[2]);
+-                        unsigned long long _shfl_16 = __shfl_sync(0xFFFFFFFF, sc_u64, 4 + cp_cl[2]);
+-                        int _shfl_17 = __shfl_sync(0xFFFFFFFF, vbytes, 4 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_16 : _shfl_15) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_17));
+-                        unsigned long long _shfl_18 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[0]);
+-                        unsigned long long _shfl_19 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[0]);
+-                        int _shfl_20 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 2 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_19 : _shfl_18) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_20));
+-                        unsigned long long _shfl_21 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[1]);
+-                        unsigned long long _shfl_22 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[1]);
+-                        int _shfl_23 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 2 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_22 : _shfl_21) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_23));
+-                        unsigned long long _shfl_24 = __shfl_sync(0xFFFFFFFF, data_u64, 8 + cp_cl[2]);
+-                        unsigned long long _shfl_25 = __shfl_sync(0xFFFFFFFF, sc_u64, 8 + cp_cl[2]);
+-                        int _shfl_26 = __shfl_sync(0xFFFFFFFF, vbytes, 8 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 2 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_25 : _shfl_24) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_26));
+-                        unsigned long long _shfl_27 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[0]);
+-                        unsigned long long _shfl_28 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[0]);
+-                        int _shfl_29 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[0]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 3 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(((cp_kind[0] == 2) ? _shfl_28 : _shfl_27) + (unsigned long long)cp_src_add[0]), "r"((unsigned int)_shfl_29));
+-                        unsigned long long _shfl_30 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[1]);
+-                        unsigned long long _shfl_31 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[1]);
+-                        int _shfl_32 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[1]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 3 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(((cp_kind[1] == 2) ? _shfl_31 : _shfl_30) + (unsigned long long)cp_src_add[1]), "r"((unsigned int)_shfl_32));
+-                        unsigned long long _shfl_33 = __shfl_sync(0xFFFFFFFF, data_u64, 12 + cp_cl[2]);
+-                        unsigned long long _shfl_34 = __shfl_sync(0xFFFFFFFF, sc_u64, 12 + cp_cl[2]);
+-                        int _shfl_35 = __shfl_sync(0xFFFFFFFF, vbytes, 12 + cp_cl[2]);
+-                        asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"
+-                            :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 3 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(((cp_kind[2] == 2) ? _shfl_34 : _shfl_33) + (unsigned long long)cp_src_add[2]), "r"((unsigned int)_shfl_35));
+-                        mbarrier_arrive(kv_full_addr + (io_stage) * 8);
++                        const unsigned long long route=io_lane<16?data_u64:sc_u64;
++auto off0=__shfl_sync(0xffffffff,route,0+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb0=__shfl_sync(0xffffffff,vbytes,0+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(off0+cp_src_add[0]), "r"(vb0));
++auto off1=__shfl_sync(0xffffffff,route,0+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb1=__shfl_sync(0xffffffff,vbytes,0+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(off1+cp_src_add[1]), "r"(vb1));
++auto off2=__shfl_sync(0xffffffff,route,0+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb2=__shfl_sync(0xffffffff,vbytes,0+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(off2+cp_src_add[2]), "r"(vb2));
++auto off3=__shfl_sync(0xffffffff,route,4+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb3=__shfl_sync(0xffffffff,vbytes,4+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(off3+cp_src_add[0]), "r"(vb3));
++auto off4=__shfl_sync(0xffffffff,route,4+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb4=__shfl_sync(0xffffffff,vbytes,4+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(off4+cp_src_add[1]), "r"(vb4));
++auto off5=__shfl_sync(0xffffffff,route,4+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb5=__shfl_sync(0xffffffff,vbytes,4+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(off5+cp_src_add[2]), "r"(vb5));
++auto off6=__shfl_sync(0xffffffff,route,8+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb6=__shfl_sync(0xffffffff,vbytes,8+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 2 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 0 : ((cp_kind[0] == 1) ? cp_cl[0] * 16 : 0))))), "l"(off6+cp_src_add[0]), "r"(vb6));
++auto off7=__shfl_sync(0xffffffff,route,8+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb7=__shfl_sync(0xffffffff,vbytes,8+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 2 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 0 : ((cp_kind[1] == 1) ? cp_cl[1] * 16 : 0))))), "l"(off7+cp_src_add[1]), "r"(vb7));
++auto off8=__shfl_sync(0xffffffff,route,8+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb8=__shfl_sync(0xffffffff,vbytes,8+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 2 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 0 : ((cp_kind[2] == 1) ? cp_cl[2] * 16 : 0))))), "l"(off8+cp_src_add[2]), "r"(vb8));
++auto off9=__shfl_sync(0xffffffff,route,12+cp_cl[0]+(cp_kind[0]==2?16:0));
++int vb9=__shfl_sync(0xffffffff,vbytes,12+cp_cl[0]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[0] + 3 * cp_step[0] + (cp_piece[0] ^ ((cp_kind[0] == 0) ? 16 : ((cp_kind[0] == 1) ? (4 + cp_cl[0]) * 16 : 0))))), "l"(off9+cp_src_add[0]), "r"(vb9));
++auto off10=__shfl_sync(0xffffffff,route,12+cp_cl[1]+(cp_kind[1]==2?16:0));
++int vb10=__shfl_sync(0xffffffff,vbytes,12+cp_cl[1]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[1] + 3 * cp_step[1] + (cp_piece[1] ^ ((cp_kind[1] == 0) ? 16 : ((cp_kind[1] == 1) ? (4 + cp_cl[1]) * 16 : 0))))), "l"(off10+cp_src_add[1]), "r"(vb10));
++auto off11=__shfl_sync(0xffffffff,route,12+cp_cl[2]+(cp_kind[2]==2?16:0));
++int vb11=__shfl_sync(0xffffffff,vbytes,12+cp_cl[2]);
++asm volatile("cp.async.cg.shared::cta.global [%0], [%1], 16, %2;"                             :: "r"(kv_u8_addr + (unsigned int)(stage_byte + cp_row_base[2] + 3 * cp_step[2] + (cp_piece[2] ^ ((cp_kind[2] == 0) ? 16 : ((cp_kind[2] == 1) ? (4 + cp_cl[2]) * 16 : 0))))), "l"(off11+cp_src_add[2]), "r"(vb11));
++mbarrier_arrive(kv_full_addr + (io_stage) * 8);
+                         asm volatile(
+                             "{\n\t"
+                             "cp.async.mbarrier.arrive.noinc.shared::cta.b64 [%0];\n\t"
+                             "}"
+                             :: "r"(kv_full_addr + (io_stage) * 8) : "memory");
